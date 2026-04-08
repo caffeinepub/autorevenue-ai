@@ -1,0 +1,197 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserSubscriptionPublic = 
+ record {
+   monthlyAiCallCount: nat;
+   periodStart: int;
+   status: SubscriptionStatus;
+   stripeSubscriptionId: text;
+   userId: principal;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UsageRecord = 
+ record {
+   priceInCents: nat;
+   stripeSessionId: text;
+   toolType: AiToolType;
+   usedAt: int;
+   userId: principal;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type TransactionCategory = 
+ variant {
+   payPerUse;
+   productSale;
+   subscription;
+ };
+type Transaction = 
+ record {
+   amountInCents: nat;
+   category: TransactionCategory;
+   description: text;
+   id: nat;
+   occurredAt: int;
+   userId: principal;
+ };
+type SubscriptionStatus = 
+ variant {
+   active;
+   cancelled;
+   inactive;
+ };
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type RevenueStats = 
+ record {
+   totalPayPerUseRevenue: nat;
+   totalProductSalesRevenue: nat;
+   totalSubscriptionRevenue: nat;
+ };
+type Purchase = 
+ record {
+   productId: nat;
+   purchasedAt: int;
+   stripeSessionId: text;
+   userId: principal;
+ };
+type Product = 
+ record {
+   description: text;
+   fileKey: ExternalBlob;
+   id: nat;
+   priceInCents: nat;
+   title: text;
+ };
+type ExternalBlob = blob;
+type BlogPost = 
+ record {
+   affiliateLinks: vec AffiliateLink;
+   body: text;
+   id: nat;
+   publishedAt: int;
+   title: text;
+ };
+type AiToolType = 
+ variant {
+   extractKeywords;
+   summarize;
+ };
+type AffiliateLink = 
+ record {
+   linkLabel: text;
+   url: text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  activateSubscription: (stripeSessionId: text) -> ();
+  adminCreateProduct: (title: text, description: text, priceInCents: 
+   nat, fileKey: ExternalBlob) -> (Product);
+  adminGenerateBlogPost: (topic: text) -> (text);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  confirmProductPurchase: (productId: nat, stripeSessionId: text) ->
+   (ExternalBlob);
+  createAiToolCheckout: (toolType: AiToolType, successUrl: text, cancelUrl:
+   text) -> (text);
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  createProduct: (title: text, description: text, priceInCents: nat, fileKey:
+   ExternalBlob) -> (Product);
+  createProductCheckout: (productId: nat, successUrl: text, cancelUrl:
+   text) -> (text);
+  createSubscriptionCheckout: (successUrl: text, cancelUrl: text) -> (text);
+  enhanceText: ("text": text) -> (text);
+  extractKeywords: ("text": text, stripeSessionId: text, successUrl: 
+   text, cancelUrl: text) -> (text);
+  generateBlogPost: (topic: text) -> (BlogPost);
+  getBlogPost: (id: nat) -> (opt BlogPost) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getMyPurchases: () -> (vec Purchase) query;
+  getMySubscription: () -> (opt UserSubscriptionPublic) query;
+  getMyUsageHistory: () -> (vec UsageRecord) query;
+  getProduct: (id: nat) -> (opt Product) query;
+  getRecentTransactions: (limit: nat) -> (vec Transaction) query;
+  getRevenueStats: () -> (RevenueStats) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  listBlogPosts: () -> (vec BlogPost) query;
+  listProducts: () -> (vec Product) query;
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  summarizeText: ("text": text, stripeSessionId: text, successUrl: text,
+   cancelUrl: text) -> (text);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  transformAdmin: (input: TransformationInput) ->
+   (TransformationOutput) query;
+  transformBlog: (input: TransformationInput) -> (TransformationOutput) query;
+  transformPayPerUse: (input: TransformationInput) ->
+   (TransformationOutput) query;
+  transformStore: (input: TransformationInput) ->
+   (TransformationOutput) query;
+  transformSubscription: (input: TransformationInput) ->
+   (TransformationOutput) query;
+}

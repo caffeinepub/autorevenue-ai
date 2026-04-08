@@ -1,0 +1,25 @@
+{
+  "overview": "A fully automated AI-powered revenue platform combining four income streams: subscription SaaS writing tool, digital product store, affiliate content blog, and pay-per-use AI analyzer — all in one app with admin controls and a support chatbot.",
+  "features": [
+    "AI writing tool with monthly subscription",
+    "Digital product store with AI-generated eBooks and templates",
+    "Affiliate content blog with AI-generated posts",
+    "Pay-per-use AI summarizer and keyword extractor",
+    "Admin hub with revenue dashboard and AI agent controls",
+    "FAQ chatbot widget on all pages",
+    "Stripe payments for all revenue streams",
+    "File downloads via secure object storage"
+  ],
+  "category": "productivity",
+  "tags": [
+    "ai",
+    "automation",
+    "saas",
+    "ecommerce",
+    "affiliate",
+    "stripe",
+    "revenue",
+    "multi-stream"
+  ],
+  "last_updated": "2026-04-08T17:08:12.194Z"
+}

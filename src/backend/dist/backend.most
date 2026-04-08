@@ -1,0 +1,115 @@
+// Version: 1.0.0
+type AffiliateLink__940494870 = {linkLabel : Text; url : Text};
+type AiToolType__742837556 = {#extractKeywords; #summarize};
+type BlogPost__72627970 =
+  {
+    affiliateLinks : [AffiliateLink__940494870];
+    body : Text;
+    id : Nat;
+    publishedAt : Int;
+    title : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__24582259 = Blob;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Product__432092776 =
+  {
+    description : Text;
+    fileKey : ExternalBlob__24582259;
+    id : Nat;
+    priceInCents : Nat;
+    title : Text
+  };
+type Purchase__580287362 =
+  {
+    productId : Nat;
+    purchasedAt : Int;
+    stripeSessionId : Text;
+    userId : Principal
+  };
+type StripeConfiguration__96897619 =
+  {allowedCountries : [Text]; secretKey : Text};
+type SubscriptionStatus__473694714 = {#active; #cancelled; #inactive};
+type TransactionCategory__636600886 =
+  {#payPerUse; #productSale; #subscription};
+type Transaction__198405366 =
+  {
+    amountInCents : Nat;
+    category : TransactionCategory__636600886;
+    description : Text;
+    id : Nat;
+    occurredAt : Int;
+    userId : Principal
+  };
+type UsageRecord__562665269 =
+  {
+    priceInCents : Nat;
+    stripeSessionId : Text;
+    toolType : AiToolType__742837556;
+    usedAt : Int;
+    userId : Principal
+  };
+type UserRole__1054455867 = {#admin; #guest; #user};
+type UserSubscription__116942855 =
+  {
+    var monthlyAiCallCount : Nat;
+    var periodStart : Int;
+    var status : SubscriptionStatus__473694714;
+    var stripeSubscriptionId : Text;
+    userId : Principal
+  };
+actor {
+  stable PAY_PER_USE_PRICE_CENTS : Nat;
+  stable SUBSCRIPTION_PRICE_CENTS : Nat;
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable posts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?BlogPost__72627970]];
+      var elementIndex : Nat__490723111
+    };
+  stable products :
+    {
+      var root : Node__46230540<Nat, Product__432092776>;
+      var size : Nat__490723111
+    };
+  stable purchases :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Purchase__580287362]];
+      var elementIndex : Nat__490723111
+    };
+  stable var stripeConfiguration : ?StripeConfiguration__96897619;
+  stable subscriptions :
+    {
+      var root : Node__46230540<Principal, UserSubscription__116942855>;
+      var size : Nat__490723111
+    };
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__198405366]];
+      var elementIndex : Nat__490723111
+    };
+  stable usageHistory :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UsageRecord__562665269]];
+      var elementIndex : Nat__490723111
+    }
+};
