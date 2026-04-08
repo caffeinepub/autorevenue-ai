@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Home-BXoabM69.js","assets/badge-B7u9iuU3.js","assets/proxy-9DECdQl-.js","assets/arrow-right-De4TBBVL.js","assets/trending-up-thT6eokJ.js","assets/shopping-bag-DbNP_-2M.js","assets/book-open-DhomqbRH.js","assets/code-xml-DELB5ic7.js","assets/Tools-2S7L5-HF.js","assets/index-ekAEHzq-.js","assets/circle-check-big-BFMbafT2.js","assets/sparkles-o9hcL6tx.js","assets/Store-CP8CaPsZ.js","assets/card-DQQwP15G.js","assets/shopping-cart-BIbOrs60.js","assets/download-BBlVwX5i.js","assets/clock-DZ6f-DQO.js","assets/index-BFn_JsQp.js","assets/circle-alert-DGOd0tGb.js","assets/Blog-JwijPXvt.js","assets/ApiTool-X1cqkPjD.js","assets/textarea-blTKGDTl.js","assets/BlogPost-Dem8PmFv.js","assets/calendar-C7Y7jfvF.js","assets/Admin-YeIpbVcZ.js","assets/circle-x-DToB8hFq.js","assets/triangle-alert-BLV_aGvI.js","assets/Account-wOuC-gQX.js","assets/Superbrain-DRYpN2yu.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Home-BN9MBhrH.js","assets/badge-Bdz5YH7p.js","assets/proxy-CnwDeOnd.js","assets/arrow-right-flia1L4H.js","assets/trending-up-DG6nJDGw.js","assets/shopping-bag-CkwcERzv.js","assets/book-open-COGxeOjr.js","assets/code-xml-BJb-v8GE.js","assets/Tools-Bb6lR_E4.js","assets/index-BmK3IJdU.js","assets/circle-check-big-Bpj3F5YN.js","assets/sparkles-qtGK9rZ0.js","assets/Store-Cti5i7Ge.js","assets/card-3lRa7qHJ.js","assets/shopping-cart-BK8OdjY5.js","assets/download-CDbHb5q0.js","assets/clock-Dqdb3a94.js","assets/index-BLR3YB04.js","assets/circle-alert-CCNcgxQ-.js","assets/Blog-DelzdsgB.js","assets/ApiTool-CAK_0ShQ.js","assets/textarea-DR_106ag.js","assets/BlogPost-Cbf00z_p.js","assets/calendar-CXkCUNLQ.js","assets/Admin-zJnIzIH7.js","assets/circle-x-D_oL0fcQ.js","assets/triangle-alert-wKf5k6hD.js","assets/Account-Dn4PGxpe.js","assets/Superbrain-DIX_DrO7.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -35870,6 +35870,7 @@ Service({
     []
   ),
   "generateBlogPost": Func([Text], [BlogPost], []),
+  "getAiProvider": Func([], [Text], ["query"]),
   "getBlogPost": Func([Nat], [Opt(BlogPost)], ["query"]),
   "getCallerUserRole": Func([], [UserRole], ["query"]),
   "getMyPurchases": Func([], [Vec(Purchase)], ["query"]),
@@ -35891,6 +35892,7 @@ Service({
   "isStripeConfigured": Func([], [Bool], ["query"]),
   "listBlogPosts": Func([], [Vec(BlogPost)], ["query"]),
   "listProducts": Func([], [Vec(Product)], ["query"]),
+  "setAiProvider": Func([Text], [], []),
   "setStripeConfiguration": Func(
     [Record({ "webhookSecret": Text, "secretKey": Text })],
     [],
@@ -36115,6 +36117,7 @@ const idlFactory = ({ IDL: IDL2 }) => {
       []
     ),
     "generateBlogPost": IDL2.Func([IDL2.Text], [BlogPost2], []),
+    "getAiProvider": IDL2.Func([], [IDL2.Text], ["query"]),
     "getBlogPost": IDL2.Func([IDL2.Nat], [IDL2.Opt(BlogPost2)], ["query"]),
     "getCallerUserRole": IDL2.Func([], [UserRole2], ["query"]),
     "getMyPurchases": IDL2.Func([], [IDL2.Vec(Purchase2)], ["query"]),
@@ -36136,6 +36139,7 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "isStripeConfigured": IDL2.Func([], [IDL2.Bool], ["query"]),
     "listBlogPosts": IDL2.Func([], [IDL2.Vec(BlogPost2)], ["query"]),
     "listProducts": IDL2.Func([], [IDL2.Vec(Product2)], ["query"]),
+    "setAiProvider": IDL2.Func([IDL2.Text], [], []),
     "setStripeConfiguration": IDL2.Func(
       [IDL2.Record({ "webhookSecret": IDL2.Text, "secretKey": IDL2.Text })],
       [],
@@ -36493,6 +36497,20 @@ class Backend {
       return result;
     }
   }
+  async getAiProvider() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.getAiProvider();
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.getAiProvider();
+      return result;
+    }
+  }
   async getBlogPost(arg0) {
     if (this.processError) {
       try {
@@ -36673,6 +36691,20 @@ class Backend {
     } else {
       const result = await this.actor.listProducts();
       return from_candid_vec_n35(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async setAiProvider(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.setAiProvider(arg0);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.setAiProvider(arg0);
+      return result;
     }
   }
   async setStripeConfiguration(arg0) {
@@ -37778,6 +37810,28 @@ function useGetProcessingLog(page = 1, pageSize = 10) {
     }
   });
 }
+const aiProviderStore = { current: "openai" };
+function useGetAiProvider() {
+  return useQuery({
+    queryKey: ["aiProvider"],
+    queryFn: async () => {
+      await new Promise((r2) => setTimeout(r2, 100));
+      return aiProviderStore.current;
+    }
+  });
+}
+function useSetAiProvider() {
+  const queryClient2 = useQueryClient();
+  return useMutation({
+    mutationFn: async (provider) => {
+      await new Promise((r2) => setTimeout(r2, 600));
+      aiProviderStore.current = provider;
+    },
+    onSuccess: () => {
+      queryClient2.invalidateQueries({ queryKey: ["aiProvider"] });
+    }
+  });
+}
 function useGetAiToolHealth() {
   return useQuery({
     queryKey: ["aiToolHealth"],
@@ -38117,31 +38171,31 @@ function Layout() {
   ] });
 }
 const HomePage = reactExports.lazy(
-  () => __vitePreload(() => import("./Home-BXoabM69.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6,7]) : void 0).then((m2) => ({ default: m2.HomePage }))
+  () => __vitePreload(() => import("./Home-BN9MBhrH.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6,7]) : void 0).then((m2) => ({ default: m2.HomePage }))
 );
 const ToolsPage = reactExports.lazy(
-  () => __vitePreload(() => import("./Tools-2S7L5-HF.js"), true ? __vite__mapDeps([8,1,9,2,10,11]) : void 0).then((m2) => ({ default: m2.ToolsPage }))
+  () => __vitePreload(() => import("./Tools-Bb6lR_E4.js"), true ? __vite__mapDeps([8,1,9,2,10,11]) : void 0).then((m2) => ({ default: m2.ToolsPage }))
 );
 const StorePage = reactExports.lazy(
-  () => __vitePreload(() => import("./Store-CP8CaPsZ.js"), true ? __vite__mapDeps([12,1,9,13,11,14,15,16,17,5,2,18]) : void 0).then((m2) => ({ default: m2.StorePage }))
+  () => __vitePreload(() => import("./Store-Cti5i7Ge.js"), true ? __vite__mapDeps([12,1,9,13,11,14,15,16,17,5,2,18]) : void 0).then((m2) => ({ default: m2.StorePage }))
 );
 const BlogPage = reactExports.lazy(
-  () => __vitePreload(() => import("./Blog-JwijPXvt.js"), true ? __vite__mapDeps([19,1,2,6,3]) : void 0).then((m2) => ({ default: m2.BlogPage }))
+  () => __vitePreload(() => import("./Blog-DelzdsgB.js"), true ? __vite__mapDeps([19,1,2,6,3]) : void 0).then((m2) => ({ default: m2.BlogPage }))
 );
 const ApiToolPage = reactExports.lazy(
-  () => __vitePreload(() => import("./ApiTool-X1cqkPjD.js"), true ? __vite__mapDeps([20,1,13,21,2,11,18,16]) : void 0).then((m2) => ({ default: m2.ApiToolPage }))
+  () => __vitePreload(() => import("./ApiTool-CAK_0ShQ.js"), true ? __vite__mapDeps([20,1,13,21,2,11,18,16]) : void 0).then((m2) => ({ default: m2.ApiToolPage }))
 );
 const BlogPostPage = reactExports.lazy(
-  () => __vitePreload(() => import("./BlogPost-Dem8PmFv.js"), true ? __vite__mapDeps([22,1,2,23]) : void 0).then((m2) => ({ default: m2.BlogPostPage }))
+  () => __vitePreload(() => import("./BlogPost-Cbf00z_p.js"), true ? __vite__mapDeps([22,1,2,23]) : void 0).then((m2) => ({ default: m2.BlogPostPage }))
 );
 const AdminPage = reactExports.lazy(
-  () => __vitePreload(() => import("./Admin-YeIpbVcZ.js"), true ? __vite__mapDeps([24,1,9,2,4,25,14,26,10,6]) : void 0).then((m2) => ({ default: m2.AdminPage }))
+  () => __vitePreload(() => import("./Admin-zJnIzIH7.js"), true ? __vite__mapDeps([24,1,9,2,4,25,14,26,10,6]) : void 0).then((m2) => ({ default: m2.AdminPage }))
 );
 const AccountPage = reactExports.lazy(
-  () => __vitePreload(() => import("./Account-wOuC-gQX.js"), true ? __vite__mapDeps([27,1,2,10,25,5,7,15,16]) : void 0).then((m2) => ({ default: m2.AccountPage }))
+  () => __vitePreload(() => import("./Account-Dn4PGxpe.js"), true ? __vite__mapDeps([27,1,2,10,25,5,7,15,16]) : void 0).then((m2) => ({ default: m2.AccountPage }))
 );
 const SuperbrainPage = reactExports.lazy(
-  () => __vitePreload(() => import("./Superbrain-DRYpN2yu.js"), true ? __vite__mapDeps([28,1,13,17,21,9,16,7,4,23,26]) : void 0).then((m2) => ({ default: m2.SuperbrainPage }))
+  () => __vitePreload(() => import("./Superbrain-DIX_DrO7.js"), true ? __vite__mapDeps([28,1,13,17,21,9,16,7,4,11,23,26]) : void 0).then((m2) => ({ default: m2.SuperbrainPage }))
 );
 function PageLoader() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4 py-16 space-y-4", children: [
@@ -38235,40 +38289,42 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   /* @__PURE__ */ jsxRuntimeExports.jsx(QueryClientProvider, { client: queryClient, children: /* @__PURE__ */ jsxRuntimeExports.jsx(InternetIdentityProvider, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(App, {}) }) })
 );
 export {
-  React$4 as $,
+  useGetAiToolHealth as $,
   AiToolType as A,
   Button as B,
-  useRunAgent as C,
-  useListAgentRuns as D,
+  useSetAiProvider as C,
+  useSuperbrainSearch as D,
   ExternalLink as E,
-  useListWorkflows as F,
-  useCreateWorkflow as G,
-  useDeleteWorkflow as H,
-  useExecuteWorkflow as I,
-  useListAutopilotTasks as J,
-  useCreateAutopilotTask as K,
+  useRunAgent as F,
+  useListAgentRuns as G,
+  useListWorkflows as H,
+  useCreateWorkflow as I,
+  useDeleteWorkflow as J,
+  useExecuteWorkflow as K,
   Link as L,
-  useSetAutopilotTaskEnabled as M,
-  useDeleteAutopilotTask as N,
-  useWebIntelligenceSearch as O,
-  useCodeAssist as P,
-  ChevronDown as Q,
+  useListAutopilotTasks as M,
+  useCreateAutopilotTask as N,
+  useSetAutopilotTaskEnabled as O,
+  useDeleteAutopilotTask as P,
+  useWebIntelligenceSearch as Q,
   ReactDOM$2 as R,
   Skeleton as S,
   TransactionCategory as T,
   User as U,
-  useGetProcessingLog as V,
-  useGetAiToolHealth as W,
+  useCodeAssist as V,
+  ChevronDown as W,
   X,
-  usePingAiHealth as Y,
+  useGetProcessingLog as Y,
   Zap as Z,
   __vitePreload as _,
   Bot as a,
-  composeRefs as a0,
-  reactDomExports as a1,
-  createSlot as a2,
-  Slot as a3,
-  cva as a4,
+  usePingAiHealth as a0,
+  React$4 as a1,
+  composeRefs as a2,
+  reactDomExports as a3,
+  createSlot as a4,
+  Slot as a5,
+  cva as a6,
   useMySubscription as b,
   createLucideIcon as c,
   useEnhanceText as d,
@@ -38293,5 +38349,5 @@ export {
   useAdminGenerateBlogPost as w,
   SubscriptionStatus as x,
   React2 as y,
-  useSuperbrainSearch as z
+  useGetAiProvider as z
 };

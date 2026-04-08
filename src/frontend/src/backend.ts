@@ -192,12 +192,18 @@ export interface backendInterface {
     _immutableObjectStorageBlobsAreLive(hashes: Array<Uint8Array>): Promise<Array<boolean>>;
     _immutableObjectStorageBlobsToDelete(): Promise<Array<Uint8Array>>;
     _immutableObjectStorageConfirmBlobDeletion(blobs: Array<Uint8Array>): Promise<void>;
+    /**
+     * / Admin: sets the AI provider for all AI features.
+     */
     _immutableObjectStorageCreateCertificate(blobHash: string): Promise<_ImmutableObjectStorageCreateCertificateResult>;
     _immutableObjectStorageRefillCashier(refillInformation: _ImmutableObjectStorageRefillInformation | null): Promise<_ImmutableObjectStorageRefillResult>;
     _immutableObjectStorageUpdateGatewayPrincipals(): Promise<void>;
     _initializeAccessControl(): Promise<void>;
     activateSubscription(_stripeSessionId: string): Promise<void>;
     adminCreateProduct(title: string, description: string, priceInCents: bigint, fileKey: ExternalBlob): Promise<Product>;
+    /**
+     * / Payment system pending — returns informational message.
+     */
     adminGenerateBlogPost(topic: string): Promise<string>;
     assignCallerUserRole(user: Principal, role: UserRole): Promise<void>;
     confirmProductPurchase(productId: bigint, _stripeSessionId: string): Promise<ExternalBlob>;
@@ -217,13 +223,14 @@ export interface backendInterface {
      * / Payment system pending — returns informational message.
      */
     createProductCheckout(_productId: bigint, _successUrl: string, _cancelUrl: string): Promise<string>;
-    /**
-     * / Returns false — payment gateway is pending activation.
-     */
     createSubscriptionCheckout(_successUrl: string, _cancelUrl: string): Promise<string>;
     enhanceText(text: string): Promise<string>;
     extractKeywords(text: string, _stripeSessionId: string, _successUrl: string, _cancelUrl: string): Promise<string>;
     generateBlogPost(topic: string): Promise<BlogPost>;
+    /**
+     * / Returns the currently selected AI provider ("openai" or "claude").
+     */
+    getAiProvider(): Promise<string>;
     getBlogPost(id: bigint): Promise<BlogPost | null>;
     getCallerUserRole(): Promise<UserRole>;
     getMyPurchases(): Promise<Array<Purchase>>;
@@ -243,6 +250,10 @@ export interface backendInterface {
     isStripeConfigured(): Promise<boolean>;
     listBlogPosts(): Promise<Array<BlogPost>>;
     listProducts(): Promise<Array<Product>>;
+    /**
+     * / Admin: sets the AI provider for all AI features.
+     */
+    setAiProvider(provider: string): Promise<void>;
     /**
      * / Payment configuration is disabled.
      */
@@ -547,6 +558,20 @@ export class Backend implements backendInterface {
             return result;
         }
     }
+    async getAiProvider(): Promise<string> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getAiProvider();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getAiProvider();
+            return result;
+        }
+    }
     async getBlogPost(arg0: bigint): Promise<BlogPost | null> {
         if (this.processError) {
             try {
@@ -727,6 +752,20 @@ export class Backend implements backendInterface {
         } else {
             const result = await this.actor.listProducts();
             return from_candid_vec_n35(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async setAiProvider(arg0: string): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.setAiProvider(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.setAiProvider(arg0);
+            return result;
         }
     }
     async setStripeConfiguration(arg0: {

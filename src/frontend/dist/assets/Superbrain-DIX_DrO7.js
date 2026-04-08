@@ -1,14 +1,15 @@
-import { c as createLucideIcon, j as jsxRuntimeExports, g as cn, r as reactExports, y as React2, f as useComposedRefs, s as useIsCallerAdmin, S as Skeleton, n as Brain, a as Bot, z as useSuperbrainSearch, C as useRunAgent, B as Button, Z as Zap, D as useListAgentRuns, F as useListWorkflows, G as useCreateWorkflow, H as useDeleteWorkflow, I as useExecuteWorkflow, J as useListAutopilotTasks, K as useCreateAutopilotTask, M as useSetAutopilotTaskEnabled, N as useDeleteAutopilotTask, O as useWebIntelligenceSearch, E as ExternalLink, P as useCodeAssist, Q as ChevronDown, V as useGetProcessingLog, W as useGetAiToolHealth, Y as usePingAiHealth } from "./index-Ck_WLmR4.js";
-import { B as Badge } from "./badge-B7u9iuU3.js";
-import { C as Card, a as CardContent, c as CardHeader, d as CardTitle } from "./card-DQQwP15G.js";
-import { j as Primitive, a as useLayoutEffect2, g as createContextScope, h as createSlot, b as useControllableState, c as composeEventHandlers, P as Primitive$1, e as useId, u as useCallbackRef, f as Presence } from "./index-BFn_JsQp.js";
-import { T as Textarea, C as CircleCheck } from "./textarea-blTKGDTl.js";
-import { toast as ue } from "./index-ekAEHzq-.js";
-import { C as Clock } from "./clock-DZ6f-DQO.js";
-import { C as CodeXml } from "./code-xml-DELB5ic7.js";
-import { S as Shield, T as TrendingUp } from "./trending-up-thT6eokJ.js";
-import { C as Calendar } from "./calendar-C7Y7jfvF.js";
-import { T as TriangleAlert } from "./triangle-alert-BLV_aGvI.js";
+import { c as createLucideIcon, j as jsxRuntimeExports, g as cn, r as reactExports, y as React2, f as useComposedRefs, s as useIsCallerAdmin, S as Skeleton, n as Brain, a as Bot, z as useGetAiProvider, C as useSetAiProvider, D as useSuperbrainSearch, F as useRunAgent, B as Button, Z as Zap, G as useListAgentRuns, H as useListWorkflows, I as useCreateWorkflow, J as useDeleteWorkflow, K as useExecuteWorkflow, M as useListAutopilotTasks, N as useCreateAutopilotTask, O as useSetAutopilotTaskEnabled, P as useDeleteAutopilotTask, Q as useWebIntelligenceSearch, E as ExternalLink, V as useCodeAssist, W as ChevronDown, Y as useGetProcessingLog, $ as useGetAiToolHealth, a0 as usePingAiHealth } from "./index-BzqSv_hO.js";
+import { B as Badge } from "./badge-Bdz5YH7p.js";
+import { C as Card, a as CardContent, c as CardHeader, d as CardTitle } from "./card-3lRa7qHJ.js";
+import { j as Primitive, a as useLayoutEffect2, g as createContextScope, h as createSlot, b as useControllableState, c as composeEventHandlers, P as Primitive$1, e as useId, u as useCallbackRef, f as Presence } from "./index-BLR3YB04.js";
+import { C as CircleCheck, T as Textarea } from "./textarea-DR_106ag.js";
+import { toast as ue } from "./index-BmK3IJdU.js";
+import { C as Clock } from "./clock-Dqdb3a94.js";
+import { C as CodeXml } from "./code-xml-BJb-v8GE.js";
+import { S as Shield, T as TrendingUp } from "./trending-up-DG6nJDGw.js";
+import { S as Sparkles } from "./sparkles-qtGK9rZ0.js";
+import { C as Calendar } from "./calendar-CXkCUNLQ.js";
+import { T as TriangleAlert } from "./triangle-alert-wKf5k6hD.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -1461,6 +1462,140 @@ function StatusBadge({ status }) {
     }
   );
 }
+const PROVIDERS = [
+  {
+    id: "openai",
+    name: "OpenAI",
+    model: "GPT-4o Mini",
+    modelId: "gpt-4o-mini",
+    desc: "Fast & reliable general AI",
+    accentClass: "border-primary/50 bg-primary/10",
+    dotClass: "bg-primary",
+    badgeClass: "bg-primary/20 text-primary border-primary/40"
+  },
+  {
+    id: "claude",
+    name: "Claude",
+    model: "Claude Haiku",
+    modelId: "claude-haiku-3-5",
+    desc: "Anthropic's advanced reasoning AI",
+    accentClass: "border-amber-500/50 bg-amber-500/10",
+    dotClass: "bg-amber-400",
+    badgeClass: "bg-amber-500/20 text-amber-400 border-amber-500/40"
+  }
+];
+function ProviderChip() {
+  const { data: provider } = useGetAiProvider();
+  const p = PROVIDERS.find((x) => x.id === provider) ?? PROVIDERS[0];
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    Badge,
+    {
+      variant: "outline",
+      className: cn("text-xs gap-1.5 font-mono", p.badgeClass),
+      "data-ocid": "provider-chip",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: cn("h-1.5 w-1.5 rounded-full", p.dotClass) }),
+        p.name,
+        " · ",
+        p.model
+      ]
+    }
+  );
+}
+function AiProviderPanel() {
+  var _a, _b;
+  const { data: provider, isLoading } = useGetAiProvider();
+  const setProvider = useSetAiProvider();
+  const handleSwitch = (id) => {
+    if (id === provider || setProvider.isPending) return;
+    setProvider.mutate(id);
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    Card,
+    {
+      className: "border-border/60 bg-card/60 mb-6",
+      "data-ocid": "ai-provider-panel",
+      children: /* @__PURE__ */ jsxRuntimeExports.jsx(CardContent, { className: "pt-4 pb-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col sm:flex-row items-start sm:items-center gap-4", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex-shrink-0", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-semibold text-muted-foreground uppercase tracking-wider", children: "Active AI Provider" }),
+          isLoading ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-1 h-4 w-28 bg-muted rounded animate-pulse" }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-1.5 mt-0.5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "span",
+              {
+                className: cn(
+                  "h-2 w-2 rounded-full animate-pulse",
+                  ((_a = PROVIDERS.find((p) => p.id === provider)) == null ? void 0 : _a.dotClass) ?? "bg-accent"
+                )
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-sm font-semibold text-foreground", children: [
+              ((_b = PROVIDERS.find((p) => p.id === provider)) == null ? void 0 : _b.name) ?? "OpenAI",
+              " — Online"
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex gap-3 flex-wrap sm:ml-auto", children: PROVIDERS.map((p) => {
+          const isActive = provider === p.id;
+          const isPending = setProvider.isPending && provider !== p.id;
+          return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              type: "button",
+              onClick: () => handleSwitch(p.id),
+              disabled: setProvider.isPending,
+              className: cn(
+                "relative flex items-center gap-3 px-4 py-3 rounded-xl border transition-smooth text-left min-w-[200px]",
+                isActive ? `${p.accentClass} shadow-md` : "border-border/50 bg-muted/20 hover:border-border opacity-70 hover:opacity-100"
+              ),
+              "data-ocid": `provider-card-${p.id}`,
+              children: [
+                isPending && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 flex items-center justify-center rounded-xl bg-background/60", children: /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin text-muted-foreground" }) }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "div",
+                  {
+                    className: cn(
+                      "h-8 w-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-bold font-mono",
+                      isActive ? "bg-background/50" : "bg-muted/40"
+                    ),
+                    children: p.id === "openai" ? /* @__PURE__ */ jsxRuntimeExports.jsx(Brain, { className: "h-4 w-4 text-primary" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "h-4 w-4 text-amber-400" })
+                  }
+                ),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex-1 min-w-0", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-semibold text-foreground", children: p.name }),
+                    isActive && /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      Badge,
+                      {
+                        variant: "outline",
+                        className: cn(
+                          "text-[10px] px-1.5 py-0",
+                          p.badgeClass
+                        ),
+                        children: "Active"
+                      }
+                    )
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-xs font-mono text-muted-foreground", children: p.modelId }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-xs text-muted-foreground mt-0.5", children: p.desc })
+                ] }),
+                isActive && /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  CircleCheck,
+                  {
+                    className: cn(
+                      "h-4 w-4 flex-shrink-0",
+                      p.id === "claude" ? "text-amber-400" : "text-primary"
+                    )
+                  }
+                )
+              ]
+            },
+            p.id
+          );
+        }) })
+      ] }) })
+    }
+  );
+}
 function UnauthorizedView() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     "div",
@@ -1770,7 +1905,10 @@ function AgentsTab() {
       ) })
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3", children: "Agent Registry" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between mb-3", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-sm font-semibold text-muted-foreground uppercase tracking-wider", children: "Agent Registry" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(ProviderChip, {})
+      ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         "div",
         {
@@ -2357,47 +2495,53 @@ function WebIntelTab() {
       {
         className: "border-primary/20 bg-card/80",
         "data-ocid": "web-intel-search",
-        children: /* @__PURE__ */ jsxRuntimeExports.jsx(CardContent, { className: "pt-6", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative flex-1", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Globe, { className: "absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-primary" }),
+        children: /* @__PURE__ */ jsxRuntimeExports.jsxs(CardContent, { className: "pt-6", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative flex-1", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Globe, { className: "absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-primary" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                Input,
+                {
+                  className: "pl-10 h-12 text-base bg-background border-primary/30 focus:border-primary/60",
+                  placeholder: "Search the web for intelligence...",
+                  value: q,
+                  onChange: (e) => setQ(e.target.value),
+                  onKeyDown: (e) => e.key === "Enter" && search.mutate({ query: q, maxResults }),
+                  "data-ocid": "web-intel-input"
+                }
+              )
+            ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsx(
               Input,
               {
-                className: "pl-10 h-12 text-base bg-background border-primary/30 focus:border-primary/60",
-                placeholder: "Search the web for intelligence...",
-                value: q,
-                onChange: (e) => setQ(e.target.value),
-                onKeyDown: (e) => e.key === "Enter" && search.mutate({ query: q, maxResults }),
-                "data-ocid": "web-intel-input"
+                type: "number",
+                min: 1,
+                max: 20,
+                value: maxResults,
+                onChange: (e) => setMaxResults(Number(e.target.value)),
+                className: "w-24 h-12 text-center font-mono bg-background",
+                "data-ocid": "web-intel-max-results"
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              Button,
+              {
+                className: "h-12 px-6 bg-primary/90 hover:bg-primary glow-primary",
+                onClick: () => search.mutate({ query: q, maxResults }),
+                disabled: search.isPending || !q.trim(),
+                "data-ocid": "web-intel-search-btn",
+                children: [
+                  search.isPending ? /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Globe, { className: "h-4 w-4" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-2", children: "Search" })
+                ]
               }
             )
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            Input,
-            {
-              type: "number",
-              min: 1,
-              max: 20,
-              value: maxResults,
-              onChange: (e) => setMaxResults(Number(e.target.value)),
-              className: "w-24 h-12 text-center font-mono bg-background",
-              "data-ocid": "web-intel-max-results"
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            Button,
-            {
-              className: "h-12 px-6 bg-primary/90 hover:bg-primary glow-primary",
-              onClick: () => search.mutate({ query: q, maxResults }),
-              disabled: search.isPending || !q.trim(),
-              "data-ocid": "web-intel-search-btn",
-              children: [
-                search.isPending ? /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Globe, { className: "h-4 w-4" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-2", children: "Search" })
-              ]
-            }
-          )
-        ] }) })
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-end mt-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground mr-2", children: "Powered by" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(ProviderChip, {})
+          ] })
+        ] })
       }
     ),
     search.isPending && /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -2598,20 +2742,26 @@ function CodeTab() {
           }
         )
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        Button,
-        {
-          onClick: handleGenerate,
-          disabled: codeAssist.isPending,
-          className: "bg-primary/90 hover:bg-primary glow-primary",
-          "data-ocid": "generate-code-btn",
-          children: [
-            codeAssist.isPending ? /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin mr-2" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(CodeXml, { className: "h-4 w-4 mr-2" }),
-            " ",
-            "Generate Code"
-          ]
-        }
-      )
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          Button,
+          {
+            onClick: handleGenerate,
+            disabled: codeAssist.isPending,
+            className: "bg-primary/90 hover:bg-primary glow-primary",
+            "data-ocid": "generate-code-btn",
+            children: [
+              codeAssist.isPending ? /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin mr-2" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(CodeXml, { className: "h-4 w-4 mr-2" }),
+              " ",
+              "Generate Code"
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-1.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground", children: "Powered by" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(ProviderChip, {})
+        ] })
+      ] })
     ] }) }),
     codeAssist.data && /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "border-accent/20 bg-card/80", "data-ocid": "code-output", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(CardHeader, { className: "pb-2", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
@@ -3139,72 +3289,75 @@ function SuperbrainPage() {
         )
       ] })
     ] }) }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4 py-6", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Tabs, { defaultValue: "search", "data-ocid": "superbrain-tabs", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        TabsList,
-        {
-          className: "flex flex-wrap h-auto gap-1 bg-muted/40 p-1 mb-6 w-full md:w-auto",
-          "data-ocid": "superbrain-tab-list",
-          children: [
-            {
-              value: "search",
-              label: "Search",
-              icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Search, { className: "h-3.5 w-3.5" })
-            },
-            {
-              value: "agents",
-              label: "Agents",
-              icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Bot, { className: "h-3.5 w-3.5" })
-            },
-            {
-              value: "autopilot",
-              label: "Autopilot",
-              icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: "h-3.5 w-3.5" })
-            },
-            {
-              value: "webintel",
-              label: "Web Intel",
-              icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Globe, { className: "h-3.5 w-3.5" })
-            },
-            {
-              value: "code",
-              label: "Code",
-              icon: /* @__PURE__ */ jsxRuntimeExports.jsx(CodeXml, { className: "h-3.5 w-3.5" })
-            },
-            {
-              value: "processing",
-              label: "Processing",
-              icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Activity, { className: "h-3.5 w-3.5" })
-            },
-            {
-              value: "tools",
-              label: "Tools",
-              icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Heart, { className: "h-3.5 w-3.5" })
-            }
-          ].map(({ value, label, icon }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            TabsTrigger,
-            {
-              value,
-              className: "flex items-center gap-1.5 text-xs px-3 py-1.5",
-              "data-ocid": `tab-${value}`,
-              children: [
-                icon,
-                " ",
-                label
-              ]
-            },
-            value
-          ))
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "search", children: /* @__PURE__ */ jsxRuntimeExports.jsx(SearchTab, {}) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "agents", children: /* @__PURE__ */ jsxRuntimeExports.jsx(AgentsTab, {}) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "autopilot", children: /* @__PURE__ */ jsxRuntimeExports.jsx(AutopilotTab, {}) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "webintel", children: /* @__PURE__ */ jsxRuntimeExports.jsx(WebIntelTab, {}) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "code", children: /* @__PURE__ */ jsxRuntimeExports.jsx(CodeTab, {}) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "processing", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ProcessingHubTab, {}) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "tools", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ToolDashboardTab, {}) })
-    ] }) })
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4 py-6", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(AiProviderPanel, {}),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(Tabs, { defaultValue: "search", "data-ocid": "superbrain-tabs", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          TabsList,
+          {
+            className: "flex flex-wrap h-auto gap-1 bg-muted/40 p-1 mb-6 w-full md:w-auto",
+            "data-ocid": "superbrain-tab-list",
+            children: [
+              {
+                value: "search",
+                label: "Search",
+                icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Search, { className: "h-3.5 w-3.5" })
+              },
+              {
+                value: "agents",
+                label: "Agents",
+                icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Bot, { className: "h-3.5 w-3.5" })
+              },
+              {
+                value: "autopilot",
+                label: "Autopilot",
+                icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: "h-3.5 w-3.5" })
+              },
+              {
+                value: "webintel",
+                label: "Web Intel",
+                icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Globe, { className: "h-3.5 w-3.5" })
+              },
+              {
+                value: "code",
+                label: "Code",
+                icon: /* @__PURE__ */ jsxRuntimeExports.jsx(CodeXml, { className: "h-3.5 w-3.5" })
+              },
+              {
+                value: "processing",
+                label: "Processing",
+                icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Activity, { className: "h-3.5 w-3.5" })
+              },
+              {
+                value: "tools",
+                label: "Tools",
+                icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Heart, { className: "h-3.5 w-3.5" })
+              }
+            ].map(({ value, label, icon }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              TabsTrigger,
+              {
+                value,
+                className: "flex items-center gap-1.5 text-xs px-3 py-1.5",
+                "data-ocid": `tab-${value}`,
+                children: [
+                  icon,
+                  " ",
+                  label
+                ]
+              },
+              value
+            ))
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "search", children: /* @__PURE__ */ jsxRuntimeExports.jsx(SearchTab, {}) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "agents", children: /* @__PURE__ */ jsxRuntimeExports.jsx(AgentsTab, {}) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "autopilot", children: /* @__PURE__ */ jsxRuntimeExports.jsx(AutopilotTab, {}) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "webintel", children: /* @__PURE__ */ jsxRuntimeExports.jsx(WebIntelTab, {}) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "code", children: /* @__PURE__ */ jsxRuntimeExports.jsx(CodeTab, {}) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "processing", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ProcessingHubTab, {}) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(TabsContent, { value: "tools", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ToolDashboardTab, {}) })
+      ] })
+    ] })
   ] });
 }
 export {

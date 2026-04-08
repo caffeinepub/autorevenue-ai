@@ -186,6 +186,7 @@ export const idlService = IDL.Service({
       [],
     ),
   'generateBlogPost' : IDL.Func([IDL.Text], [BlogPost], []),
+  'getAiProvider' : IDL.Func([], [IDL.Text], ['query']),
   'getBlogPost' : IDL.Func([IDL.Nat], [IDL.Opt(BlogPost)], ['query']),
   'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
   'getMyPurchases' : IDL.Func([], [IDL.Vec(Purchase)], ['query']),
@@ -207,6 +208,7 @@ export const idlService = IDL.Service({
   'isStripeConfigured' : IDL.Func([], [IDL.Bool], ['query']),
   'listBlogPosts' : IDL.Func([], [IDL.Vec(BlogPost)], ['query']),
   'listProducts' : IDL.Func([], [IDL.Vec(Product)], ['query']),
+  'setAiProvider' : IDL.Func([IDL.Text], [], []),
   'setStripeConfiguration' : IDL.Func(
       [IDL.Record({ 'webhookSecret' : IDL.Text, 'secretKey' : IDL.Text })],
       [],
@@ -435,6 +437,7 @@ export const idlFactory = ({ IDL }) => {
         [],
       ),
     'generateBlogPost' : IDL.Func([IDL.Text], [BlogPost], []),
+    'getAiProvider' : IDL.Func([], [IDL.Text], ['query']),
     'getBlogPost' : IDL.Func([IDL.Nat], [IDL.Opt(BlogPost)], ['query']),
     'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
     'getMyPurchases' : IDL.Func([], [IDL.Vec(Purchase)], ['query']),
@@ -456,6 +459,7 @@ export const idlFactory = ({ IDL }) => {
     'isStripeConfigured' : IDL.Func([], [IDL.Bool], ['query']),
     'listBlogPosts' : IDL.Func([], [IDL.Vec(BlogPost)], ['query']),
     'listProducts' : IDL.Func([], [IDL.Vec(Product)], ['query']),
+    'setAiProvider' : IDL.Func([IDL.Text], [], []),
     'setStripeConfiguration' : IDL.Func(
         [IDL.Record({ 'webhookSecret' : IDL.Text, 'secretKey' : IDL.Text })],
         [],

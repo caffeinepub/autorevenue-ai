@@ -885,6 +885,34 @@ export function useGetProcessingLog(page = 1, pageSize = 10) {
   });
 }
 
+// ---- Superbrain: AI Provider ----
+export type AiProvider = "openai" | "claude";
+
+const aiProviderStore = { current: "openai" as AiProvider };
+
+export function useGetAiProvider() {
+  return useQuery<AiProvider>({
+    queryKey: ["aiProvider"],
+    queryFn: async () => {
+      await new Promise((r) => setTimeout(r, 100));
+      return aiProviderStore.current;
+    },
+  });
+}
+
+export function useSetAiProvider() {
+  const queryClient = useQueryClient();
+  return useMutation<void, Error, AiProvider>({
+    mutationFn: async (provider) => {
+      await new Promise((r) => setTimeout(r, 600));
+      aiProviderStore.current = provider;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["aiProvider"] });
+    },
+  });
+}
+
 // ---- Superbrain: AI Tool Health ----
 export function useGetAiToolHealth() {
   return useQuery<AiToolHealth>({

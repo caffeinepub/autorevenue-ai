@@ -12,6 +12,7 @@ import PayTypes "../types/payperuse";
 import SubTypes "../types/subscription";
 import AdminLib "../lib/admin";
 import StoreLib "../lib/store";
+import AIProvider "../lib/aiProvider";
 
 mixin (
   accessControlState : AccessControl.AccessControlState,
@@ -20,6 +21,7 @@ mixin (
   purchases : List.List<StoreTypes.Purchase>,
   usageHistory : List.List<PayTypes.UsageRecord>,
   transactions : List.List<AdminTypes.Transaction>,
+  providerRef : { var value : Text },
 ) {
   let SUBSCRIPTION_PRICE_CENTS : Nat = 999; // $9.99/mo
 
@@ -39,23 +41,18 @@ mixin (
     AdminLib.listRecentTransactions(transactions, limit);
   };
 
-  /// Admin: manually trigger AI blog post generation via OpenAI.
-  /// Returns the generated post title for confirmation.
+  /// Admin: manually trigger AI blog post generation.
+  /// Returns the generated post topic for confirmation.
   public shared ({ caller }) func adminGenerateBlogPost(topic : Text) : async Text {
     if (not AccessControl.hasPermission(accessControlState, caller, #admin)) {
       Runtime.trap("Unauthorized: Only admins can generate blog posts");
     };
+    let provider : AIProvider.AIProvider = if (providerRef.value == "claude") #claude else #openai;
+    let model = AIProvider.defaultModel(provider);
     let prompt = "Write an engaging blog post about: " # topic # ". Include 2-3 affiliate product recommendations naturally in the post. Format your response as JSON with fields: title (string), body (string), affiliateLinks (array of objects with linkLabel and url fields).";
-    let requestBody = "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"" # prompt # "\"}],\"max_tokens\":1500}";
-    let headers : [OutCall.Header] = [
-      { name = "Content-Type"; value = "application/json" },
-    ];
-    let _responseJson = await OutCall.httpPostRequest(
-      "https://api.openai.com/v1/chat/completions",
-      headers,
-      requestBody,
-      transformAdmin,
-    );
+    let (url, tupleHeaders, requestBody) = AIProvider.buildRequest(provider, model, [{ role = "user"; content = prompt }], 1500);
+    let headers = AIProvider.toOutCallHeaders(tupleHeaders);
+    let _responseJson = await OutCall.httpPostRequest(url, headers, requestBody, transformAdmin);
     "Blog post generated for topic: " # topic;
   };
 

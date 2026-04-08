@@ -57,6 +57,29 @@ actor {
     OutCall.transform(input);
   };
 
+  // --- AI Provider Selection ---
+  // Single mutable record — both actor functions and mixins share the same reference
+  let aiProviderRef = { var value : Text = "openai" };
+
+  /// Returns the currently selected AI provider ("openai" or "claude").
+  public query ({ caller }) func getAiProvider() : async Text {
+    if (not AccessControl.hasPermission(accessControlState, caller, #admin)) {
+      Runtime.trap("Unauthorized: Only admins can read AI provider settings");
+    };
+    aiProviderRef.value;
+  };
+
+  /// Admin: sets the AI provider for all AI features.
+  public shared ({ caller }) func setAiProvider(provider : Text) : async () {
+    if (not AccessControl.hasPermission(accessControlState, caller, #admin)) {
+      Runtime.trap("Unauthorized: Only admins can change AI provider");
+    };
+    if (provider != "openai" and provider != "claude") {
+      Runtime.trap("Invalid provider: must be 'openai' or 'claude'");
+    };
+    aiProviderRef.value := provider;
+  };
+
   // --- Shared State ---
   let subscriptions = Map.empty<Principal, SubTypes.UserSubscription>();
   let products = Map.empty<Nat, StoreTypes.Product>();
@@ -66,9 +89,9 @@ actor {
   let transactions = List.empty<AdminTypes.Transaction>();
 
   // --- Domain Mixins ---
-  include SubscriptionMixin(accessControlState, subscriptions);
+  include SubscriptionMixin(accessControlState, subscriptions, aiProviderRef);
   include StoreMixin(accessControlState, products, purchases, transactions);
-  include BlogMixin(accessControlState, posts);
-  include PayPerUseMixin(accessControlState, usageHistory, transactions);
-  include AdminMixin(accessControlState, subscriptions, products, purchases, usageHistory, transactions);
+  include BlogMixin(accessControlState, posts, aiProviderRef);
+  include PayPerUseMixin(accessControlState, usageHistory, transactions, aiProviderRef);
+  include AdminMixin(accessControlState, subscriptions, products, purchases, usageHistory, transactions, aiProviderRef);
 };

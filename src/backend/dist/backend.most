@@ -75,6 +75,7 @@ actor {
       var adminAssigned : Bool;
       userRoles : Map__605269027<Principal, UserRole__1054455867>
     };
+  stable aiProviderRef : {var value : Text};
   stable posts :
     {
       var blockIndex : Nat__490723111;

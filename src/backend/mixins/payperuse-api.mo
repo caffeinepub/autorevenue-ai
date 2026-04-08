@@ -7,11 +7,13 @@ import PayTypes "../types/payperuse";
 import AdminTypes "../types/admin";
 import PayLib "../lib/payperuse";
 import AdminLib "../lib/admin";
+import AIProvider "../lib/aiProvider";
 
 mixin (
   accessControlState : AccessControl.AccessControlState,
   usageHistory : List.List<PayTypes.UsageRecord>,
   transactions : List.List<AdminTypes.Transaction>,
+  providerRef : { var value : Text },
 ) {
   let PAY_PER_USE_PRICE_CENTS : Nat = 0; // Free while payment gateway is pending
 
@@ -20,29 +22,16 @@ mixin (
     if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
       Runtime.trap("Unauthorized: Must be logged in");
     };
+    let provider : AIProvider.AIProvider = if (providerRef.value == "claude") #claude else #openai;
+    let model = AIProvider.defaultModel(provider);
     let prompt = "Please provide a concise summary of the following text: " # text;
-    let requestBody = "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"" # prompt # "\"}],\"max_tokens\":300}";
-    let headers : [OutCall.Header] = [
-      { name = "Content-Type"; value = "application/json" },
-    ];
-    let response = await OutCall.httpPostRequest(
-      "https://api.openai.com/v1/chat/completions",
-      headers,
-      requestBody,
-      transformPayPerUse,
-    );
+    let (url, tupleHeaders, requestBody) = AIProvider.buildRequest(provider, model, [{ role = "user"; content = prompt }], 300);
+    let headers = AIProvider.toOutCallHeaders(tupleHeaders);
+    let response = await OutCall.httpPostRequest(url, headers, requestBody, transformPayPerUse);
     let now = Time.now();
     PayLib.recordUsage(usageHistory, caller, #summarize, "free", PAY_PER_USE_PRICE_CENTS, now);
     let nextTxId = transactions.size();
-    AdminLib.recordTransaction(
-      transactions,
-      nextTxId,
-      caller,
-      PAY_PER_USE_PRICE_CENTS,
-      "Pay-per-use: summarize",
-      #payPerUse,
-      now,
-    );
+    AdminLib.recordTransaction(transactions, nextTxId, caller, PAY_PER_USE_PRICE_CENTS, "Pay-per-use: summarize", #payPerUse, now);
     response;
   };
 
@@ -51,29 +40,16 @@ mixin (
     if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
       Runtime.trap("Unauthorized: Must be logged in");
     };
+    let provider : AIProvider.AIProvider = if (providerRef.value == "claude") #claude else #openai;
+    let model = AIProvider.defaultModel(provider);
     let prompt = "Extract the key topics and keywords from the following text. Return them as a JSON array of strings: " # text;
-    let requestBody = "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"" # prompt # "\"}],\"max_tokens\":200}";
-    let headers : [OutCall.Header] = [
-      { name = "Content-Type"; value = "application/json" },
-    ];
-    let response = await OutCall.httpPostRequest(
-      "https://api.openai.com/v1/chat/completions",
-      headers,
-      requestBody,
-      transformPayPerUse,
-    );
+    let (url, tupleHeaders, requestBody) = AIProvider.buildRequest(provider, model, [{ role = "user"; content = prompt }], 200);
+    let headers = AIProvider.toOutCallHeaders(tupleHeaders);
+    let response = await OutCall.httpPostRequest(url, headers, requestBody, transformPayPerUse);
     let now = Time.now();
     PayLib.recordUsage(usageHistory, caller, #extractKeywords, "free", PAY_PER_USE_PRICE_CENTS, now);
     let nextTxId = transactions.size();
-    AdminLib.recordTransaction(
-      transactions,
-      nextTxId,
-      caller,
-      PAY_PER_USE_PRICE_CENTS,
-      "Pay-per-use: extractKeywords",
-      #payPerUse,
-      now,
-    );
+    AdminLib.recordTransaction(transactions, nextTxId, caller, PAY_PER_USE_PRICE_CENTS, "Pay-per-use: extractKeywords", #payPerUse, now);
     response;
   };
 

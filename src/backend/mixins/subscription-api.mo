@@ -7,10 +7,12 @@ import AccessControl "mo:caffeineai-authorization/access-control";
 import OutCall "mo:caffeineai-http-outcalls/outcall";
 import Types "../types/subscription";
 import SubLib "../lib/subscription";
+import AIProvider "../lib/aiProvider";
 
 mixin (
   accessControlState : AccessControl.AccessControlState,
   subscriptions : Map.Map<Principal, Types.UserSubscription>,
+  providerRef : { var value : Text },
 ) {
 
   /// Returns the caller's current subscription status.
@@ -37,7 +39,7 @@ mixin (
     "payment_pending: Payment gateway integration is pending. Subscription features are currently free.";
   };
 
-  /// Activates subscription directly without Stripe verification.
+  /// Activates subscription directly without payment verification.
   public shared ({ caller }) func activateSubscription(_stripeSessionId : Text) : async () {
     if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
       Runtime.trap("Unauthorized: Must be logged in");
@@ -67,17 +69,12 @@ mixin (
     if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
       Runtime.trap("Unauthorized: Must be logged in");
     };
+    let provider : AIProvider.AIProvider = if (providerRef.value == "claude") #claude else #openai;
+    let model = AIProvider.defaultModel(provider);
     let prompt = "Enhance and improve the following text, making it more professional and clear: " # text;
-    let requestBody = "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"" # prompt # "\"}],\"max_tokens\":500}";
-    let headers : [OutCall.Header] = [
-      { name = "Content-Type"; value = "application/json" },
-    ];
-    let response = await OutCall.httpPostRequest(
-      "https://api.openai.com/v1/chat/completions",
-      headers,
-      requestBody,
-      transformSubscription,
-    );
+    let (url, tupleHeaders, requestBody) = AIProvider.buildRequest(provider, model, [{ role = "user"; content = prompt }], 500);
+    let headers = AIProvider.toOutCallHeaders(tupleHeaders);
+    let response = await OutCall.httpPostRequest(url, headers, requestBody, transformSubscription);
     SubLib.incrementAiCallCount(subscriptions, caller);
     response;
   };

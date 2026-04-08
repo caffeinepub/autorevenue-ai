@@ -106,6 +106,9 @@ export interface _SERVICE {
     [Array<Uint8Array>],
     undefined
   >,
+  /**
+   * / Admin: sets the AI provider for all AI features.
+   */
   '_immutableObjectStorageCreateCertificate' : ActorMethod<
     [string],
     _ImmutableObjectStorageCreateCertificateResult
@@ -121,6 +124,9 @@ export interface _SERVICE {
     [string, string, bigint, ExternalBlob],
     Product
   >,
+  /**
+   * / Payment system pending — returns informational message.
+   */
   'adminGenerateBlogPost' : ActorMethod<[string], string>,
   'assignCallerUserRole' : ActorMethod<[Principal, UserRole], undefined>,
   'confirmProductPurchase' : ActorMethod<[bigint, string], ExternalBlob>,
@@ -152,13 +158,14 @@ export interface _SERVICE {
    * / Payment system pending — returns informational message.
    */
   'createProductCheckout' : ActorMethod<[bigint, string, string], string>,
-  /**
-   * / Returns false — payment gateway is pending activation.
-   */
   'createSubscriptionCheckout' : ActorMethod<[string, string], string>,
   'enhanceText' : ActorMethod<[string], string>,
   'extractKeywords' : ActorMethod<[string, string, string, string], string>,
   'generateBlogPost' : ActorMethod<[string], BlogPost>,
+  /**
+   * / Returns the currently selected AI provider ("openai" or "claude").
+   */
+  'getAiProvider' : ActorMethod<[], string>,
   'getBlogPost' : ActorMethod<[bigint], [] | [BlogPost]>,
   'getCallerUserRole' : ActorMethod<[], UserRole>,
   'getMyPurchases' : ActorMethod<[], Array<Purchase>>,
@@ -178,6 +185,10 @@ export interface _SERVICE {
   'isStripeConfigured' : ActorMethod<[], boolean>,
   'listBlogPosts' : ActorMethod<[], Array<BlogPost>>,
   'listProducts' : ActorMethod<[], Array<Product>>,
+  /**
+   * / Admin: sets the AI provider for all AI features.
+   */
+  'setAiProvider' : ActorMethod<[string], undefined>,
   /**
    * / Payment configuration is disabled.
    */

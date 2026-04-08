@@ -30,6 +30,7 @@ import {
   RefreshCw,
   Search,
   Shield,
+  Sparkles,
   Trash2,
   TrendingUp,
   Zap,
@@ -41,6 +42,7 @@ import { useIsCallerAdmin } from "../hooks/useBackend";
 import type {
   AgentRun,
   AgentType,
+  AiProvider,
   CodeLanguage,
   SearchResult,
   WorkflowStepDef,
@@ -52,6 +54,7 @@ import {
   useDeleteAutopilotTask,
   useDeleteWorkflow,
   useExecuteWorkflow,
+  useGetAiProvider,
   useGetAiToolHealth,
   useGetProcessingLog,
   useListAgentRuns,
@@ -59,6 +62,7 @@ import {
   useListWorkflows,
   usePingAiHealth,
   useRunAgent,
+  useSetAiProvider,
   useSetAutopilotTaskEnabled,
   useSuperbrainSearch,
   useWebIntelligenceSearch,
@@ -165,6 +169,172 @@ function StatusBadge({ status }: { status: string }) {
     >
       {status}
     </Badge>
+  );
+}
+
+// ---- Provider metadata ----
+const PROVIDERS: {
+  id: AiProvider;
+  name: string;
+  model: string;
+  modelId: string;
+  desc: string;
+  accentClass: string;
+  dotClass: string;
+  badgeClass: string;
+}[] = [
+  {
+    id: "openai",
+    name: "OpenAI",
+    model: "GPT-4o Mini",
+    modelId: "gpt-4o-mini",
+    desc: "Fast & reliable general AI",
+    accentClass: "border-primary/50 bg-primary/10",
+    dotClass: "bg-primary",
+    badgeClass: "bg-primary/20 text-primary border-primary/40",
+  },
+  {
+    id: "claude",
+    name: "Claude",
+    model: "Claude Haiku",
+    modelId: "claude-haiku-3-5",
+    desc: "Anthropic's advanced reasoning AI",
+    accentClass: "border-amber-500/50 bg-amber-500/10",
+    dotClass: "bg-amber-400",
+    badgeClass: "bg-amber-500/20 text-amber-400 border-amber-500/40",
+  },
+];
+
+// ---- Small inline chip showing active provider ----
+function ProviderChip() {
+  const { data: provider } = useGetAiProvider();
+  const p = PROVIDERS.find((x) => x.id === provider) ?? PROVIDERS[0];
+  return (
+    <Badge
+      variant="outline"
+      className={cn("text-xs gap-1.5 font-mono", p.badgeClass)}
+      data-ocid="provider-chip"
+    >
+      <span className={cn("h-1.5 w-1.5 rounded-full", p.dotClass)} />
+      {p.name} · {p.model}
+    </Badge>
+  );
+}
+
+// ---- AI Provider Panel (shown above tabs) ----
+function AiProviderPanel() {
+  const { data: provider, isLoading } = useGetAiProvider();
+  const setProvider = useSetAiProvider();
+
+  const handleSwitch = (id: AiProvider) => {
+    if (id === provider || setProvider.isPending) return;
+    setProvider.mutate(id);
+  };
+
+  return (
+    <Card
+      className="border-border/60 bg-card/60 mb-6"
+      data-ocid="ai-provider-panel"
+    >
+      <CardContent className="pt-4 pb-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div className="flex-shrink-0">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              Active AI Provider
+            </p>
+            {isLoading ? (
+              <div className="mt-1 h-4 w-28 bg-muted rounded animate-pulse" />
+            ) : (
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <span
+                  className={cn(
+                    "h-2 w-2 rounded-full animate-pulse",
+                    PROVIDERS.find((p) => p.id === provider)?.dotClass ??
+                      "bg-accent",
+                  )}
+                />
+                <span className="text-sm font-semibold text-foreground">
+                  {PROVIDERS.find((p) => p.id === provider)?.name ?? "OpenAI"} —
+                  Online
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div className="flex gap-3 flex-wrap sm:ml-auto">
+            {PROVIDERS.map((p) => {
+              const isActive = provider === p.id;
+              const isPending = setProvider.isPending && provider !== p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => handleSwitch(p.id)}
+                  disabled={setProvider.isPending}
+                  className={cn(
+                    "relative flex items-center gap-3 px-4 py-3 rounded-xl border transition-smooth text-left min-w-[200px]",
+                    isActive
+                      ? `${p.accentClass} shadow-md`
+                      : "border-border/50 bg-muted/20 hover:border-border opacity-70 hover:opacity-100",
+                  )}
+                  data-ocid={`provider-card-${p.id}`}
+                >
+                  {isPending && (
+                    <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-background/60">
+                      <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+                    </div>
+                  )}
+                  <div
+                    className={cn(
+                      "h-8 w-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-bold font-mono",
+                      isActive ? "bg-background/50" : "bg-muted/40",
+                    )}
+                  >
+                    {p.id === "openai" ? (
+                      <Brain className="h-4 w-4 text-primary" />
+                    ) : (
+                      <Sparkles className="h-4 w-4 text-amber-400" />
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold text-foreground">
+                        {p.name}
+                      </span>
+                      {isActive && (
+                        <Badge
+                          variant="outline"
+                          className={cn(
+                            "text-[10px] px-1.5 py-0",
+                            p.badgeClass,
+                          )}
+                        >
+                          Active
+                        </Badge>
+                      )}
+                    </div>
+                    <div className="text-xs font-mono text-muted-foreground">
+                      {p.modelId}
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      {p.desc}
+                    </div>
+                  </div>
+                  {isActive && (
+                    <CheckCircle2
+                      className={cn(
+                        "h-4 w-4 flex-shrink-0",
+                        p.id === "claude" ? "text-amber-400" : "text-primary",
+                      )}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -511,9 +681,12 @@ function AgentsTab() {
 
       {/* Agent Registry Grid */}
       <div>
-        <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-          Agent Registry
-        </h3>
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
+            Agent Registry
+          </h3>
+          <ProviderChip />
+        </div>
         <div
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
           data-ocid="agent-registry"
@@ -1216,6 +1389,12 @@ function WebIntelTab() {
               <span className="ml-2">Search</span>
             </Button>
           </div>
+          <div className="flex items-center justify-end mt-2">
+            <span className="text-xs text-muted-foreground mr-2">
+              Powered by
+            </span>
+            <ProviderChip />
+          </div>
         </CardContent>
       </Card>
 
@@ -1418,19 +1597,25 @@ function CodeTab() {
               />
             )}
           </div>
-          <Button
-            onClick={handleGenerate}
-            disabled={codeAssist.isPending}
-            className="bg-primary/90 hover:bg-primary glow-primary"
-            data-ocid="generate-code-btn"
-          >
-            {codeAssist.isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin mr-2" />
-            ) : (
-              <Code2 className="h-4 w-4 mr-2" />
-            )}{" "}
-            Generate Code
-          </Button>
+          <div className="flex items-center justify-between gap-3">
+            <Button
+              onClick={handleGenerate}
+              disabled={codeAssist.isPending}
+              className="bg-primary/90 hover:bg-primary glow-primary"
+              data-ocid="generate-code-btn"
+            >
+              {codeAssist.isPending ? (
+                <Loader2 className="h-4 w-4 animate-spin mr-2" />
+              ) : (
+                <Code2 className="h-4 w-4 mr-2" />
+              )}{" "}
+              Generate Code
+            </Button>
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs text-muted-foreground">Powered by</span>
+              <ProviderChip />
+            </div>
+          </div>
         </CardContent>
       </Card>
 
@@ -2088,6 +2273,9 @@ export function SuperbrainPage() {
 
       {/* Tabs */}
       <div className="container mx-auto px-4 py-6">
+        {/* AI Provider Panel */}
+        <AiProviderPanel />
+
         <Tabs defaultValue="search" data-ocid="superbrain-tabs">
           <TabsList
             className="flex flex-wrap h-auto gap-1 bg-muted/40 p-1 mb-6 w-full md:w-auto"

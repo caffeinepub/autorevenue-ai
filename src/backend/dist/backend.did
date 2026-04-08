@@ -120,6 +120,7 @@ service : {
   _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
   _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
   _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  /// Admin: sets the AI provider for all AI features.
   _immutableObjectStorageCreateCertificate: (blobHash: text) ->
    (_ImmutableObjectStorageCreateCertificateResult);
   _immutableObjectStorageRefillCashier: (refillInformation:
@@ -130,6 +131,7 @@ service : {
   activateSubscription: (_stripeSessionId: text) -> ();
   adminCreateProduct: (title: text, description: text, priceInCents: 
    nat, fileKey: ExternalBlob) -> (Product);
+  /// Payment system pending — returns informational message.
   adminGenerateBlogPost: (topic: text) -> (text);
   assignCallerUserRole: (user: principal, role: UserRole) -> ();
   confirmProductPurchase: (productId: nat, _stripeSessionId: text) ->
@@ -151,12 +153,13 @@ service : {
   /// Payment system pending — returns informational message.
   createProductCheckout: (_productId: nat, _successUrl: text, _cancelUrl:
    text) -> (text);
-  /// Returns false — payment gateway is pending activation.
   createSubscriptionCheckout: (_successUrl: text, _cancelUrl: text) -> (text);
   enhanceText: ("text": text) -> (text);
   extractKeywords: ("text": text, _stripeSessionId: text, _successUrl: 
    text, _cancelUrl: text) -> (text);
   generateBlogPost: (topic: text) -> (BlogPost);
+  /// Returns the currently selected AI provider ("openai" or "claude").
+  getAiProvider: () -> (text) query;
   getBlogPost: (id: nat) -> (opt BlogPost) query;
   getCallerUserRole: () -> (UserRole) query;
   getMyPurchases: () -> (vec Purchase) query;
@@ -172,6 +175,8 @@ service : {
   isStripeConfigured: () -> (bool) query;
   listBlogPosts: () -> (vec BlogPost) query;
   listProducts: () -> (vec Product) query;
+  /// Admin: sets the AI provider for all AI features.
+  setAiProvider: (provider: text) -> ();
   /// Payment configuration is disabled.
   setStripeConfiguration: (_config:
    record {
