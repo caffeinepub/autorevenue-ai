@@ -1,4 +1,4 @@
-import { c as createLucideIcon } from "./index-B7XSbfWB.js";
+import { c as createLucideIcon } from "./index-Ck_WLmR4.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -7,10 +7,9 @@ import { c as createLucideIcon } from "./index-B7XSbfWB.js";
  */
 const __iconNode = [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-  ["path", { d: "m15 9-6 6", key: "1uzhvr" }],
-  ["path", { d: "m9 9 6 6", key: "z0biqf" }]
+  ["polyline", { points: "12 6 12 12 16 14", key: "68esgv" }]
 ];
-const CircleX = createLucideIcon("circle-x", __iconNode);
+const Clock = createLucideIcon("clock", __iconNode);
 export {
-  CircleX as C
+  Clock as C
 };

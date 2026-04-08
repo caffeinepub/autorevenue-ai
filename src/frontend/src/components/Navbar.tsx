@@ -1,9 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Link, useLocation } from "@tanstack/react-router";
-import { LogIn, LogOut, Menu, User, X, Zap } from "lucide-react";
+import { Brain, LogIn, LogOut, Menu, User, X, Zap } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
+import { useIsCallerAdmin } from "../hooks/useBackend";
 
 const NAV_LINKS = [
   { label: "Tools", href: "/tools" },
@@ -18,6 +19,7 @@ export function Navbar() {
     useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const { data: isAdmin } = useIsCallerAdmin();
 
   const shortPrincipal = principalText
     ? `${principalText.slice(0, 5)}...${principalText.slice(-3)}`
@@ -66,6 +68,21 @@ export function Navbar() {
               </Link>
             );
           })}
+          {isAdmin && (
+            <Link
+              to="/superbrain"
+              className={cn(
+                "px-3 py-1.5 rounded-md text-sm font-medium transition-smooth flex items-center gap-1.5",
+                location.pathname.startsWith("/superbrain")
+                  ? "text-primary bg-primary/10 border border-primary/20"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/50",
+              )}
+              data-ocid="nav-superbrain"
+            >
+              <Brain className="h-3.5 w-3.5" />
+              Superbrain
+            </Link>
+          )}
         </nav>
 
         {/* Auth + mobile toggle */}
@@ -147,6 +164,22 @@ export function Navbar() {
                 </Link>
               );
             })}
+            {isAdmin && (
+              <Link
+                to="/superbrain"
+                onClick={() => setMobileOpen(false)}
+                className={cn(
+                  "px-3 py-2 rounded-md text-sm font-medium transition-smooth flex items-center gap-1.5",
+                  location.pathname.startsWith("/superbrain")
+                    ? "text-primary bg-primary/10"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/50",
+                )}
+                data-ocid="nav-mobile-superbrain"
+              >
+                <Brain className="h-3.5 w-3.5" />
+                Superbrain
+              </Link>
+            )}
             <div className="mt-3 pt-3 border-t border-border">
               {isAuthenticated ? (
                 <div className="flex flex-col gap-2">

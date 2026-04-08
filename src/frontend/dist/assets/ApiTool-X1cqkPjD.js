@@ -1,50 +1,11 @@
-import { c as createLucideIcon, j as jsxRuntimeExports, h as cn, u as useAuth, r as reactExports, Z as Zap, S as Skeleton, B as Button } from "./index-B7XSbfWB.js";
-import { m as motion, B as Badge } from "./proxy-whuL9X2s.js";
-import { C as Card, d as CardHeader, e as CardTitle, a as CardContent, c as CircleAlert } from "./card-CuVIOplq.js";
-import { e as useActor, A as AiToolType, f as useMyUsageHistory, g as createActor } from "./useBackend-Da8Nj6aB.js";
-import { S as Sparkles } from "./sparkles-CZFaZKsg.js";
-import { C as Clock } from "./clock-r4iMNlRO.js";
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$5 = [
-  [
-    "path",
-    {
-      d: "M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z",
-      key: "l5xja"
-    }
-  ],
-  [
-    "path",
-    {
-      d: "M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z",
-      key: "ep3f8r"
-    }
-  ],
-  ["path", { d: "M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4", key: "1p4c4q" }],
-  ["path", { d: "M17.599 6.5a3 3 0 0 0 .399-1.375", key: "tmeiqw" }],
-  ["path", { d: "M6.003 5.125A3 3 0 0 0 6.401 6.5", key: "105sqy" }],
-  ["path", { d: "M3.477 10.896a4 4 0 0 1 .585-.396", key: "ql3yin" }],
-  ["path", { d: "M19.938 10.5a4 4 0 0 1 .585.396", key: "1qfode" }],
-  ["path", { d: "M6 18a4 4 0 0 1-1.967-.516", key: "2e4loj" }],
-  ["path", { d: "M19.967 17.484A4 4 0 0 1 18 18", key: "159ez6" }]
-];
-const Brain = createLucideIcon("brain", __iconNode$5);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$4 = [
-  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-  ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
-];
-const CircleCheck = createLucideIcon("circle-check", __iconNode$4);
+import { c as createLucideIcon, u as useAuth, l as useActor, r as reactExports, A as AiToolType, j as jsxRuntimeExports, Z as Zap, S as Skeleton, B as Button, m as useMyUsageHistory, n as Brain, o as createActor } from "./index-Ck_WLmR4.js";
+import { B as Badge } from "./badge-B7u9iuU3.js";
+import { C as Card, c as CardHeader, d as CardTitle, a as CardContent } from "./card-DQQwP15G.js";
+import { T as Textarea, C as CircleCheck } from "./textarea-blTKGDTl.js";
+import { m as motion } from "./proxy-9DECdQl-.js";
+import { S as Sparkles } from "./sparkles-o9hcL6tx.js";
+import { C as CircleAlert } from "./circle-alert-DGOd0tGb.js";
+import { C as Clock } from "./clock-DZ6f-DQO.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -98,19 +59,6 @@ const __iconNode = [
   ["circle", { cx: "7.5", cy: "7.5", r: ".5", fill: "currentColor", key: "kqv944" }]
 ];
 const Tag = createLucideIcon("tag", __iconNode);
-function Textarea({ className, ...props }) {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx(
-    "textarea",
-    {
-      "data-slot": "textarea",
-      className: cn(
-        "border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 flex field-sizing-content min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
-        className
-      ),
-      ...props
-    }
-  );
-}
 const TOOL_OPTIONS = [
   {
     id: AiToolType.summarize,

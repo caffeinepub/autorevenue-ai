@@ -16,9 +16,9 @@ import StoreMixin "mixins/store-api";
 import BlogMixin "mixins/blog-api";
 import PayPerUseMixin "mixins/payperuse-api";
 import AdminMixin "mixins/admin-api";
-import Migration "migration";
 
-(with migration = Migration.run)
+
+
 actor {
   // --- Authorization ---
   let accessControlState = AccessControl.initState();

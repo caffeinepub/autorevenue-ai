@@ -32,6 +32,9 @@ const AdminPage = lazy(() =>
 const AccountPage = lazy(() =>
   import("./pages/Account").then((m) => ({ default: m.AccountPage })),
 );
+const SuperbrainPage = lazy(() =>
+  import("./pages/Superbrain").then((m) => ({ default: m.SuperbrainPage })),
+);
 
 function PageLoader() {
   return (
@@ -141,6 +144,16 @@ const accountRoute = createRoute({
   ),
 });
 
+const superbrainRoute = createRoute({
+  getParentRoute: () => layoutRoute,
+  path: "/superbrain",
+  component: () => (
+    <Suspense fallback={<PageLoader />}>
+      <SuperbrainPage />
+    </Suspense>
+  ),
+});
+
 const routeTree = rootRoute.addChildren([
   layoutRoute.addChildren([
     homeRoute,
@@ -151,6 +164,7 @@ const routeTree = rootRoute.addChildren([
     apiToolRoute,
     adminRoute,
     accountRoute,
+    superbrainRoute,
   ]),
 ]);
 

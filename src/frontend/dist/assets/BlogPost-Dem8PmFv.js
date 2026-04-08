@@ -1,17 +1,7 @@
-import { c as createLucideIcon, k as useParams, j as jsxRuntimeExports, L as Link, Z as Zap, B as Button, S as Skeleton, E as ExternalLink } from "./index-B7XSbfWB.js";
-import { m as motion, B as Badge } from "./proxy-whuL9X2s.js";
-import { h as useBlogPost } from "./useBackend-Da8Nj6aB.js";
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$1 = [
-  ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
-  ["path", { d: "M19 12H5", key: "x3x0zl" }]
-];
-const ArrowLeft = createLucideIcon("arrow-left", __iconNode$1);
+import { c as createLucideIcon, p as useParams, q as useBlogPost, j as jsxRuntimeExports, L as Link, Z as Zap, B as Button, S as Skeleton, E as ExternalLink } from "./index-Ck_WLmR4.js";
+import { B as Badge } from "./badge-B7u9iuU3.js";
+import { m as motion } from "./proxy-9DECdQl-.js";
+import { C as Calendar } from "./calendar-C7Y7jfvF.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -19,12 +9,10 @@ const ArrowLeft = createLucideIcon("arrow-left", __iconNode$1);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode = [
-  ["path", { d: "M8 2v4", key: "1cmpym" }],
-  ["path", { d: "M16 2v4", key: "4m81vk" }],
-  ["rect", { width: "18", height: "18", x: "3", y: "4", rx: "2", key: "1hopcy" }],
-  ["path", { d: "M3 10h18", key: "8toen8" }]
+  ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
+  ["path", { d: "M19 12H5", key: "x3x0zl" }]
 ];
-const Calendar = createLucideIcon("calendar", __iconNode);
+const ArrowLeft = createLucideIcon("arrow-left", __iconNode);
 function formatDate(publishedAt) {
   const ms = Number(publishedAt / BigInt(1e6));
   return new Date(ms).toLocaleDateString("en-US", {
