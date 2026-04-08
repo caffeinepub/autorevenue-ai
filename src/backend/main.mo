@@ -17,7 +17,9 @@ import StoreMixin "mixins/store-api";
 import BlogMixin "mixins/blog-api";
 import PayPerUseMixin "mixins/payperuse-api";
 import AdminMixin "mixins/admin-api";
+import Migration "migration";
 
+(with migration = Migration.run)
 actor {
   // --- Authorization ---
   let accessControlState = AccessControl.initState();
@@ -26,40 +28,33 @@ actor {
   // --- Object Storage ---
   include ObjectStorage();
 
-  // --- Stripe Configuration ---
-  var stripeConfiguration : ?Stripe.StripeConfiguration = null;
+  // --- Stripe ---
+  var stripeConfig : ?Stripe.StripeConfiguration = null;
 
-  func getStripeConfiguration() : ?Stripe.StripeConfiguration {
-    stripeConfiguration;
+  func getStripeConfig() : Stripe.StripeConfiguration {
+    switch (stripeConfig) {
+      case (null) { Runtime.trap("Stripe not configured") };
+      case (?cfg) { cfg };
+    };
   };
 
   public query func isStripeConfigured() : async Bool {
-    stripeConfiguration != null;
+    stripeConfig != null;
   };
 
   public shared ({ caller }) func setStripeConfiguration(config : Stripe.StripeConfiguration) : async () {
     if (not AccessControl.hasPermission(accessControlState, caller, #admin)) {
       Runtime.trap("Unauthorized: Only admins can configure Stripe");
     };
-    stripeConfiguration := ?config;
+    stripeConfig := ?config;
   };
 
   public shared ({ caller }) func createCheckoutSession(items : [Stripe.ShoppingItem], successUrl : Text, cancelUrl : Text) : async Text {
-    switch (stripeConfiguration) {
-      case (null) { Runtime.trap("Stripe not configured") };
-      case (?cfg) {
-        await Stripe.createCheckoutSession(cfg, caller, items, successUrl, cancelUrl, transform);
-      };
-    };
+    await Stripe.createCheckoutSession(getStripeConfig(), caller, items, successUrl, cancelUrl, transform);
   };
 
   public func getStripeSessionStatus(sessionId : Text) : async Stripe.StripeSessionStatus {
-    switch (stripeConfiguration) {
-      case (null) { Runtime.trap("Stripe not configured") };
-      case (?cfg) {
-        await Stripe.getSessionStatus(cfg, sessionId, transform);
-      };
-    };
+    await Stripe.getSessionStatus(getStripeConfig(), sessionId, transform);
   };
 
   // --- HTTP Outcalls Transform ---
@@ -76,9 +71,9 @@ actor {
   let transactions = List.empty<AdminTypes.Transaction>();
 
   // --- Domain Mixins ---
-  include SubscriptionMixin(accessControlState, getStripeConfiguration, subscriptions);
-  include StoreMixin(accessControlState, getStripeConfiguration, products, purchases, transactions);
+  include SubscriptionMixin(accessControlState, subscriptions, getStripeConfig);
+  include StoreMixin(accessControlState, products, purchases, transactions, getStripeConfig);
   include BlogMixin(accessControlState, posts);
-  include PayPerUseMixin(accessControlState, getStripeConfiguration, usageHistory, transactions);
+  include PayPerUseMixin(accessControlState, usageHistory, transactions, getStripeConfig);
   include AdminMixin(accessControlState, subscriptions, products, purchases, usageHistory, transactions);
 };

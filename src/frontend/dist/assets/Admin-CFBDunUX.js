@@ -1,24 +1,12 @@
-import { c as createLucideIcon, j as jsxRuntimeExports, u as useAuth, r as reactExports, B as Button, b as LogIn, S as Skeleton, Z as Zap } from "./index-BHf3qayU.js";
-import { m as motion, B as Badge } from "./proxy-DfpnuRNy.js";
-import { toast as ue } from "./index-BHLC3XIS.js";
-import { n as useIsCallerAdmin, o as useRevenueStats, p as useRecentTransactions, q as useIsStripeConfigured, r as useAdminGenerateBlogPost, s as useSetStripeConfiguration, T as TransactionCategory } from "./useBackend-Bf3NWPxs.js";
-import { S as Shield, T as TrendingUp } from "./trending-up-GmPTNvwW.js";
-import { C as CircleX } from "./circle-x-CuRDL7Y_.js";
-import { S as ShoppingCart } from "./shopping-cart-DAsQLkOO.js";
-import { C as CreditCard } from "./credit-card-CrenEAwt.js";
-import { B as BookOpen } from "./book-open-C8BfnB-S.js";
-import { C as CircleCheckBig } from "./circle-check-big-K8qi8vSD.js";
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$2 = [
-  ["line", { x1: "12", x2: "12", y1: "2", y2: "22", key: "7eqyqh" }],
-  ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
-];
-const DollarSign = createLucideIcon("dollar-sign", __iconNode$2);
+import { c as createLucideIcon, j as jsxRuntimeExports, u as useAuth, r as reactExports, B as Button, b as LogIn, S as Skeleton, Z as Zap } from "./index-elnkiuH8.js";
+import { m as motion, B as Badge } from "./proxy-DGw47Jh0.js";
+import { toast as ue } from "./index-Bw2O0rDs.js";
+import { n as useIsCallerAdmin, o as useRevenueStats, p as useRecentTransactions, q as useAdminGenerateBlogPost, T as TransactionCategory } from "./useBackend-DH80Puvq.js";
+import { S as Shield, T as TrendingUp } from "./trending-up-khxJCGqo.js";
+import { C as CircleX } from "./circle-x-D8kCLnd9.js";
+import { S as ShoppingCart } from "./shopping-cart-DlSlt5ZT.js";
+import { C as CreditCard } from "./credit-card-CrV5sjr_.js";
+import { B as BookOpen } from "./book-open-B5Eb8Gia.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -26,16 +14,10 @@ const DollarSign = createLucideIcon("dollar-sign", __iconNode$2);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$1 = [
-  [
-    "path",
-    {
-      d: "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z",
-      key: "1qme2f"
-    }
-  ],
-  ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
+  ["line", { x1: "12", x2: "12", y1: "2", y2: "22", key: "7eqyqh" }],
+  ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
 ];
-const Settings = createLucideIcon("settings", __iconNode$1);
+const DollarSign = createLucideIcon("dollar-sign", __iconNode$1);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -159,12 +141,8 @@ function AdminPage() {
   const { data: isAdmin, isLoading: checkingAdmin } = useIsCallerAdmin();
   const { data: stats, isLoading: statsLoading } = useRevenueStats();
   const { data: transactions, isLoading: txLoading } = useRecentTransactions(20);
-  const { data: stripeOk } = useIsStripeConfigured();
   const generatePost = useAdminGenerateBlogPost();
-  const setStripe = useSetStripeConfiguration();
   const [blogTopic, setBlogTopic] = reactExports.useState("");
-  const [stripeKey, setStripeKey] = reactExports.useState("");
-  const [showStripeForm, setShowStripeForm] = reactExports.useState(false);
   async function handleGeneratePost() {
     if (!blogTopic.trim()) return;
     try {
@@ -173,20 +151,6 @@ function AdminPage() {
       setBlogTopic("");
     } catch {
       ue.error("Failed to generate blog post.");
-    }
-  }
-  async function handleSaveStripe() {
-    if (!stripeKey.trim()) return;
-    try {
-      await setStripe.mutateAsync({
-        secretKey: stripeKey.trim(),
-        allowedCountries: ["US", "GB", "CA", "AU", "DE", "FR"]
-      });
-      ue.success("Stripe configuration saved!");
-      setStripeKey("");
-      setShowStripeForm(false);
-    } catch {
-      ue.error("Failed to save Stripe configuration.");
     }
   }
   if (!isAuthenticated) {
@@ -305,123 +269,50 @@ function AdminPage() {
           /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: transactions.map((tx) => /* @__PURE__ */ jsxRuntimeExports.jsx(TransactionRow, { tx }, tx.id.toString())) })
         ] }) })
       ] }) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          motion.div,
-          {
-            initial: { opacity: 0, x: 20 },
-            animate: { opacity: 1, x: 0 },
-            transition: { delay: 0.2 },
-            className: "rounded-xl border border-border bg-card p-5",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("h3", { className: "font-display text-sm font-semibold mb-1 flex items-center gap-2", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-4 w-4 text-primary" }),
-                "AI Agent: Blog Post"
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mb-4", children: "Manually trigger the AI to generate and publish a blog post with affiliate links." }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "input",
-                  {
-                    type: "text",
-                    value: blogTopic,
-                    onChange: (e) => setBlogTopic(e.target.value),
-                    onKeyDown: (e) => e.key === "Enter" && handleGeneratePost(),
-                    placeholder: "e.g. Best AI tools for 2026...",
-                    className: "w-full rounded-lg bg-background border border-input px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-smooth",
-                    "data-ocid": "admin-blog-topic"
-                  }
-                ),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                  Button,
-                  {
-                    onClick: handleGeneratePost,
-                    disabled: generatePost.isPending || !blogTopic.trim(),
-                    size: "sm",
-                    className: "w-full bg-primary hover:bg-primary/90 gap-2",
-                    "data-ocid": "admin-generate-blog",
-                    children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(Wifi, { className: "h-3.5 w-3.5" }),
-                      generatePost.isPending ? "Generating…" : "Generate & Publish"
-                    ]
-                  }
-                )
-              ] })
-            ]
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          motion.div,
-          {
-            initial: { opacity: 0, x: 20 },
-            animate: { opacity: 1, x: 0 },
-            transition: { delay: 0.3 },
-            className: "rounded-xl border border-border bg-card p-5",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("h3", { className: "font-display text-sm font-semibold mb-1 flex items-center gap-2", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(Settings, { className: "h-4 w-4 text-primary" }),
-                "Stripe Configuration"
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mb-4", children: "Connect Stripe to enable all payment features." }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center gap-2 mb-4 text-sm", children: stripeOk ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { className: "h-4 w-4 text-accent shrink-0" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-accent font-medium text-xs", children: "Stripe connected" })
-              ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(CircleX, { className: "h-4 w-4 text-destructive shrink-0" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-destructive font-medium text-xs", children: "Not configured — payments disabled" })
-              ] }) }),
-              !showStripeForm ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        motion.div,
+        {
+          initial: { opacity: 0, x: 20 },
+          animate: { opacity: 1, x: 0 },
+          transition: { delay: 0.2 },
+          className: "rounded-xl border border-border bg-card p-5",
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("h3", { className: "font-display text-sm font-semibold mb-1 flex items-center gap-2", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-4 w-4 text-primary" }),
+              "AI Agent: Blog Post"
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mb-4", children: "Manually trigger the AI to generate and publish a blog post with affiliate links." }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "input",
+                {
+                  type: "text",
+                  value: blogTopic,
+                  onChange: (e) => setBlogTopic(e.target.value),
+                  onKeyDown: (e) => e.key === "Enter" && handleGeneratePost(),
+                  placeholder: "e.g. Best AI tools for 2026...",
+                  className: "w-full rounded-lg bg-background border border-input px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-smooth",
+                  "data-ocid": "admin-blog-topic"
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
                 Button,
                 {
-                  variant: "outline",
+                  onClick: handleGeneratePost,
+                  disabled: generatePost.isPending || !blogTopic.trim(),
                   size: "sm",
-                  className: "w-full",
-                  onClick: () => setShowStripeForm(true),
-                  "data-ocid": "admin-stripe-configure",
-                  children: stripeOk ? "Update API Key" : "Configure Stripe"
+                  className: "w-full bg-primary hover:bg-primary/90 gap-2",
+                  "data-ocid": "admin-generate-blog",
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(Wifi, { className: "h-3.5 w-3.5" }),
+                    generatePost.isPending ? "Generating…" : "Generate & Publish"
+                  ]
                 }
-              ) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "input",
-                  {
-                    type: "password",
-                    value: stripeKey,
-                    onChange: (e) => setStripeKey(e.target.value),
-                    placeholder: "sk_live_...",
-                    className: "w-full rounded-lg bg-background border border-input px-3 py-2 text-sm font-mono placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-smooth",
-                    "data-ocid": "admin-stripe-key"
-                  }
-                ),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex gap-2", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(
-                    Button,
-                    {
-                      size: "sm",
-                      onClick: handleSaveStripe,
-                      disabled: setStripe.isPending || !stripeKey.trim(),
-                      className: "flex-1 bg-primary hover:bg-primary/90",
-                      "data-ocid": "admin-stripe-save",
-                      children: setStripe.isPending ? "Saving…" : "Save"
-                    }
-                  ),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(
-                    Button,
-                    {
-                      size: "sm",
-                      variant: "ghost",
-                      onClick: () => {
-                        setShowStripeForm(false);
-                        setStripeKey("");
-                      },
-                      children: "Cancel"
-                    }
-                  )
-                ] })
-              ] })
-            ]
-          }
-        )
-      ] })
+              )
+            ] })
+          ]
+        }
+      ) })
     ] })
   ] });
 }

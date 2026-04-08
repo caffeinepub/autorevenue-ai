@@ -11,15 +11,9 @@ import SubLib "../lib/subscription";
 
 mixin (
   accessControlState : AccessControl.AccessControlState,
-  getStripeConfiguration : () -> ?Stripe.StripeConfiguration,
   subscriptions : Map.Map<Principal, Types.UserSubscription>,
+  getStripeConfig : () -> Stripe.StripeConfiguration,
 ) {
-  func getSubStripeConfig() : Stripe.StripeConfiguration {
-    switch (getStripeConfiguration()) {
-      case (null) { Runtime.trap("Stripe not configured") };
-      case (?cfg) { cfg };
-    };
-  };
 
   /// Returns the caller's current subscription status.
   public query ({ caller }) func getMySubscription() : async ?Types.UserSubscriptionPublic {
@@ -49,7 +43,7 @@ mixin (
       priceInCents = 999;
       quantity = 1;
     }];
-    await Stripe.createCheckoutSession(getSubStripeConfig(), caller, items, successUrl, cancelUrl, transformSubscription);
+    await Stripe.createCheckoutSession(getStripeConfig(), caller, items, successUrl, cancelUrl, transformSubscription);
   };
 
   /// Webhook-style: Called after successful Stripe payment to activate subscription.
@@ -86,7 +80,6 @@ mixin (
     let requestBody = "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"" # prompt # "\"}],\"max_tokens\":500}";
     let headers : [OutCall.Header] = [
       { name = "Content-Type"; value = "application/json" },
-      { name = "Authorization"; value = "Bearer OPENAI_API_KEY_PLACEHOLDER" },
     ];
     let response = await OutCall.httpPostRequest(
       "https://api.openai.com/v1/chat/completions",

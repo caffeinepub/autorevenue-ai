@@ -11,18 +11,11 @@ import AdminLib "../lib/admin";
 
 mixin (
   accessControlState : AccessControl.AccessControlState,
-  getStripeConfiguration : () -> ?Stripe.StripeConfiguration,
   usageHistory : List.List<PayTypes.UsageRecord>,
   transactions : List.List<AdminTypes.Transaction>,
+  getStripeConfig : () -> Stripe.StripeConfiguration,
 ) {
   let PAY_PER_USE_PRICE_CENTS : Nat = 5; // $0.05 per call
-
-  func getPayStripeConfig() : Stripe.StripeConfiguration {
-    switch (getStripeConfiguration()) {
-      case (null) { Runtime.trap("Stripe not configured") };
-      case (?cfg) { cfg };
-    };
-  };
 
   /// Verifies Stripe payment session, calls OpenAI summarization, records usage.
   public shared ({ caller }) func summarizeText(text : Text, stripeSessionId : Text, successUrl : Text, cancelUrl : Text) : async Text {
@@ -33,7 +26,6 @@ mixin (
     let requestBody = "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"" # prompt # "\"}],\"max_tokens\":300}";
     let headers : [OutCall.Header] = [
       { name = "Content-Type"; value = "application/json" },
-      { name = "Authorization"; value = "Bearer OPENAI_API_KEY_PLACEHOLDER" },
     ];
     let response = await OutCall.httpPostRequest(
       "https://api.openai.com/v1/chat/completions",
@@ -65,7 +57,6 @@ mixin (
     let requestBody = "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"" # prompt # "\"}],\"max_tokens\":200}";
     let headers : [OutCall.Header] = [
       { name = "Content-Type"; value = "application/json" },
-      { name = "Authorization"; value = "Bearer OPENAI_API_KEY_PLACEHOLDER" },
     ];
     let response = await OutCall.httpPostRequest(
       "https://api.openai.com/v1/chat/completions",
@@ -109,7 +100,7 @@ mixin (
       priceInCents = PAY_PER_USE_PRICE_CENTS;
       quantity = 1;
     }];
-    await Stripe.createCheckoutSession(getPayStripeConfig(), caller, items, successUrl, cancelUrl, transformPayPerUse);
+    await Stripe.createCheckoutSession(getStripeConfig(), caller, items, successUrl, cancelUrl, transformPayPerUse);
   };
 
   /// Transform callback required by IC HTTP outcalls.

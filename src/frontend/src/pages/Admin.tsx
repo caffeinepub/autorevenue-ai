@@ -3,11 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   BookOpen,
-  CheckCircle,
   CreditCard,
   DollarSign,
   LogIn,
-  Settings,
   Shield,
   ShoppingCart,
   TrendingUp,
@@ -23,10 +21,8 @@ import { useAuth } from "../hooks/useAuth";
 import {
   useAdminGenerateBlogPost,
   useIsCallerAdmin,
-  useIsStripeConfigured,
   useRecentTransactions,
   useRevenueStats,
-  useSetStripeConfiguration,
 } from "../hooks/useBackend";
 import type { Transaction } from "../types";
 import { TransactionCategory } from "../types";
@@ -105,14 +101,10 @@ export function AdminPage() {
   const { data: stats, isLoading: statsLoading } = useRevenueStats();
   const { data: transactions, isLoading: txLoading } =
     useRecentTransactions(20);
-  const { data: stripeOk } = useIsStripeConfigured();
 
   const generatePost = useAdminGenerateBlogPost();
-  const setStripe = useSetStripeConfiguration();
 
   const [blogTopic, setBlogTopic] = useState("");
-  const [stripeKey, setStripeKey] = useState("");
-  const [showStripeForm, setShowStripeForm] = useState(false);
 
   async function handleGeneratePost() {
     if (!blogTopic.trim()) return;
@@ -122,21 +114,6 @@ export function AdminPage() {
       setBlogTopic("");
     } catch {
       toast.error("Failed to generate blog post.");
-    }
-  }
-
-  async function handleSaveStripe() {
-    if (!stripeKey.trim()) return;
-    try {
-      await setStripe.mutateAsync({
-        secretKey: stripeKey.trim(),
-        allowedCountries: ["US", "GB", "CA", "AU", "DE", "FR"],
-      });
-      toast.success("Stripe configuration saved!");
-      setStripeKey("");
-      setShowStripeForm(false);
-    } catch {
-      toast.error("Failed to save Stripe configuration.");
     }
   }
 
@@ -361,84 +338,6 @@ export function AdminPage() {
                 {generatePost.isPending ? "Generating…" : "Generate & Publish"}
               </Button>
             </div>
-          </motion.div>
-
-          {/* Stripe Configuration */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
-            className="rounded-xl border border-border bg-card p-5"
-          >
-            <h3 className="font-display text-sm font-semibold mb-1 flex items-center gap-2">
-              <Settings className="h-4 w-4 text-primary" />
-              Stripe Configuration
-            </h3>
-            <p className="text-xs text-muted-foreground mb-4">
-              Connect Stripe to enable all payment features.
-            </p>
-
-            <div className="flex items-center gap-2 mb-4 text-sm">
-              {stripeOk ? (
-                <>
-                  <CheckCircle className="h-4 w-4 text-accent shrink-0" />
-                  <span className="text-accent font-medium text-xs">
-                    Stripe connected
-                  </span>
-                </>
-              ) : (
-                <>
-                  <XCircle className="h-4 w-4 text-destructive shrink-0" />
-                  <span className="text-destructive font-medium text-xs">
-                    Not configured — payments disabled
-                  </span>
-                </>
-              )}
-            </div>
-
-            {!showStripeForm ? (
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full"
-                onClick={() => setShowStripeForm(true)}
-                data-ocid="admin-stripe-configure"
-              >
-                {stripeOk ? "Update API Key" : "Configure Stripe"}
-              </Button>
-            ) : (
-              <div className="space-y-2">
-                <input
-                  type="password"
-                  value={stripeKey}
-                  onChange={(e) => setStripeKey(e.target.value)}
-                  placeholder="sk_live_..."
-                  className="w-full rounded-lg bg-background border border-input px-3 py-2 text-sm font-mono placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-smooth"
-                  data-ocid="admin-stripe-key"
-                />
-                <div className="flex gap-2">
-                  <Button
-                    size="sm"
-                    onClick={handleSaveStripe}
-                    disabled={setStripe.isPending || !stripeKey.trim()}
-                    className="flex-1 bg-primary hover:bg-primary/90"
-                    data-ocid="admin-stripe-save"
-                  >
-                    {setStripe.isPending ? "Saving…" : "Save"}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => {
-                      setShowStripeForm(false);
-                      setStripeKey("");
-                    }}
-                  >
-                    Cancel
-                  </Button>
-                </div>
-              </div>
-            )}
           </motion.div>
         </div>
       </div>

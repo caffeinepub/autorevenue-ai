@@ -7,7 +7,7 @@ var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
 var _client, _currentQuery, _currentQueryInitialState, _currentResult, _currentResultState, _currentResultOptions, _currentThenable, _selectError, _selectFn, _selectResult, _lastQueryWithDefinedData, _staleTimeoutId, _refetchIntervalId, _currentRefetchInterval, _trackedProps, _QueryObserver_instances, executeFetch_fn, updateStaleTimeout_fn, computeRefetchInterval_fn, updateRefetchInterval_fn, updateTimers_fn, clearStaleTimeout_fn, clearRefetchInterval_fn, updateQuery_fn, notify_fn, _a, _client2, _currentResult2, _currentMutation, _mutateOptions, _MutationObserver_instances, updateResult_fn, notify_fn2, _b;
-import { P as ProtocolError, T as TimeoutWaitingForResponseErrorCode, m as utf8ToBytes, n as ExternalError, M as MissingRootKeyErrorCode, C as Certificate, o as lookupResultToBuffer, p as RequestStatusResponseStatus, q as UnknownError, s as RequestStatusDoneNoReplyErrorCode, t as RejectError, v as CertifiedRejectErrorCode, w as UNREACHABLE_ERROR, I as InputError, x as InvalidReadStateRequestErrorCode, y as ReadRequestType, z as Principal, A as IDL, D as MissingCanisterIdErrorCode, H as HttpAgent, F as encode, Q as QueryResponseStatus, G as UncertifiedRejectErrorCode, J as isV3ResponseBody, K as isV2ResponseBody, N as UncertifiedRejectUpdateErrorCode, O as UnexpectedErrorCode, V as decode, W as Subscribable, Y as pendingThenable, $ as resolveEnabled, a0 as shallowEqualObjects, a1 as resolveStaleTime, a2 as noop, a3 as environmentManager, a4 as isValidTimeout, a5 as timeUntilStale, a6 as timeoutManager, a7 as focusManager, a8 as fetchState, a9 as replaceData, aa as notifyManager, ab as hashKey, ac as getDefaultState, r as reactExports, ad as shouldThrowError, ae as useQueryClient, af as useInternetIdentity, ag as createActorWithConfig, ah as idlFactory } from "./index-BHf3qayU.js";
+import { P as ProtocolError, T as TimeoutWaitingForResponseErrorCode, m as utf8ToBytes, n as ExternalError, M as MissingRootKeyErrorCode, C as Certificate, o as lookupResultToBuffer, p as RequestStatusResponseStatus, q as UnknownError, s as RequestStatusDoneNoReplyErrorCode, t as RejectError, v as CertifiedRejectErrorCode, w as UNREACHABLE_ERROR, I as InputError, x as InvalidReadStateRequestErrorCode, y as ReadRequestType, z as Principal, A as IDL, D as MissingCanisterIdErrorCode, H as HttpAgent, F as encode, Q as QueryResponseStatus, G as UncertifiedRejectErrorCode, J as isV3ResponseBody, K as isV2ResponseBody, N as UncertifiedRejectUpdateErrorCode, O as UnexpectedErrorCode, V as decode, W as Subscribable, Y as pendingThenable, $ as resolveEnabled, a0 as shallowEqualObjects, a1 as resolveStaleTime, a2 as noop, a3 as environmentManager, a4 as isValidTimeout, a5 as timeUntilStale, a6 as timeoutManager, a7 as focusManager, a8 as fetchState, a9 as replaceData, aa as notifyManager, ab as hashKey, ac as getDefaultState, r as reactExports, ad as shouldThrowError, ae as useQueryClient, af as useInternetIdentity, ag as createActorWithConfig, ah as idlFactory } from "./index-elnkiuH8.js";
 const FIVE_MINUTES_IN_MSEC = 5 * 60 * 1e3;
 function defaultStrategy() {
   return chain(conditionalDelay(once(), 1e3), backoff(1e3, 1.2), timeout(FIVE_MINUTES_IN_MSEC));
@@ -2186,30 +2186,6 @@ function useAdminGenerateBlogPost() {
     }
   });
 }
-function useIsStripeConfigured() {
-  const { actor, isFetching } = useActor(createActor);
-  return useQuery({
-    queryKey: ["isStripeConfigured"],
-    queryFn: async () => {
-      if (!actor) return false;
-      return actor.isStripeConfigured();
-    },
-    enabled: !!actor && !isFetching
-  });
-}
-function useSetStripeConfiguration() {
-  const { actor } = useActor(createActor);
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async (config) => {
-      if (!actor) throw new Error("Not connected");
-      return actor.setStripeConfiguration(config);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["isStripeConfigured"] });
-    }
-  });
-}
 function useIsCallerAdmin() {
   const { actor, isFetching } = useActor(createActor);
   return useQuery({
@@ -2253,8 +2229,6 @@ export {
   useIsCallerAdmin as n,
   useRevenueStats as o,
   useRecentTransactions as p,
-  useIsStripeConfigured as q,
-  useAdminGenerateBlogPost as r,
-  useSetStripeConfiguration as s,
+  useAdminGenerateBlogPost as q,
   useMySubscription as u
 };

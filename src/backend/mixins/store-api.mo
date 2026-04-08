@@ -14,17 +14,11 @@ import AdminLib "../lib/admin";
 
 mixin (
   accessControlState : AccessControl.AccessControlState,
-  getStripeConfiguration : () -> ?Stripe.StripeConfiguration,
   products : Map.Map<Nat, StoreTypes.Product>,
   purchases : List.List<StoreTypes.Purchase>,
   transactions : List.List<AdminTypes.Transaction>,
+  getStripeConfig : () -> Stripe.StripeConfiguration,
 ) {
-  func getStoreStripeConfig() : Stripe.StripeConfiguration {
-    switch (getStripeConfiguration()) {
-      case (null) { Runtime.trap("Stripe not configured") };
-      case (?cfg) { cfg };
-    };
-  };
 
   /// Returns all available products.
   public query func listProducts() : async [StoreTypes.Product] {
@@ -65,7 +59,7 @@ mixin (
           priceInCents = product.priceInCents;
           quantity = 1;
         }];
-        await Stripe.createCheckoutSession(getStoreStripeConfig(), caller, items, successUrl, cancelUrl, transformStore);
+        await Stripe.createCheckoutSession(getStripeConfig(), caller, items, successUrl, cancelUrl, transformStore);
       };
     };
   };

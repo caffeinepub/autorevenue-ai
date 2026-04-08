@@ -7,7 +7,6 @@ import type {
   Product,
   Purchase,
   RevenueStats,
-  StripeConfiguration,
   Transaction,
   UsageRecord,
   UserSubscriptionPublic,
@@ -204,32 +203,6 @@ export function useAdminGenerateBlogPost() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["blogPosts"] });
-    },
-  });
-}
-
-export function useIsStripeConfigured() {
-  const { actor, isFetching } = useActor(createActor);
-  return useQuery<boolean>({
-    queryKey: ["isStripeConfigured"],
-    queryFn: async () => {
-      if (!actor) return false;
-      return actor.isStripeConfigured();
-    },
-    enabled: !!actor && !isFetching,
-  });
-}
-
-export function useSetStripeConfiguration() {
-  const { actor } = useActor(createActor);
-  const queryClient = useQueryClient();
-  return useMutation<void, Error, StripeConfiguration>({
-    mutationFn: async (config) => {
-      if (!actor) throw new Error("Not connected");
-      return actor.setStripeConfiguration(config);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["isStripeConfigured"] });
     },
   });
 }

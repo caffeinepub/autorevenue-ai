@@ -1,4 +1,15 @@
-import { c as createLucideIcon } from "./index-BHf3qayU.js";
+import { c as createLucideIcon } from "./index-elnkiuH8.js";
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$1 = [
+  ["path", { d: "M21.801 10A10 10 0 1 1 17 3.335", key: "yps3ct" }],
+  ["path", { d: "m9 11 3 3L22 4", key: "1pflzl" }]
+];
+const CircleCheckBig = createLucideIcon("circle-check-big", __iconNode$1);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -17,5 +28,6 @@ const __iconNode = [
 ];
 const Crown = createLucideIcon("crown", __iconNode);
 export {
-  Crown as C
+  Crown as C,
+  CircleCheckBig as a
 };

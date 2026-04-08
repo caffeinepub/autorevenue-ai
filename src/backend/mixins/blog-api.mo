@@ -29,7 +29,6 @@ mixin (
     let requestBody = "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"" # prompt # "\"}],\"max_tokens\":1500}";
     let headers : [OutCall.Header] = [
       { name = "Content-Type"; value = "application/json" },
-      { name = "Authorization"; value = "Bearer OPENAI_API_KEY_PLACEHOLDER" },
     ];
     let responseJson = await OutCall.httpPostRequest(
       "https://api.openai.com/v1/chat/completions",

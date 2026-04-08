@@ -1,4 +1,4 @@
-// Version: 1.0.0
+// Version: 3.0.0
 type AffiliateLink__940494870 = {linkLabel : Text; url : Text};
 type AiToolType__742837556 = {#extractKeywords; #summarize};
 type BlogPost__72627970 =
@@ -38,6 +38,8 @@ type Purchase__580287362 =
     stripeSessionId : Text;
     userId : Principal
   };
+type StripeConfiguration__499622509 =
+  {allowedCountries : [Text]; secretKey : Text};
 type StripeConfiguration__96897619 =
   {allowedCountries : [Text]; secretKey : Text};
 type SubscriptionStatus__473694714 = {#active; #cancelled; #inactive};
@@ -69,7 +71,7 @@ type UserSubscription__116942855 =
     var stripeSubscriptionId : Text;
     userId : Principal
   };
-actor {
+actor ({
   stable PAY_PER_USE_PRICE_CENTS : Nat;
   stable SUBSCRIPTION_PRICE_CENTS : Nat;
   stable accessControlState :
@@ -94,7 +96,7 @@ actor {
       var blocks : [var [var ?Purchase__580287362]];
       var elementIndex : Nat__490723111
     };
-  stable var stripeConfiguration : ?StripeConfiguration__96897619;
+  in var stripeConfiguration : ?StripeConfiguration__499622509;
   stable subscriptions :
     {
       var root : Node__46230540<Principal, UserSubscription__116942855>;
@@ -112,4 +114,47 @@ actor {
       var blocks : [var [var ?UsageRecord__562665269]];
       var elementIndex : Nat__490723111
     }
-};
+}, {
+  stable PAY_PER_USE_PRICE_CENTS : Nat;
+  stable SUBSCRIPTION_PRICE_CENTS : Nat;
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable posts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?BlogPost__72627970]];
+      var elementIndex : Nat__490723111
+    };
+  stable products :
+    {
+      var root : Node__46230540<Nat, Product__432092776>;
+      var size : Nat__490723111
+    };
+  stable purchases :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Purchase__580287362]];
+      var elementIndex : Nat__490723111
+    };
+  stable var stripeConfig : ?StripeConfiguration__96897619;
+  stable subscriptions :
+    {
+      var root : Node__46230540<Principal, UserSubscription__116942855>;
+      var size : Nat__490723111
+    };
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__198405366]];
+      var elementIndex : Nat__490723111
+    };
+  stable usageHistory :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UsageRecord__562665269]];
+      var elementIndex : Nat__490723111
+    }
+}) ;
