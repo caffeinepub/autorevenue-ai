@@ -39,21 +39,6 @@ export interface RevenueStats {
   'totalSubscriptionRevenue' : bigint,
   'totalPayPerUseRevenue' : bigint,
 }
-export interface ShoppingItem {
-  'productName' : string,
-  'currency' : string,
-  'quantity' : bigint,
-  'priceInCents' : bigint,
-  'productDescription' : string,
-}
-export interface StripeConfiguration {
-  'allowedCountries' : Array<string>,
-  'secretKey' : string,
-}
-export type StripeSessionStatus = {
-    'completed' : { 'userPrincipal' : [] | [string], 'response' : string }
-  } |
-  { 'failed' : { 'error' : string } };
 export type SubscriptionStatus = { 'active' : null } |
   { 'cancelled' : null } |
   { 'inactive' : null };
@@ -140,15 +125,36 @@ export interface _SERVICE {
   'assignCallerUserRole' : ActorMethod<[Principal, UserRole], undefined>,
   'confirmProductPurchase' : ActorMethod<[bigint, string], ExternalBlob>,
   'createAiToolCheckout' : ActorMethod<[AiToolType, string, string], string>,
+  /**
+   * / Payment system pending — returns informational message.
+   */
   'createCheckoutSession' : ActorMethod<
-    [Array<ShoppingItem>, string, string],
+    [
+      Array<
+        {
+          'productName' : string,
+          'currency' : string,
+          'quantity' : bigint,
+          'priceInCents' : bigint,
+          'productDescription' : string,
+        }
+      >,
+      string,
+      string,
+    ],
     string
   >,
   'createProduct' : ActorMethod<
     [string, string, bigint, ExternalBlob],
     Product
   >,
+  /**
+   * / Payment system pending — returns informational message.
+   */
   'createProductCheckout' : ActorMethod<[bigint, string, string], string>,
+  /**
+   * / Returns false — payment gateway is pending activation.
+   */
   'createSubscriptionCheckout' : ActorMethod<[string, string], string>,
   'enhanceText' : ActorMethod<[string], string>,
   'extractKeywords' : ActorMethod<[string, string, string, string], string>,
@@ -161,12 +167,24 @@ export interface _SERVICE {
   'getProduct' : ActorMethod<[bigint], [] | [Product]>,
   'getRecentTransactions' : ActorMethod<[bigint], Array<Transaction>>,
   'getRevenueStats' : ActorMethod<[], RevenueStats>,
-  'getStripeSessionStatus' : ActorMethod<[string], StripeSessionStatus>,
+  /**
+   * / Payment system pending — returns pending status.
+   */
+  'getStripeSessionStatus' : ActorMethod<[string], string>,
   'isCallerAdmin' : ActorMethod<[], boolean>,
+  /**
+   * / Returns false — payment gateway is pending activation.
+   */
   'isStripeConfigured' : ActorMethod<[], boolean>,
   'listBlogPosts' : ActorMethod<[], Array<BlogPost>>,
   'listProducts' : ActorMethod<[], Array<Product>>,
-  'setStripeConfiguration' : ActorMethod<[StripeConfiguration], undefined>,
+  /**
+   * / Payment configuration is disabled.
+   */
+  'setStripeConfiguration' : ActorMethod<
+    [{ 'webhookSecret' : string, 'secretKey' : string }],
+    undefined
+  >,
   'summarizeText' : ActorMethod<[string, string, string, string], string>,
   'transform' : ActorMethod<[TransformationInput], TransformationOutput>,
   'transformAdmin' : ActorMethod<[TransformationInput], TransformationOutput>,

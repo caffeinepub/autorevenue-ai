@@ -12,6 +12,7 @@ import {
   ShoppingBag,
   User,
   XCircle,
+  Zap,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { useAuth } from "../hooks/useAuth";
@@ -32,10 +33,6 @@ function formatDate(ns: bigint): string {
   } catch {
     return "Recently";
   }
-}
-
-function formatCents(cents: bigint): string {
-  return `$${(Number(cents) / 100).toFixed(2)}`;
 }
 
 function toolLabel(t: AiToolType): string {
@@ -59,7 +56,7 @@ export function AccountPage() {
         </div>
         <h1 className="font-display text-2xl font-bold mb-3">My Account</h1>
         <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
-          Login to view your subscriptions, purchases, and API usage history.
+          Login to view your account details, purchases, and API usage history.
         </p>
         <Button
           onClick={login}
@@ -110,7 +107,7 @@ export function AccountPage() {
           >
             <h2 className="font-display text-sm font-semibold mb-4 flex items-center gap-2">
               <Crown className="h-4 w-4 text-primary" />
-              Subscription
+              Subscription Status
             </h2>
             {subLoading ? (
               <Skeleton className="h-20" />
@@ -118,7 +115,7 @@ export function AccountPage() {
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2 text-accent">
                   <CheckCircle className="h-4 w-4" />
-                  <span className="font-semibold text-sm">Active Pro Plan</span>
+                  <span className="font-semibold text-sm">Active Plan</span>
                 </div>
                 <div className="rounded-lg bg-accent/5 border border-accent/15 p-3 space-y-1">
                   <div className="flex justify-between text-xs">
@@ -138,15 +135,6 @@ export function AccountPage() {
                     </span>
                   </div>
                 </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="w-full text-xs text-muted-foreground"
-                  onClick={logout}
-                  data-ocid="account-cancel-sub"
-                >
-                  Manage Subscription
-                </Button>
               </div>
             ) : (
               <div className="space-y-3">
@@ -154,18 +142,22 @@ export function AccountPage() {
                   <XCircle className="h-4 w-4" />
                   <span className="text-sm">No active subscription</span>
                 </div>
-                <p className="text-xs text-muted-foreground">
-                  Subscribe for $9.99/month to unlock unlimited AI writing
-                  tools.
-                </p>
+                <div className="rounded-lg bg-accent/5 border border-accent/15 px-3 py-2.5 flex items-center gap-2">
+                  <Zap className="h-3.5 w-3.5 text-accent shrink-0" />
+                  <p className="text-xs text-muted-foreground">
+                    All AI tools are free to use — no subscription needed right
+                    now.
+                  </p>
+                </div>
                 <Link to="/tools">
                   <Button
                     size="sm"
-                    className="w-full bg-primary hover:bg-primary/90 gap-2"
-                    data-ocid="account-subscribe"
+                    variant="outline"
+                    className="w-full gap-2 border-primary/30 text-primary hover:bg-primary/10"
+                    data-ocid="account-try-tools"
                   >
-                    <Crown className="h-3.5 w-3.5" />
-                    Subscribe — $9.99/mo
+                    <Zap className="h-3.5 w-3.5" />
+                    Try AI Tools Free
                   </Button>
                 </Link>
               </div>
@@ -261,7 +253,8 @@ export function AccountPage() {
                 <ShoppingBag className="h-10 w-10 mx-auto mb-3 opacity-20" />
                 <p className="text-sm font-medium mb-1">No purchases yet</p>
                 <p className="text-xs mb-4">
-                  Visit the Digital Store to buy downloadable products.
+                  Browse the Digital Store — purchases activate once payments
+                  launch.
                 </p>
                 <Link to="/store">
                   <Button
@@ -360,8 +353,7 @@ export function AccountPage() {
                 <Code2 className="h-10 w-10 mx-auto mb-3 opacity-20" />
                 <p className="text-sm font-medium mb-1">No API usage yet</p>
                 <p className="text-xs mb-4">
-                  Use our pay-per-use AI tools and your history will appear
-                  here.
+                  Use the AI analysis tools — they're free during preview.
                 </p>
                 <Link to="/api-tool">
                   <Button
@@ -371,7 +363,7 @@ export function AccountPage() {
                     data-ocid="account-api-cta"
                   >
                     <Code2 className="h-3.5 w-3.5" />
-                    Try API Tools
+                    Try API Tools Free
                   </Button>
                 </Link>
               </div>
@@ -393,9 +385,12 @@ export function AccountPage() {
                         {formatDate(record.usedAt)}
                       </p>
                     </div>
-                    <span className="text-sm font-mono font-semibold text-accent shrink-0">
-                      {formatCents(record.priceInCents)}
-                    </span>
+                    <Badge
+                      variant="outline"
+                      className="text-xs border-accent/30 text-accent shrink-0"
+                    >
+                      Free
+                    </Badge>
                   </div>
                 ))}
               </div>

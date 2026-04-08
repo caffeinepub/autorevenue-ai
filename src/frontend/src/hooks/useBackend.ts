@@ -218,16 +218,3 @@ export function useIsCallerAdmin() {
     enabled: !!actor && !isFetching,
   });
 }
-
-export function useStripeSessionStatus(sessionId: string | null) {
-  const { actor, isFetching } = useActor(createActor);
-  return useQuery({
-    queryKey: ["stripeSession", sessionId],
-    queryFn: async () => {
-      if (!actor || !sessionId) return null;
-      return actor.getStripeSessionStatus(sessionId);
-    },
-    enabled: !!actor && !isFetching && !!sessionId,
-    refetchInterval: sessionId ? 3000 : false,
-  });
-}

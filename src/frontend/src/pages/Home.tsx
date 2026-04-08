@@ -19,23 +19,23 @@ const REVENUE_STREAMS = [
     icon: Zap,
     label: "AI Writing Tools",
     description:
-      "Monthly subscription with unlimited AI text enhancement. Write faster, rank higher, earn more.",
+      "Enhance, expand, summarize, or fix any text with AI. All enhancement modes freely accessible — no subscription required.",
     href: "/tools",
-    cta: "Try Writing Tools",
-    badge: "Subscription",
-    badgeColor: "bg-primary/10 text-primary border-primary/30",
-    metric: "$29/mo",
-    metricLabel: "Unlimited usage",
+    cta: "Try Free",
+    badge: "Free Access",
+    badgeColor: "bg-accent/10 text-accent border-accent/30",
+    metric: "4",
+    metricLabel: "Enhancement modes",
   },
   {
     icon: ShoppingBag,
     label: "Digital Store",
     description:
-      "Browse and purchase AI-generated eBooks, templates, and guides. Instant download after payment.",
+      "Browse AI-generated eBooks, templates, and guides. Payment collection activates soon — explore the full catalog now.",
     href: "/store",
-    cta: "Browse Store",
-    badge: "One-time",
-    badgeColor: "bg-accent/10 text-accent border-accent/30",
+    cta: "Explore Store",
+    badge: "Coming Soon",
+    badgeColor: "bg-primary/10 text-primary border-primary/30",
     metric: "100+",
     metricLabel: "Digital products",
   },
@@ -43,11 +43,11 @@ const REVENUE_STREAMS = [
     icon: BookOpen,
     label: "Affiliate Blog",
     description:
-      "AI-generated content with embedded affiliate links. Passive income as readers click and buy.",
+      "AI-generated content with embedded affiliate links. Passive income as readers click and buy. Content posts automatically.",
     href: "/blog",
     cta: "Read Blog",
-    badge: "Passive",
-    badgeColor: "bg-primary/10 text-primary border-primary/30",
+    badge: "Live Now",
+    badgeColor: "bg-accent/10 text-accent border-accent/30",
     metric: "24/7",
     metricLabel: "Auto-generated",
   },
@@ -55,13 +55,13 @@ const REVENUE_STREAMS = [
     icon: Code2,
     label: "Pay-per-use API",
     description:
-      "Powerful AI tools on demand — text summarization and keyword extraction. Pay only when you use.",
+      "Powerful AI analysis tools on demand — text summarization and keyword extraction. Free preview with unlimited usage.",
     href: "/api-tool",
-    cta: "Use API Tools",
-    badge: "Pay-per-use",
-    badgeColor: "bg-accent/10 text-accent border-accent/30",
-    metric: "$0.99",
-    metricLabel: "Per API call",
+    cta: "Try API Tools",
+    badge: "Free Preview",
+    badgeColor: "bg-primary/10 text-primary border-primary/30",
+    metric: "∞",
+    metricLabel: "Free until launch",
   },
 ];
 
@@ -129,7 +129,7 @@ export function HomePage() {
                   className="gap-2 bg-primary hover:bg-primary/90 glow-primary text-base font-semibold px-8"
                   data-ocid="hero-cta-primary"
                 >
-                  Get Started
+                  Try Free — No Setup
                   <ArrowRight className="h-5 w-5" />
                 </Button>
               </Link>
@@ -273,11 +273,11 @@ export function HomePage() {
             viewport={{ once: true }}
           >
             <h2 className="font-display text-4xl font-bold mb-4">
-              Start Earning on Autopilot
+              Start Exploring on Autopilot
             </h2>
             <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
-              Login with Internet Identity and activate all four revenue streams
-              in minutes. No credit card required to explore.
+              Login with Internet Identity and explore all four revenue streams
+              for free. No credit card, no setup required.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link to="/tools">
@@ -286,7 +286,7 @@ export function HomePage() {
                   className="bg-primary hover:bg-primary/90 glow-primary gap-2 px-8"
                   data-ocid="bottom-cta"
                 >
-                  Launch Platform
+                  Explore Platform Free
                   <ArrowRight className="h-5 w-5" />
                 </Button>
               </Link>

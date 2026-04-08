@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Download, Lock, ShoppingCart, Sparkles } from "lucide-react";
+import { Clock, Download, ShoppingCart, Sparkles } from "lucide-react";
 import type { Product } from "../types";
 
 interface ProductCardProps {
@@ -73,13 +73,14 @@ export function ProductCard({
         ) : (
           <Button
             size="sm"
-            className="gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground transition-smooth glow-primary hover:shadow-md"
+            variant="outline"
+            className="gap-1.5 border-amber-500/40 text-amber-500 hover:bg-amber-500/10 hover:border-amber-500/60 transition-smooth"
             onClick={() => onBuyNow(product)}
             disabled={isLoading}
-            data-ocid="buy-now-btn"
+            data-ocid="view-product-btn"
           >
-            <Lock className="h-3.5 w-3.5" />
-            Buy Now
+            <Clock className="h-3.5 w-3.5" />
+            Available Soon
           </Button>
         )}
       </CardFooter>

@@ -5,14 +5,12 @@ import Time "mo:core/Time";
 import Runtime "mo:core/Runtime";
 import AccessControl "mo:caffeineai-authorization/access-control";
 import OutCall "mo:caffeineai-http-outcalls/outcall";
-import Stripe "mo:caffeineai-stripe/stripe";
 import Types "../types/subscription";
 import SubLib "../lib/subscription";
 
 mixin (
   accessControlState : AccessControl.AccessControlState,
   subscriptions : Map.Map<Principal, Types.UserSubscription>,
-  getStripeConfig : () -> Stripe.StripeConfiguration,
 ) {
 
   /// Returns the caller's current subscription status.
@@ -31,23 +29,16 @@ mixin (
     };
   };
 
-  /// Creates a Stripe subscription checkout session ($9.99/mo).
-  public shared ({ caller }) func createSubscriptionCheckout(successUrl : Text, cancelUrl : Text) : async Text {
+  /// Payment system pending — returns informational message.
+  public shared ({ caller }) func createSubscriptionCheckout(_successUrl : Text, _cancelUrl : Text) : async Text {
     if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
       Runtime.trap("Unauthorized: Must be logged in");
     };
-    let items : [Stripe.ShoppingItem] = [{
-      currency = "usd";
-      productName = "Monthly Subscription";
-      productDescription = "AI-powered text enhancement — $9.99/month";
-      priceInCents = 999;
-      quantity = 1;
-    }];
-    await Stripe.createCheckoutSession(getStripeConfig(), caller, items, successUrl, cancelUrl, transformSubscription);
+    "payment_pending: Payment gateway integration is pending. Subscription features are currently free.";
   };
 
-  /// Webhook-style: Called after successful Stripe payment to activate subscription.
-  public shared ({ caller }) func activateSubscription(stripeSessionId : Text) : async () {
+  /// Activates subscription directly without Stripe verification.
+  public shared ({ caller }) func activateSubscription(_stripeSessionId : Text) : async () {
     if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
       Runtime.trap("Unauthorized: Must be logged in");
     };
@@ -55,7 +46,7 @@ mixin (
     switch (SubLib.getSubscription(subscriptions, caller)) {
       case (?existing) {
         existing.status := #active;
-        existing.stripeSubscriptionId := stripeSessionId;
+        existing.stripeSubscriptionId := "free";
         existing.periodStart := now;
       };
       case null {
@@ -64,17 +55,17 @@ mixin (
           var status = #active;
           var monthlyAiCallCount = 0;
           var periodStart = now;
-          var stripeSubscriptionId = stripeSessionId;
+          var stripeSubscriptionId = "free";
         };
         SubLib.upsertSubscription(subscriptions, sub);
       };
     };
   };
 
-  /// Calls OpenAI text enhancement (subscriber-only).
+  /// AI text enhancement — free for all authenticated users.
   public shared ({ caller }) func enhanceText(text : Text) : async Text {
-    if (not SubLib.isActive(subscriptions, caller)) {
-      Runtime.trap("Active subscription required");
+    if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
+      Runtime.trap("Unauthorized: Must be logged in");
     };
     let prompt = "Enhance and improve the following text, making it more professional and clear: " # text;
     let requestBody = "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"" # prompt # "\"}],\"max_tokens\":500}";

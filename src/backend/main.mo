@@ -5,7 +5,6 @@ import Runtime "mo:core/Runtime";
 import AccessControl "mo:caffeineai-authorization/access-control";
 import MixinAuthorization "mo:caffeineai-authorization/MixinAuthorization";
 import ObjectStorage "mo:caffeineai-object-storage/Mixin";
-import Stripe "mo:caffeineai-stripe/stripe";
 import OutCall "mo:caffeineai-http-outcalls/outcall";
 import SubTypes "types/subscription";
 import StoreTypes "types/store";
@@ -28,33 +27,29 @@ actor {
   // --- Object Storage ---
   include ObjectStorage();
 
-  // --- Stripe ---
-  var stripeConfig : ?Stripe.StripeConfiguration = null;
+  // --- Payment Gateway (pending activation) ---
 
-  func getStripeConfig() : Stripe.StripeConfiguration {
-    switch (stripeConfig) {
-      case (null) { Runtime.trap("Stripe not configured") };
-      case (?cfg) { cfg };
-    };
-  };
-
+  /// Returns false — payment gateway is pending activation.
   public query func isStripeConfigured() : async Bool {
-    stripeConfig != null;
+    false;
   };
 
-  public shared ({ caller }) func setStripeConfiguration(config : Stripe.StripeConfiguration) : async () {
+  /// Payment configuration is disabled.
+  public shared ({ caller }) func setStripeConfiguration(_config : { secretKey : Text; webhookSecret : Text }) : async () {
     if (not AccessControl.hasPermission(accessControlState, caller, #admin)) {
-      Runtime.trap("Unauthorized: Only admins can configure Stripe");
+      Runtime.trap("Unauthorized: Only admins can configure payment settings");
     };
-    stripeConfig := ?config;
+    Runtime.trap("Payment configuration disabled: Payment gateway integration is pending");
   };
 
-  public shared ({ caller }) func createCheckoutSession(items : [Stripe.ShoppingItem], successUrl : Text, cancelUrl : Text) : async Text {
-    await Stripe.createCheckoutSession(getStripeConfig(), caller, items, successUrl, cancelUrl, transform);
+  /// Payment system pending — returns informational message.
+  public shared (_ctx) func createCheckoutSession(_items : [{ currency : Text; productName : Text; productDescription : Text; priceInCents : Nat; quantity : Nat }], _successUrl : Text, _cancelUrl : Text) : async Text {
+    "payment_pending: Payment gateway integration is pending";
   };
 
-  public func getStripeSessionStatus(sessionId : Text) : async Stripe.StripeSessionStatus {
-    await Stripe.getSessionStatus(getStripeConfig(), sessionId, transform);
+  /// Payment system pending — returns pending status.
+  public func getStripeSessionStatus(_sessionId : Text) : async Text {
+    "payment_pending: Payment gateway integration is pending";
   };
 
   // --- HTTP Outcalls Transform ---
@@ -71,9 +66,9 @@ actor {
   let transactions = List.empty<AdminTypes.Transaction>();
 
   // --- Domain Mixins ---
-  include SubscriptionMixin(accessControlState, subscriptions, getStripeConfig);
-  include StoreMixin(accessControlState, products, purchases, transactions, getStripeConfig);
+  include SubscriptionMixin(accessControlState, subscriptions);
+  include StoreMixin(accessControlState, products, purchases, transactions);
   include BlogMixin(accessControlState, posts);
-  include PayPerUseMixin(accessControlState, usageHistory, transactions, getStripeConfig);
+  include PayPerUseMixin(accessControlState, usageHistory, transactions);
   include AdminMixin(accessControlState, subscriptions, products, purchases, usageHistory, transactions);
 };

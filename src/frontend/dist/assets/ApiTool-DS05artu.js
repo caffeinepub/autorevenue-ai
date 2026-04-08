@@ -1,17 +1,16 @@
-import { c as createLucideIcon, j as jsxRuntimeExports, h as cn, u as useAuth, r as reactExports, k as useSearch, S as Skeleton, B as Button } from "./index-elnkiuH8.js";
-import { m as motion, B as Badge } from "./proxy-DGw47Jh0.js";
-import { C as Card, d as CardHeader, e as CardTitle, a as CardContent, L as Lock, c as CircleAlert } from "./card-DLUKxeSZ.js";
-import { A as AiToolType, i as useCreateAiToolCheckout, j as useActor, g as useStripeSessionStatus, k as useMyUsageHistory, l as createActor } from "./useBackend-DH80Puvq.js";
-import { S as Sparkles } from "./sparkles-Dy371BMP.js";
-import { C as CreditCard } from "./credit-card-CrV5sjr_.js";
-import { C as Clock } from "./clock-BQRNjicz.js";
+import { c as createLucideIcon, j as jsxRuntimeExports, h as cn, u as useAuth, r as reactExports, Z as Zap, S as Skeleton, B as Button } from "./index-B7XSbfWB.js";
+import { m as motion, B as Badge } from "./proxy-whuL9X2s.js";
+import { C as Card, d as CardHeader, e as CardTitle, a as CardContent, c as CircleAlert } from "./card-CuVIOplq.js";
+import { e as useActor, A as AiToolType, f as useMyUsageHistory, g as createActor } from "./useBackend-Da8Nj6aB.js";
+import { S as Sparkles } from "./sparkles-CZFaZKsg.js";
+import { C as Clock } from "./clock-r4iMNlRO.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$4 = [
+const __iconNode$5 = [
   [
     "path",
     {
@@ -34,7 +33,18 @@ const __iconNode$4 = [
   ["path", { d: "M6 18a4 4 0 0 1-1.967-.516", key: "2e4loj" }],
   ["path", { d: "M19.967 17.484A4 4 0 0 1 18 18", key: "159ez6" }]
 ];
-const Brain = createLucideIcon("brain", __iconNode$4);
+const Brain = createLucideIcon("brain", __iconNode$5);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$4 = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+];
+const CircleCheck = createLucideIcon("circle-check", __iconNode$4);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -42,10 +52,12 @@ const Brain = createLucideIcon("brain", __iconNode$4);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$3 = [
-  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-  ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+  ["line", { x1: "4", x2: "20", y1: "9", y2: "9", key: "4lhtct" }],
+  ["line", { x1: "4", x2: "20", y1: "15", y2: "15", key: "vyu0kd" }],
+  ["line", { x1: "10", x2: "8", y1: "3", y2: "21", key: "1ggp8o" }],
+  ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
 ];
-const CircleCheck = createLucideIcon("circle-check", __iconNode$3);
+const Hash = createLucideIcon("hash", __iconNode$3);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -53,12 +65,11 @@ const CircleCheck = createLucideIcon("circle-check", __iconNode$3);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$2 = [
-  ["line", { x1: "4", x2: "20", y1: "9", y2: "9", key: "4lhtct" }],
-  ["line", { x1: "4", x2: "20", y1: "15", y2: "15", key: "vyu0kd" }],
-  ["line", { x1: "10", x2: "8", y1: "3", y2: "21", key: "1ggp8o" }],
-  ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
+  ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
+  ["path", { d: "M3 3v5h5", key: "1xhq8a" }],
+  ["path", { d: "M12 7v5l4 2", key: "1fdv2h" }]
 ];
-const Hash = createLucideIcon("hash", __iconNode$2);
+const History = createLucideIcon("history", __iconNode$2);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -66,11 +77,10 @@ const Hash = createLucideIcon("hash", __iconNode$2);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$1 = [
-  ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
-  ["path", { d: "M3 3v5h5", key: "1xhq8a" }],
-  ["path", { d: "M12 7v5l4 2", key: "1fdv2h" }]
+  ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
+  ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
 ];
-const History = createLucideIcon("history", __iconNode$1);
+const Lock = createLucideIcon("lock", __iconNode$1);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -124,9 +134,6 @@ function formatDate(nanoseconds) {
     hour: "2-digit",
     minute: "2-digit"
   });
-}
-function formatCents(cents) {
-  return `$${(Number(cents) / 100).toFixed(2)}`;
 }
 function ToolSelector({
   selected,
@@ -244,7 +251,7 @@ function UsageHistorySection() {
           {
             variant: "secondary",
             className: "shrink-0 font-mono text-xs ml-3",
-            children: formatCents(record.priceInCents)
+            children: "Free"
           }
         )
       ]
@@ -252,134 +259,49 @@ function UsageHistorySection() {
     `${record.stripeSessionId}-${idx}`
   )) });
 }
-function PostPaymentHandler({
-  sessionId,
-  toolParam,
-  inputText,
-  onResult,
-  onError
-}) {
-  const { actor } = useActor(createActor);
-  const { data: sessionStatus } = useStripeSessionStatus(sessionId);
-  const calledRef = reactExports.useRef(false);
-  const stableOnResult = reactExports.useCallback(onResult, []);
-  const stableOnError = reactExports.useCallback(onError, []);
-  reactExports.useEffect(() => {
-    if (calledRef.current || !actor || !sessionStatus) return;
-    if (sessionStatus.__kind__ !== "completed") return;
-    calledRef.current = true;
-    const toolType = toolParam === AiToolType.extractKeywords ? AiToolType.extractKeywords : AiToolType.summarize;
-    const currentUrl = window.location.href;
-    const runTool = async () => {
-      try {
-        let result;
-        if (toolType === AiToolType.summarize) {
-          result = await actor.summarizeText(
-            inputText,
-            sessionId,
-            currentUrl,
-            currentUrl
-          );
-        } else {
-          result = await actor.extractKeywords(
-            inputText,
-            sessionId,
-            currentUrl,
-            currentUrl
-          );
-        }
-        stableOnResult(result);
-      } catch (err) {
-        stableOnError(
-          err instanceof Error ? err.message : "Tool execution failed"
-        );
-      }
-    };
-    runTool();
-  }, [
-    actor,
-    sessionStatus,
-    toolParam,
-    inputText,
-    sessionId,
-    stableOnResult,
-    stableOnError
-  ]);
-  if (!sessionStatus) {
-    return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      "div",
-      {
-        className: "flex items-center gap-3 p-4 rounded-xl border border-primary/20 bg-primary/5",
-        "data-ocid": "payment-processing",
-        children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "w-5 h-5 text-primary pulse-soft" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm text-foreground", children: "Confirming payment…" })
-        ]
-      }
-    );
-  }
-  if (sessionStatus.__kind__ === "failed") {
-    return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      "div",
-      {
-        className: "flex items-center gap-3 p-4 rounded-xl border border-destructive/30 bg-destructive/5",
-        "data-ocid": "payment-failed",
-        children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(CircleAlert, { className: "w-4 h-4 text-destructive" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-sm text-destructive", children: [
-            "Payment failed: ",
-            sessionStatus.failed.error
-          ] })
-        ]
-      }
-    );
-  }
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-    "div",
-    {
-      className: "flex items-center gap-3 p-4 rounded-xl border border-primary/20 bg-primary/5",
-      "data-ocid": "tool-running",
-      children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Brain, { className: "w-5 h-5 text-primary pulse-soft" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm text-foreground", children: "Running AI analysis…" })
-      ]
-    }
-  );
-}
 function ApiToolPage() {
   const { isAuthenticated, isLoading: authLoading, login } = useAuth();
+  const { actor } = useActor(createActor);
   const [selectedTool, setSelectedTool] = reactExports.useState(
     AiToolType.summarize
   );
   const [inputText, setInputText] = reactExports.useState("");
   const [result, setResult] = reactExports.useState(null);
   const [errorMsg, setErrorMsg] = reactExports.useState(null);
-  const checkout = useCreateAiToolCheckout();
-  const search = useSearch({ strict: false });
-  const sessionId = search.session_id ?? null;
-  const toolParam = search.tool ?? AiToolType.summarize;
-  const storedText = sessionId ? sessionStorage.getItem("api_tool_input") ?? "" : "";
-  const storedTool = sessionId ? sessionStorage.getItem("api_tool_type") ?? AiToolType.summarize : null;
-  const isPostPayment = !!sessionId && !result;
+  const [isRunning, setIsRunning] = reactExports.useState(false);
   const wordCount = inputText.trim().split(/\s+/).filter(Boolean).length;
-  function handleAnalyze() {
-    if (!inputText.trim()) return;
+  async function handleAnalyze() {
+    if (!inputText.trim() || !actor) return;
     setErrorMsg(null);
-    const successUrl = `${window.location.origin}/api-tool?tool=${selectedTool}&session_id={CHECKOUT_SESSION_ID}`;
-    const cancelUrl = `${window.location.origin}/api-tool`;
-    sessionStorage.setItem("api_tool_input", inputText);
-    sessionStorage.setItem("api_tool_type", selectedTool);
-    checkout.mutate(
-      { toolType: selectedTool, successUrl, cancelUrl },
-      {
-        onSuccess: (url) => {
-          window.location.href = url;
-        },
-        onError: (err) => {
-          setErrorMsg(err.message);
-        }
+    setResult(null);
+    setIsRunning(true);
+    try {
+      const freeSessionId = `free-${Date.now()}`;
+      const origin = window.location.href;
+      let analysisResult;
+      if (selectedTool === AiToolType.summarize) {
+        analysisResult = await actor.summarizeText(
+          inputText,
+          freeSessionId,
+          origin,
+          origin
+        );
+      } else {
+        analysisResult = await actor.extractKeywords(
+          inputText,
+          freeSessionId,
+          origin,
+          origin
+        );
       }
-    );
+      setResult(analysisResult);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : "Analysis failed. Please retry."
+      );
+    } finally {
+      setIsRunning(false);
+    }
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "min-h-screen bg-background", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4 py-12 max-w-3xl space-y-10", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -396,13 +318,30 @@ function ApiToolPage() {
               Badge,
               {
                 variant: "outline",
-                className: "border-primary/40 text-primary font-mono text-xs",
-                children: "$0.05 per call"
+                className: "border-accent/40 text-accent font-mono text-xs",
+                children: "Free Preview"
               }
             )
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-3xl font-bold text-foreground", children: "AI Analysis Tools" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-base leading-relaxed", children: "Pay-per-use AI tools powered by the Internet Computer. No subscription required — pay only for what you use." })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-base leading-relaxed", children: "AI-powered text analysis tools on the Internet Computer. Analyze freely during preview — no payment required." })
+        ]
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      motion.div,
+      {
+        initial: { opacity: 0, y: 8 },
+        animate: { opacity: 1, y: 0 },
+        transition: { delay: 0.05 },
+        className: "flex items-center gap-3 rounded-xl border border-accent/30 bg-accent/5 px-5 py-3.5",
+        "data-ocid": "api-free-banner",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-7 w-7 rounded-full bg-accent/15 flex items-center justify-center shrink-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Zap, { className: "h-4 w-4 text-accent" }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold text-foreground", children: "Free Preview — Unlimited usage until payment system launches" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-0.5", children: "All API tools are free to use. Usage-based pricing will activate once the payment gateway is configured." })
+          ] })
         ]
       }
     ),
@@ -425,7 +364,11 @@ function ApiToolPage() {
                   ToolSelector,
                   {
                     selected: selectedTool,
-                    onChange: setSelectedTool
+                    onChange: (t) => {
+                      setSelectedTool(t);
+                      setResult(null);
+                      setErrorMsg(null);
+                    }
                   }
                 ),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2", children: [
@@ -462,7 +405,7 @@ function ApiToolPage() {
                     "data-ocid": "auth-gate",
                     children: [
                       /* @__PURE__ */ jsxRuntimeExports.jsx(Lock, { className: "w-6 h-6 text-primary" }),
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground text-center", children: "Sign in with Internet Identity to use this tool" }),
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground text-center", children: "Sign in with Internet Identity to use this tool for free" }),
                       /* @__PURE__ */ jsxRuntimeExports.jsx(
                         Button,
                         {
@@ -470,7 +413,7 @@ function ApiToolPage() {
                           variant: "outline",
                           className: "border-primary/40 text-primary hover:bg-primary/10 transition-smooth",
                           "data-ocid": "sign-in-btn",
-                          children: "Sign In to Continue"
+                          children: "Sign In — It's Free"
                         }
                       )
                     ]
@@ -480,16 +423,16 @@ function ApiToolPage() {
                     Button,
                     {
                       onClick: handleAnalyze,
-                      disabled: !inputText.trim() || checkout.isPending,
+                      disabled: !inputText.trim() || isRunning || !actor,
                       className: "w-full font-display font-semibold gap-2 glow-primary transition-smooth",
                       "data-ocid": "analyze-btn",
                       children: [
-                        /* @__PURE__ */ jsxRuntimeExports.jsx(CreditCard, { className: "w-4 h-4" }),
-                        checkout.isPending ? "Redirecting to Stripe…" : "Analyze (Pay $0.05)"
+                        /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "w-4 h-4" }),
+                        isRunning ? "Analyzing…" : "Analyze — Free"
                       ]
                     }
                   ),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground text-center", children: "Secure checkout via Stripe. You'll be redirected and returned here with results." })
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground text-center", children: "Powered by the Internet Computer. Results appear instantly." })
                 ] }),
                 errorMsg && /* @__PURE__ */ jsxRuntimeExports.jsxs(
                   "div",
@@ -504,32 +447,6 @@ function ApiToolPage() {
                 )
               ] })
             ]
-          }
-        )
-      }
-    ),
-    isPostPayment && /* @__PURE__ */ jsxRuntimeExports.jsx(
-      motion.div,
-      {
-        initial: { opacity: 0, y: 10 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.3 },
-        children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-          PostPaymentHandler,
-          {
-            sessionId,
-            toolParam: storedTool ?? toolParam,
-            inputText: storedText,
-            onResult: (r) => {
-              setResult(r);
-              sessionStorage.removeItem("api_tool_input");
-              sessionStorage.removeItem("api_tool_type");
-            },
-            onError: (e) => {
-              setErrorMsg(e);
-              sessionStorage.removeItem("api_tool_input");
-              sessionStorage.removeItem("api_tool_type");
-            }
           }
         )
       }

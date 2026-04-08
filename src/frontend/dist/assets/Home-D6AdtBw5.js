@@ -1,10 +1,10 @@
-import { c as createLucideIcon, j as jsxRuntimeExports, L as Link, B as Button, a as Bot, Z as Zap } from "./index-elnkiuH8.js";
-import { m as motion, B as Badge } from "./proxy-DGw47Jh0.js";
-import { A as ArrowRight } from "./arrow-right-DV3oJU_F.js";
-import { T as TrendingUp, S as Shield } from "./trending-up-khxJCGqo.js";
-import { S as ShoppingBag } from "./shopping-bag-DAfq6hy3.js";
-import { B as BookOpen } from "./book-open-B5Eb8Gia.js";
-import { C as CodeXml } from "./code-xml-BV0MKDru.js";
+import { c as createLucideIcon, j as jsxRuntimeExports, L as Link, B as Button, a as Bot, Z as Zap } from "./index-B7XSbfWB.js";
+import { m as motion, B as Badge } from "./proxy-whuL9X2s.js";
+import { A as ArrowRight } from "./arrow-right-C8eDH_Mg.js";
+import { T as TrendingUp, S as Shield } from "./trending-up-kLY4ERJ6.js";
+import { S as ShoppingBag } from "./shopping-bag-D16sr5bT.js";
+import { B as BookOpen } from "./book-open-BsEL04Ax.js";
+import { C as CodeXml } from "./code-xml-BD6rVkIJ.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -25,46 +25,46 @@ const REVENUE_STREAMS = [
   {
     icon: Zap,
     label: "AI Writing Tools",
-    description: "Monthly subscription with unlimited AI text enhancement. Write faster, rank higher, earn more.",
+    description: "Enhance, expand, summarize, or fix any text with AI. All enhancement modes freely accessible — no subscription required.",
     href: "/tools",
-    cta: "Try Writing Tools",
-    badge: "Subscription",
-    badgeColor: "bg-primary/10 text-primary border-primary/30",
-    metric: "$29/mo",
-    metricLabel: "Unlimited usage"
+    cta: "Try Free",
+    badge: "Free Access",
+    badgeColor: "bg-accent/10 text-accent border-accent/30",
+    metric: "4",
+    metricLabel: "Enhancement modes"
   },
   {
     icon: ShoppingBag,
     label: "Digital Store",
-    description: "Browse and purchase AI-generated eBooks, templates, and guides. Instant download after payment.",
+    description: "Browse AI-generated eBooks, templates, and guides. Payment collection activates soon — explore the full catalog now.",
     href: "/store",
-    cta: "Browse Store",
-    badge: "One-time",
-    badgeColor: "bg-accent/10 text-accent border-accent/30",
+    cta: "Explore Store",
+    badge: "Coming Soon",
+    badgeColor: "bg-primary/10 text-primary border-primary/30",
     metric: "100+",
     metricLabel: "Digital products"
   },
   {
     icon: BookOpen,
     label: "Affiliate Blog",
-    description: "AI-generated content with embedded affiliate links. Passive income as readers click and buy.",
+    description: "AI-generated content with embedded affiliate links. Passive income as readers click and buy. Content posts automatically.",
     href: "/blog",
     cta: "Read Blog",
-    badge: "Passive",
-    badgeColor: "bg-primary/10 text-primary border-primary/30",
+    badge: "Live Now",
+    badgeColor: "bg-accent/10 text-accent border-accent/30",
     metric: "24/7",
     metricLabel: "Auto-generated"
   },
   {
     icon: CodeXml,
     label: "Pay-per-use API",
-    description: "Powerful AI tools on demand — text summarization and keyword extraction. Pay only when you use.",
+    description: "Powerful AI analysis tools on demand — text summarization and keyword extraction. Free preview with unlimited usage.",
     href: "/api-tool",
-    cta: "Use API Tools",
-    badge: "Pay-per-use",
-    badgeColor: "bg-accent/10 text-accent border-accent/30",
-    metric: "$0.99",
-    metricLabel: "Per API call"
+    cta: "Try API Tools",
+    badge: "Free Preview",
+    badgeColor: "bg-primary/10 text-primary border-primary/30",
+    metric: "∞",
+    metricLabel: "Free until launch"
   }
 ];
 const STATS = [
@@ -123,7 +123,7 @@ function HomePage() {
                   className: "gap-2 bg-primary hover:bg-primary/90 glow-primary text-base font-semibold px-8",
                   "data-ocid": "hero-cta-primary",
                   children: [
-                    "Get Started",
+                    "Try Free — No Setup",
                     /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-5 w-5" })
                   ]
                 }
@@ -246,8 +246,8 @@ function HomePage() {
           whileInView: { opacity: 1, scale: 1 },
           viewport: { once: true },
           children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-4xl font-bold mb-4", children: "Start Earning on Autopilot" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-lg mb-8 max-w-xl mx-auto", children: "Login with Internet Identity and activate all four revenue streams in minutes. No credit card required to explore." }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-4xl font-bold mb-4", children: "Start Exploring on Autopilot" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-lg mb-8 max-w-xl mx-auto", children: "Login with Internet Identity and explore all four revenue streams for free. No credit card, no setup required." }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-4 justify-center", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/tools", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
                 Button,
@@ -256,7 +256,7 @@ function HomePage() {
                   className: "bg-primary hover:bg-primary/90 glow-primary gap-2 px-8",
                   "data-ocid": "bottom-cta",
                   children: [
-                    "Launch Platform",
+                    "Explore Platform Free",
                     /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-5 w-5" })
                   ]
                 }

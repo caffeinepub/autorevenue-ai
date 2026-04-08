@@ -4,8 +4,6 @@ import type {
   Product,
   Purchase,
   RevenueStats,
-  StripeConfiguration,
-  StripeSessionStatus,
   Transaction,
   UsageRecord,
   UserSubscriptionPublic,
@@ -27,8 +25,6 @@ export type {
   UserSubscriptionPublic,
   Product,
   Purchase,
-  StripeSessionStatus,
-  StripeConfiguration,
 };
 
 export { AiToolType, SubscriptionStatus, TransactionCategory, UserRole };

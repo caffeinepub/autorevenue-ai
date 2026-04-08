@@ -4,28 +4,23 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { useActor } from "@caffeineai/core-infrastructure";
-import { useSearch } from "@tanstack/react-router";
 import {
   AlertCircle,
   Brain,
   CheckCircle2,
   Clock,
-  CreditCard,
   Hash,
   History,
   Lock,
   Sparkles,
   Tag,
+  Zap,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { createActor } from "../backend";
 import { useAuth } from "../hooks/useAuth";
-import {
-  useCreateAiToolCheckout,
-  useMyUsageHistory,
-  useStripeSessionStatus,
-} from "../hooks/useBackend";
+import { useMyUsageHistory } from "../hooks/useBackend";
 import { AiToolType } from "../types";
 
 const TOOL_OPTIONS = [
@@ -52,10 +47,6 @@ function formatDate(nanoseconds: bigint): string {
     hour: "2-digit",
     minute: "2-digit",
   });
-}
-
-function formatCents(cents: bigint): string {
-  return `$${(Number(cents) / 100).toFixed(2)}`;
 }
 
 function ToolSelector({
@@ -201,7 +192,7 @@ function UsageHistorySection() {
             variant="secondary"
             className="shrink-0 font-mono text-xs ml-3"
           >
-            {formatCents(record.priceInCents)}
+            Free
           </Badge>
         </motion.div>
       ))}
@@ -209,163 +200,52 @@ function UsageHistorySection() {
   );
 }
 
-function PostPaymentHandler({
-  sessionId,
-  toolParam,
-  inputText,
-  onResult,
-  onError,
-}: {
-  sessionId: string;
-  toolParam: string;
-  inputText: string;
-  onResult: (r: string) => void;
-  onError: (e: string) => void;
-}) {
-  const { actor } = useActor(createActor);
-  const { data: sessionStatus } = useStripeSessionStatus(sessionId);
-  const calledRef = useRef(false);
-
-  const stableOnResult = useCallback(onResult, []);
-  const stableOnError = useCallback(onError, []);
-
-  useEffect(() => {
-    if (calledRef.current || !actor || !sessionStatus) return;
-    if (sessionStatus.__kind__ !== "completed") return;
-
-    calledRef.current = true;
-
-    const toolType =
-      toolParam === AiToolType.extractKeywords
-        ? AiToolType.extractKeywords
-        : AiToolType.summarize;
-
-    const currentUrl = window.location.href;
-
-    const runTool = async () => {
-      try {
-        let result: string;
-        if (toolType === AiToolType.summarize) {
-          result = await actor.summarizeText(
-            inputText,
-            sessionId,
-            currentUrl,
-            currentUrl,
-          );
-        } else {
-          result = await actor.extractKeywords(
-            inputText,
-            sessionId,
-            currentUrl,
-            currentUrl,
-          );
-        }
-        stableOnResult(result);
-      } catch (err) {
-        stableOnError(
-          err instanceof Error ? err.message : "Tool execution failed",
-        );
-      }
-    };
-
-    runTool();
-  }, [
-    actor,
-    sessionStatus,
-    toolParam,
-    inputText,
-    sessionId,
-    stableOnResult,
-    stableOnError,
-  ]);
-
-  if (!sessionStatus) {
-    return (
-      <div
-        className="flex items-center gap-3 p-4 rounded-xl border border-primary/20 bg-primary/5"
-        data-ocid="payment-processing"
-      >
-        <Sparkles className="w-5 h-5 text-primary pulse-soft" />
-        <span className="text-sm text-foreground">Confirming payment…</span>
-      </div>
-    );
-  }
-
-  if (sessionStatus.__kind__ === "failed") {
-    return (
-      <div
-        className="flex items-center gap-3 p-4 rounded-xl border border-destructive/30 bg-destructive/5"
-        data-ocid="payment-failed"
-      >
-        <AlertCircle className="w-4 h-4 text-destructive" />
-        <span className="text-sm text-destructive">
-          Payment failed: {sessionStatus.failed.error}
-        </span>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className="flex items-center gap-3 p-4 rounded-xl border border-primary/20 bg-primary/5"
-      data-ocid="tool-running"
-    >
-      <Brain className="w-5 h-5 text-primary pulse-soft" />
-      <span className="text-sm text-foreground">Running AI analysis…</span>
-    </div>
-  );
-}
-
 export function ApiToolPage() {
   const { isAuthenticated, isLoading: authLoading, login } = useAuth();
+  const { actor } = useActor(createActor);
   const [selectedTool, setSelectedTool] = useState<AiToolType>(
     AiToolType.summarize,
   );
   const [inputText, setInputText] = useState("");
   const [result, setResult] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  const checkout = useCreateAiToolCheckout();
-
-  const search = useSearch({ strict: false }) as Record<
-    string,
-    string | undefined
-  >;
-  const sessionId = search.session_id ?? null;
-  const toolParam = search.tool ?? AiToolType.summarize;
-
-  const storedText = sessionId
-    ? (sessionStorage.getItem("api_tool_input") ?? "")
-    : "";
-  const storedTool = sessionId
-    ? (sessionStorage.getItem("api_tool_type") ?? AiToolType.summarize)
-    : null;
-
-  const isPostPayment = !!sessionId && !result;
+  const [isRunning, setIsRunning] = useState(false);
 
   const wordCount = inputText.trim().split(/\s+/).filter(Boolean).length;
 
-  function handleAnalyze() {
-    if (!inputText.trim()) return;
+  async function handleAnalyze() {
+    if (!inputText.trim() || !actor) return;
     setErrorMsg(null);
+    setResult(null);
+    setIsRunning(true);
 
-    const successUrl = `${window.location.origin}/api-tool?tool=${selectedTool}&session_id={CHECKOUT_SESSION_ID}`;
-    const cancelUrl = `${window.location.origin}/api-tool`;
-
-    sessionStorage.setItem("api_tool_input", inputText);
-    sessionStorage.setItem("api_tool_type", selectedTool);
-
-    checkout.mutate(
-      { toolType: selectedTool, successUrl, cancelUrl },
-      {
-        onSuccess: (url) => {
-          window.location.href = url;
-        },
-        onError: (err) => {
-          setErrorMsg(err.message);
-        },
-      },
-    );
+    try {
+      const freeSessionId = `free-${Date.now()}`;
+      const origin = window.location.href;
+      let analysisResult: string;
+      if (selectedTool === AiToolType.summarize) {
+        analysisResult = await actor.summarizeText(
+          inputText,
+          freeSessionId,
+          origin,
+          origin,
+        );
+      } else {
+        analysisResult = await actor.extractKeywords(
+          inputText,
+          freeSessionId,
+          origin,
+          origin,
+        );
+      }
+      setResult(analysisResult);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : "Analysis failed. Please retry.",
+      );
+    } finally {
+      setIsRunning(false);
+    }
   }
 
   return (
@@ -384,18 +264,40 @@ export function ApiToolPage() {
             </div>
             <Badge
               variant="outline"
-              className="border-primary/40 text-primary font-mono text-xs"
+              className="border-accent/40 text-accent font-mono text-xs"
             >
-              $0.05 per call
+              Free Preview
             </Badge>
           </div>
           <h1 className="font-display text-3xl font-bold text-foreground">
             AI Analysis Tools
           </h1>
           <p className="text-muted-foreground text-base leading-relaxed">
-            Pay-per-use AI tools powered by the Internet Computer. No
-            subscription required — pay only for what you use.
+            AI-powered text analysis tools on the Internet Computer. Analyze
+            freely during preview — no payment required.
           </p>
+        </motion.div>
+
+        {/* Free preview banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.05 }}
+          className="flex items-center gap-3 rounded-xl border border-accent/30 bg-accent/5 px-5 py-3.5"
+          data-ocid="api-free-banner"
+        >
+          <div className="h-7 w-7 rounded-full bg-accent/15 flex items-center justify-center shrink-0">
+            <Zap className="h-4 w-4 text-accent" />
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-foreground">
+              Free Preview — Unlimited usage until payment system launches
+            </p>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              All API tools are free to use. Usage-based pricing will activate
+              once the payment gateway is configured.
+            </p>
+          </div>
         </motion.div>
 
         {/* Main Tool Card */}
@@ -419,7 +321,11 @@ export function ApiToolPage() {
             <CardContent className="space-y-6">
               <ToolSelector
                 selected={selectedTool}
-                onChange={setSelectedTool}
+                onChange={(t) => {
+                  setSelectedTool(t);
+                  setResult(null);
+                  setErrorMsg(null);
+                }}
               />
 
               <div className="space-y-2">
@@ -452,7 +358,7 @@ export function ApiToolPage() {
                 >
                   <Lock className="w-6 h-6 text-primary" />
                   <p className="text-sm text-muted-foreground text-center">
-                    Sign in with Internet Identity to use this tool
+                    Sign in with Internet Identity to use this tool for free
                   </p>
                   <Button
                     onClick={login}
@@ -460,25 +366,22 @@ export function ApiToolPage() {
                     className="border-primary/40 text-primary hover:bg-primary/10 transition-smooth"
                     data-ocid="sign-in-btn"
                   >
-                    Sign In to Continue
+                    Sign In — It's Free
                   </Button>
                 </div>
               ) : (
                 <div className="space-y-3">
                   <Button
                     onClick={handleAnalyze}
-                    disabled={!inputText.trim() || checkout.isPending}
+                    disabled={!inputText.trim() || isRunning || !actor}
                     className="w-full font-display font-semibold gap-2 glow-primary transition-smooth"
                     data-ocid="analyze-btn"
                   >
-                    <CreditCard className="w-4 h-4" />
-                    {checkout.isPending
-                      ? "Redirecting to Stripe…"
-                      : "Analyze (Pay $0.05)"}
+                    <Sparkles className="w-4 h-4" />
+                    {isRunning ? "Analyzing…" : "Analyze — Free"}
                   </Button>
                   <p className="text-xs text-muted-foreground text-center">
-                    Secure checkout via Stripe. You'll be redirected and
-                    returned here with results.
+                    Powered by the Internet Computer. Results appear instantly.
                   </p>
                 </div>
               )}
@@ -495,31 +398,6 @@ export function ApiToolPage() {
             </CardContent>
           </Card>
         </motion.div>
-
-        {/* Post-payment status / tool execution */}
-        {isPostPayment && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <PostPaymentHandler
-              sessionId={sessionId}
-              toolParam={storedTool ?? toolParam}
-              inputText={storedText}
-              onResult={(r) => {
-                setResult(r);
-                sessionStorage.removeItem("api_tool_input");
-                sessionStorage.removeItem("api_tool_type");
-              }}
-              onError={(e) => {
-                setErrorMsg(e);
-                sessionStorage.removeItem("api_tool_input");
-                sessionStorage.removeItem("api_tool_type");
-              }}
-            />
-          </motion.div>
-        )}
 
         {/* Result Display */}
         {result && <ResultBox result={result} />}

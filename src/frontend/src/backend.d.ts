@@ -55,13 +55,6 @@ export interface http_request_result {
     body: Uint8Array;
     headers: Array<http_header>;
 }
-export interface ShoppingItem {
-    productName: string;
-    currency: string;
-    quantity: bigint;
-    priceInCents: bigint;
-    productDescription: string;
-}
 export interface AffiliateLink {
     url: string;
     linkLabel: string;
@@ -76,22 +69,6 @@ export interface UserSubscriptionPublic {
     userId: Principal;
     monthlyAiCallCount: bigint;
     periodStart: bigint;
-}
-export type StripeSessionStatus = {
-    __kind__: "completed";
-    completed: {
-        userPrincipal?: string;
-        response: string;
-    };
-} | {
-    __kind__: "failed";
-    failed: {
-        error: string;
-    };
-};
-export interface StripeConfiguration {
-    allowedCountries: Array<string>;
-    secretKey: string;
 }
 export interface Purchase {
     userId: Principal;
@@ -126,18 +103,33 @@ export enum UserRole {
     guest = "guest"
 }
 export interface backendInterface {
-    activateSubscription(stripeSessionId: string): Promise<void>;
+    activateSubscription(_stripeSessionId: string): Promise<void>;
     adminCreateProduct(title: string, description: string, priceInCents: bigint, fileKey: ExternalBlob): Promise<Product>;
     adminGenerateBlogPost(topic: string): Promise<string>;
     assignCallerUserRole(user: Principal, role: UserRole): Promise<void>;
-    confirmProductPurchase(productId: bigint, stripeSessionId: string): Promise<ExternalBlob>;
-    createAiToolCheckout(toolType: AiToolType, successUrl: string, cancelUrl: string): Promise<string>;
-    createCheckoutSession(items: Array<ShoppingItem>, successUrl: string, cancelUrl: string): Promise<string>;
+    confirmProductPurchase(productId: bigint, _stripeSessionId: string): Promise<ExternalBlob>;
+    createAiToolCheckout(_toolType: AiToolType, _successUrl: string, _cancelUrl: string): Promise<string>;
+    /**
+     * / Payment system pending — returns informational message.
+     */
+    createCheckoutSession(_items: Array<{
+        productName: string;
+        currency: string;
+        quantity: bigint;
+        priceInCents: bigint;
+        productDescription: string;
+    }>, _successUrl: string, _cancelUrl: string): Promise<string>;
     createProduct(title: string, description: string, priceInCents: bigint, fileKey: ExternalBlob): Promise<Product>;
-    createProductCheckout(productId: bigint, successUrl: string, cancelUrl: string): Promise<string>;
-    createSubscriptionCheckout(successUrl: string, cancelUrl: string): Promise<string>;
+    /**
+     * / Payment system pending — returns informational message.
+     */
+    createProductCheckout(_productId: bigint, _successUrl: string, _cancelUrl: string): Promise<string>;
+    /**
+     * / Returns false — payment gateway is pending activation.
+     */
+    createSubscriptionCheckout(_successUrl: string, _cancelUrl: string): Promise<string>;
     enhanceText(text: string): Promise<string>;
-    extractKeywords(text: string, stripeSessionId: string, successUrl: string, cancelUrl: string): Promise<string>;
+    extractKeywords(text: string, _stripeSessionId: string, _successUrl: string, _cancelUrl: string): Promise<string>;
     generateBlogPost(topic: string): Promise<BlogPost>;
     getBlogPost(id: bigint): Promise<BlogPost | null>;
     getCallerUserRole(): Promise<UserRole>;
@@ -147,13 +139,25 @@ export interface backendInterface {
     getProduct(id: bigint): Promise<Product | null>;
     getRecentTransactions(limit: bigint): Promise<Array<Transaction>>;
     getRevenueStats(): Promise<RevenueStats>;
-    getStripeSessionStatus(sessionId: string): Promise<StripeSessionStatus>;
+    /**
+     * / Payment system pending — returns pending status.
+     */
+    getStripeSessionStatus(_sessionId: string): Promise<string>;
     isCallerAdmin(): Promise<boolean>;
+    /**
+     * / Returns false — payment gateway is pending activation.
+     */
     isStripeConfigured(): Promise<boolean>;
     listBlogPosts(): Promise<Array<BlogPost>>;
     listProducts(): Promise<Array<Product>>;
-    setStripeConfiguration(config: StripeConfiguration): Promise<void>;
-    summarizeText(text: string, stripeSessionId: string, successUrl: string, cancelUrl: string): Promise<string>;
+    /**
+     * / Payment configuration is disabled.
+     */
+    setStripeConfiguration(_config: {
+        webhookSecret: string;
+        secretKey: string;
+    }): Promise<void>;
+    summarizeText(text: string, _stripeSessionId: string, _successUrl: string, _cancelUrl: string): Promise<string>;
     transform(input: TransformationInput): Promise<TransformationOutput>;
     transformAdmin(input: TransformationInput): Promise<TransformationOutput>;
     transformBlog(input: TransformationInput): Promise<TransformationOutput>;

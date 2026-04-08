@@ -76,27 +76,6 @@ type SubscriptionStatus =
    cancelled;
    inactive;
  };
-type StripeSessionStatus = 
- variant {
-   completed: record {
-                response: text;
-                userPrincipal: opt text;
-              };
-   failed: record {error: text;};
- };
-type StripeConfiguration = 
- record {
-   allowedCountries: vec text;
-   secretKey: text;
- };
-type ShoppingItem = 
- record {
-   currency: text;
-   priceInCents: nat;
-   productDescription: text;
-   productName: text;
-   quantity: nat;
- };
 type RevenueStats = 
  record {
    totalPayPerUseRevenue: nat;
@@ -148,25 +127,35 @@ service : {
    (_ImmutableObjectStorageRefillResult);
   _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
   _initializeAccessControl: () -> ();
-  activateSubscription: (stripeSessionId: text) -> ();
+  activateSubscription: (_stripeSessionId: text) -> ();
   adminCreateProduct: (title: text, description: text, priceInCents: 
    nat, fileKey: ExternalBlob) -> (Product);
   adminGenerateBlogPost: (topic: text) -> (text);
   assignCallerUserRole: (user: principal, role: UserRole) -> ();
-  confirmProductPurchase: (productId: nat, stripeSessionId: text) ->
+  confirmProductPurchase: (productId: nat, _stripeSessionId: text) ->
    (ExternalBlob);
-  createAiToolCheckout: (toolType: AiToolType, successUrl: text, cancelUrl:
-   text) -> (text);
-  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
-   cancelUrl: text) -> (text);
+  createAiToolCheckout: (_toolType: AiToolType, _successUrl: text,
+   _cancelUrl: text) -> (text);
+  /// Payment system pending — returns informational message.
+  createCheckoutSession: (_items:
+   vec
+    record {
+      currency: text;
+      priceInCents: nat;
+      productDescription: text;
+      productName: text;
+      quantity: nat;
+    }, _successUrl: text, _cancelUrl: text) -> (text);
   createProduct: (title: text, description: text, priceInCents: nat, fileKey:
    ExternalBlob) -> (Product);
-  createProductCheckout: (productId: nat, successUrl: text, cancelUrl:
+  /// Payment system pending — returns informational message.
+  createProductCheckout: (_productId: nat, _successUrl: text, _cancelUrl:
    text) -> (text);
-  createSubscriptionCheckout: (successUrl: text, cancelUrl: text) -> (text);
+  /// Returns false — payment gateway is pending activation.
+  createSubscriptionCheckout: (_successUrl: text, _cancelUrl: text) -> (text);
   enhanceText: ("text": text) -> (text);
-  extractKeywords: ("text": text, stripeSessionId: text, successUrl: 
-   text, cancelUrl: text) -> (text);
+  extractKeywords: ("text": text, _stripeSessionId: text, _successUrl: 
+   text, _cancelUrl: text) -> (text);
   generateBlogPost: (topic: text) -> (BlogPost);
   getBlogPost: (id: nat) -> (opt BlogPost) query;
   getCallerUserRole: () -> (UserRole) query;
@@ -176,14 +165,21 @@ service : {
   getProduct: (id: nat) -> (opt Product) query;
   getRecentTransactions: (limit: nat) -> (vec Transaction) query;
   getRevenueStats: () -> (RevenueStats) query;
-  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  /// Payment system pending — returns pending status.
+  getStripeSessionStatus: (_sessionId: text) -> (text);
   isCallerAdmin: () -> (bool) query;
+  /// Returns false — payment gateway is pending activation.
   isStripeConfigured: () -> (bool) query;
   listBlogPosts: () -> (vec BlogPost) query;
   listProducts: () -> (vec Product) query;
-  setStripeConfiguration: (config: StripeConfiguration) -> ();
-  summarizeText: ("text": text, stripeSessionId: text, successUrl: text,
-   cancelUrl: text) -> (text);
+  /// Payment configuration is disabled.
+  setStripeConfiguration: (_config:
+   record {
+     secretKey: text;
+     webhookSecret: text;
+   }) -> ();
+  summarizeText: ("text": text, _stripeSessionId: text, _successUrl: 
+   text, _cancelUrl: text) -> (text);
   transform: (input: TransformationInput) -> (TransformationOutput) query;
   transformAdmin: (input: TransformationInput) ->
    (TransformationOutput) query;

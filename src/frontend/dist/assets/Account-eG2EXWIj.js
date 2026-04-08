@@ -1,13 +1,30 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/index-Bw2O0rDs.js","assets/index-elnkiuH8.js","assets/index-BOHoTBha.css"])))=>i.map(i=>d[i]);
-import { u as useAuth, j as jsxRuntimeExports, U as User, B as Button, b as LogIn, S as Skeleton, L as Link, _ as __vitePreload } from "./index-elnkiuH8.js";
-import { m as motion, B as Badge } from "./proxy-DGw47Jh0.js";
-import { u as useMySubscription, e as useMyPurchases, k as useMyUsageHistory, d as useProducts, S as SubscriptionStatus, A as AiToolType } from "./useBackend-DH80Puvq.js";
-import { C as Crown, a as CircleCheckBig } from "./crown-ognysoRt.js";
-import { C as CircleX } from "./circle-x-D8kCLnd9.js";
-import { S as ShoppingBag } from "./shopping-bag-DAfq6hy3.js";
-import { C as CodeXml } from "./code-xml-BV0MKDru.js";
-import { D as Download } from "./download-DVQrlXRu.js";
-import { C as Clock } from "./clock-BQRNjicz.js";
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/index-YWWltUvz.js","assets/index-B7XSbfWB.js","assets/index-ZE_w1kRX.css"])))=>i.map(i=>d[i]);
+import { c as createLucideIcon, u as useAuth, j as jsxRuntimeExports, U as User, B as Button, b as LogIn, S as Skeleton, Z as Zap, L as Link, _ as __vitePreload } from "./index-B7XSbfWB.js";
+import { m as motion, B as Badge } from "./proxy-whuL9X2s.js";
+import { u as useMySubscription, c as useMyPurchases, f as useMyUsageHistory, b as useProducts, S as SubscriptionStatus, A as AiToolType } from "./useBackend-Da8Nj6aB.js";
+import { C as CircleCheckBig } from "./circle-check-big-BYMu0m20.js";
+import { C as CircleX } from "./circle-x-CzSmQxZ5.js";
+import { S as ShoppingBag } from "./shopping-bag-D16sr5bT.js";
+import { C as CodeXml } from "./code-xml-BD6rVkIJ.js";
+import { D as Download } from "./download-DSlFDNAK.js";
+import { C as Clock } from "./clock-r4iMNlRO.js";
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode = [
+  [
+    "path",
+    {
+      d: "M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z",
+      key: "1vdc57"
+    }
+  ],
+  ["path", { d: "M5 21h14", key: "11awu3" }]
+];
+const Crown = createLucideIcon("crown", __iconNode);
 function formatDate(ns) {
   try {
     return new Date(Number(ns / BigInt(1e6))).toLocaleDateString(
@@ -17,9 +34,6 @@ function formatDate(ns) {
   } catch {
     return "Recently";
   }
-}
-function formatCents(cents) {
-  return `$${(Number(cents) / 100).toFixed(2)}`;
 }
 function toolLabel(t) {
   return t === AiToolType.summarize ? "Text Summarizer" : "Keyword Extractor";
@@ -35,7 +49,7 @@ function AccountPage() {
     return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4 py-24 text-center", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-16 w-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-6 glow-primary", children: /* @__PURE__ */ jsxRuntimeExports.jsx(User, { className: "h-7 w-7 text-primary" }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-2xl font-bold mb-3", children: "My Account" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground mb-6 max-w-sm mx-auto", children: "Login to view your subscriptions, purchases, and API usage history." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground mb-6 max-w-sm mx-auto", children: "Login to view your account details, purchases, and API usage history." }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs(
         Button,
         {
@@ -81,12 +95,12 @@ function AccountPage() {
             children: [
               /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "font-display text-sm font-semibold mb-4 flex items-center gap-2", children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(Crown, { className: "h-4 w-4 text-primary" }),
-                "Subscription"
+                "Subscription Status"
               ] }),
               subLoading ? /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-20" }) : isSubscribed ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2.5", children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 text-accent", children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { className: "h-4 w-4" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-semibold text-sm", children: "Active Pro Plan" })
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-semibold text-sm", children: "Active Plan" })
                 ] }),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-lg bg-accent/5 border border-accent/15 p-3 space-y-1", children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between text-xs", children: [
@@ -97,33 +111,26 @@ function AccountPage() {
                     /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground", children: "Member since" }),
                     /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-mono text-foreground", children: subscription ? formatDate(subscription.periodStart) : "—" })
                   ] })
-                ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  Button,
-                  {
-                    variant: "outline",
-                    size: "sm",
-                    className: "w-full text-xs text-muted-foreground",
-                    onClick: logout,
-                    "data-ocid": "account-cancel-sub",
-                    children: "Manage Subscription"
-                  }
-                )
+                ] })
               ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3", children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 text-muted-foreground", children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsx(CircleX, { className: "h-4 w-4" }),
                   /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm", children: "No active subscription" })
                 ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground", children: "Subscribe for $9.99/month to unlock unlimited AI writing tools." }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-lg bg-accent/5 border border-accent/15 px-3 py-2.5 flex items-center gap-2", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(Zap, { className: "h-3.5 w-3.5 text-accent shrink-0" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground", children: "All AI tools are free to use — no subscription needed right now." })
+                ] }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/tools", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
                   Button,
                   {
                     size: "sm",
-                    className: "w-full bg-primary hover:bg-primary/90 gap-2",
-                    "data-ocid": "account-subscribe",
+                    variant: "outline",
+                    className: "w-full gap-2 border-primary/30 text-primary hover:bg-primary/10",
+                    "data-ocid": "account-try-tools",
                     children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(Crown, { className: "h-3.5 w-3.5" }),
-                      "Subscribe — $9.99/mo"
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(Zap, { className: "h-3.5 w-3.5" }),
+                      "Try AI Tools Free"
                     ]
                   }
                 ) })
@@ -218,7 +225,7 @@ function AccountPage() {
                   children: [
                     /* @__PURE__ */ jsxRuntimeExports.jsx(ShoppingBag, { className: "h-10 w-10 mx-auto mb-3 opacity-20" }),
                     /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-medium mb-1", children: "No purchases yet" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs mb-4", children: "Visit the Digital Store to buy downloadable products." }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs mb-4", children: "Browse the Digital Store — purchases activate once payments launch." }),
                     /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/store", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
                       Button,
                       {
@@ -271,7 +278,7 @@ function AccountPage() {
                                   );
                                 } else {
                                   __vitePreload(async () => {
-                                    const { toast } = await import("./index-Bw2O0rDs.js");
+                                    const { toast } = await import("./index-YWWltUvz.js");
                                     return { toast };
                                   }, true ? __vite__mapDeps([0,1,2]) : void 0).then(
                                     ({ toast }) => toast.info(
@@ -320,7 +327,7 @@ function AccountPage() {
                   children: [
                     /* @__PURE__ */ jsxRuntimeExports.jsx(CodeXml, { className: "h-10 w-10 mx-auto mb-3 opacity-20" }),
                     /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-medium mb-1", children: "No API usage yet" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs mb-4", children: "Use our pay-per-use AI tools and your history will appear here." }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs mb-4", children: "Use the AI analysis tools — they're free during preview." }),
                     /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/api-tool", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
                       Button,
                       {
@@ -330,7 +337,7 @@ function AccountPage() {
                         "data-ocid": "account-api-cta",
                         children: [
                           /* @__PURE__ */ jsxRuntimeExports.jsx(CodeXml, { className: "h-3.5 w-3.5" }),
-                          "Try API Tools"
+                          "Try API Tools Free"
                         ]
                       }
                     ) })
@@ -350,7 +357,14 @@ function AccountPage() {
                           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-medium truncate", children: toolLabel(record.toolType) }),
                           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground", children: formatDate(record.usedAt) })
                         ] }),
-                        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-mono font-semibold text-accent shrink-0", children: formatCents(record.priceInCents) })
+                        /* @__PURE__ */ jsxRuntimeExports.jsx(
+                          Badge,
+                          {
+                            variant: "outline",
+                            className: "text-xs border-accent/30 text-accent shrink-0",
+                            children: "Free"
+                          }
+                        )
                       ]
                     },
                     record.stripeSessionId

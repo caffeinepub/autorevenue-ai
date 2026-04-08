@@ -141,13 +141,6 @@ export interface http_request_result {
     body: Uint8Array;
     headers: Array<http_header>;
 }
-export interface ShoppingItem {
-    productName: string;
-    currency: string;
-    quantity: bigint;
-    priceInCents: bigint;
-    productDescription: string;
-}
 export interface AffiliateLink {
     url: string;
     linkLabel: string;
@@ -162,22 +155,6 @@ export interface UserSubscriptionPublic {
     userId: Principal;
     monthlyAiCallCount: bigint;
     periodStart: bigint;
-}
-export type StripeSessionStatus = {
-    __kind__: "completed";
-    completed: {
-        userPrincipal?: string;
-        response: string;
-    };
-} | {
-    __kind__: "failed";
-    failed: {
-        error: string;
-    };
-};
-export interface StripeConfiguration {
-    allowedCountries: Array<string>;
-    secretKey: string;
 }
 export interface Purchase {
     userId: Principal;
@@ -219,18 +196,33 @@ export interface backendInterface {
     _immutableObjectStorageRefillCashier(refillInformation: _ImmutableObjectStorageRefillInformation | null): Promise<_ImmutableObjectStorageRefillResult>;
     _immutableObjectStorageUpdateGatewayPrincipals(): Promise<void>;
     _initializeAccessControl(): Promise<void>;
-    activateSubscription(stripeSessionId: string): Promise<void>;
+    activateSubscription(_stripeSessionId: string): Promise<void>;
     adminCreateProduct(title: string, description: string, priceInCents: bigint, fileKey: ExternalBlob): Promise<Product>;
     adminGenerateBlogPost(topic: string): Promise<string>;
     assignCallerUserRole(user: Principal, role: UserRole): Promise<void>;
-    confirmProductPurchase(productId: bigint, stripeSessionId: string): Promise<ExternalBlob>;
-    createAiToolCheckout(toolType: AiToolType, successUrl: string, cancelUrl: string): Promise<string>;
-    createCheckoutSession(items: Array<ShoppingItem>, successUrl: string, cancelUrl: string): Promise<string>;
+    confirmProductPurchase(productId: bigint, _stripeSessionId: string): Promise<ExternalBlob>;
+    createAiToolCheckout(_toolType: AiToolType, _successUrl: string, _cancelUrl: string): Promise<string>;
+    /**
+     * / Payment system pending — returns informational message.
+     */
+    createCheckoutSession(_items: Array<{
+        productName: string;
+        currency: string;
+        quantity: bigint;
+        priceInCents: bigint;
+        productDescription: string;
+    }>, _successUrl: string, _cancelUrl: string): Promise<string>;
     createProduct(title: string, description: string, priceInCents: bigint, fileKey: ExternalBlob): Promise<Product>;
-    createProductCheckout(productId: bigint, successUrl: string, cancelUrl: string): Promise<string>;
-    createSubscriptionCheckout(successUrl: string, cancelUrl: string): Promise<string>;
+    /**
+     * / Payment system pending — returns informational message.
+     */
+    createProductCheckout(_productId: bigint, _successUrl: string, _cancelUrl: string): Promise<string>;
+    /**
+     * / Returns false — payment gateway is pending activation.
+     */
+    createSubscriptionCheckout(_successUrl: string, _cancelUrl: string): Promise<string>;
     enhanceText(text: string): Promise<string>;
-    extractKeywords(text: string, stripeSessionId: string, successUrl: string, cancelUrl: string): Promise<string>;
+    extractKeywords(text: string, _stripeSessionId: string, _successUrl: string, _cancelUrl: string): Promise<string>;
     generateBlogPost(topic: string): Promise<BlogPost>;
     getBlogPost(id: bigint): Promise<BlogPost | null>;
     getCallerUserRole(): Promise<UserRole>;
@@ -240,13 +232,25 @@ export interface backendInterface {
     getProduct(id: bigint): Promise<Product | null>;
     getRecentTransactions(limit: bigint): Promise<Array<Transaction>>;
     getRevenueStats(): Promise<RevenueStats>;
-    getStripeSessionStatus(sessionId: string): Promise<StripeSessionStatus>;
+    /**
+     * / Payment system pending — returns pending status.
+     */
+    getStripeSessionStatus(_sessionId: string): Promise<string>;
     isCallerAdmin(): Promise<boolean>;
+    /**
+     * / Returns false — payment gateway is pending activation.
+     */
     isStripeConfigured(): Promise<boolean>;
     listBlogPosts(): Promise<Array<BlogPost>>;
     listProducts(): Promise<Array<Product>>;
-    setStripeConfiguration(config: StripeConfiguration): Promise<void>;
-    summarizeText(text: string, stripeSessionId: string, successUrl: string, cancelUrl: string): Promise<string>;
+    /**
+     * / Payment configuration is disabled.
+     */
+    setStripeConfiguration(_config: {
+        webhookSecret: string;
+        secretKey: string;
+    }): Promise<void>;
+    summarizeText(text: string, _stripeSessionId: string, _successUrl: string, _cancelUrl: string): Promise<string>;
     transform(input: TransformationInput): Promise<TransformationOutput>;
     transformAdmin(input: TransformationInput): Promise<TransformationOutput>;
     transformBlog(input: TransformationInput): Promise<TransformationOutput>;
@@ -254,7 +258,7 @@ export interface backendInterface {
     transformStore(input: TransformationInput): Promise<TransformationOutput>;
     transformSubscription(input: TransformationInput): Promise<TransformationOutput>;
 }
-import type { AiToolType as _AiToolType, BlogPost as _BlogPost, ExternalBlob as _ExternalBlob, Product as _Product, StripeSessionStatus as _StripeSessionStatus, SubscriptionStatus as _SubscriptionStatus, Transaction as _Transaction, TransactionCategory as _TransactionCategory, UsageRecord as _UsageRecord, UserRole as _UserRole, UserSubscriptionPublic as _UserSubscriptionPublic, _ImmutableObjectStorageRefillInformation as __ImmutableObjectStorageRefillInformation, _ImmutableObjectStorageRefillResult as __ImmutableObjectStorageRefillResult } from "./declarations/backend.did.d.ts";
+import type { AiToolType as _AiToolType, BlogPost as _BlogPost, ExternalBlob as _ExternalBlob, Product as _Product, SubscriptionStatus as _SubscriptionStatus, Transaction as _Transaction, TransactionCategory as _TransactionCategory, UsageRecord as _UsageRecord, UserRole as _UserRole, UserSubscriptionPublic as _UserSubscriptionPublic, _ImmutableObjectStorageRefillInformation as __ImmutableObjectStorageRefillInformation, _ImmutableObjectStorageRefillResult as __ImmutableObjectStorageRefillResult } from "./declarations/backend.did.d.ts";
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
     async _immutableObjectStorageBlobsAreLive(arg0: Array<Uint8Array>): Promise<Array<boolean>> {
@@ -439,7 +443,13 @@ export class Backend implements backendInterface {
             return result;
         }
     }
-    async createCheckoutSession(arg0: Array<ShoppingItem>, arg1: string, arg2: string): Promise<string> {
+    async createCheckoutSession(arg0: Array<{
+        productName: string;
+        currency: string;
+        quantity: bigint;
+        priceInCents: bigint;
+        productDescription: string;
+    }>, arg1: string, arg2: string): Promise<string> {
         if (this.processError) {
             try {
                 const result = await this.actor.createCheckoutSession(arg0, arg1, arg2);
@@ -649,18 +659,18 @@ export class Backend implements backendInterface {
             return result;
         }
     }
-    async getStripeSessionStatus(arg0: string): Promise<StripeSessionStatus> {
+    async getStripeSessionStatus(arg0: string): Promise<string> {
         if (this.processError) {
             try {
                 const result = await this.actor.getStripeSessionStatus(arg0);
-                return from_candid_StripeSessionStatus_n35(this._uploadFile, this._downloadFile, result);
+                return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.getStripeSessionStatus(arg0);
-            return from_candid_StripeSessionStatus_n35(this._uploadFile, this._downloadFile, result);
+            return result;
         }
     }
     async isCallerAdmin(): Promise<boolean> {
@@ -709,17 +719,20 @@ export class Backend implements backendInterface {
         if (this.processError) {
             try {
                 const result = await this.actor.listProducts();
-                return from_candid_vec_n39(this._uploadFile, this._downloadFile, result);
+                return from_candid_vec_n35(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.listProducts();
-            return from_candid_vec_n39(this._uploadFile, this._downloadFile, result);
+            return from_candid_vec_n35(this._uploadFile, this._downloadFile, result);
         }
     }
-    async setStripeConfiguration(arg0: StripeConfiguration): Promise<void> {
+    async setStripeConfiguration(arg0: {
+        webhookSecret: string;
+        secretKey: string;
+    }): Promise<void> {
         if (this.processError) {
             try {
                 const result = await this.actor.setStripeConfiguration(arg0);
@@ -841,9 +854,6 @@ async function from_candid_ExternalBlob_n11(_uploadFile: (file: ExternalBlob) =>
 async function from_candid_Product_n9(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Product): Promise<Product> {
     return await from_candid_record_n10(_uploadFile, _downloadFile, value);
 }
-function from_candid_StripeSessionStatus_n35(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _StripeSessionStatus): StripeSessionStatus {
-    return from_candid_variant_n36(_uploadFile, _downloadFile, value);
-}
 function from_candid_SubscriptionStatus_n22(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _SubscriptionStatus): SubscriptionStatus {
     return from_candid_variant_n23(_uploadFile, _downloadFile, value);
 }
@@ -873,9 +883,6 @@ function from_candid_opt_n19(_uploadFile: (file: ExternalBlob) => Promise<Uint8A
 }
 async function from_candid_opt_n29(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Product]): Promise<Product | null> {
     return value.length === 0 ? null : await from_candid_Product_n9(_uploadFile, _downloadFile, value[0]);
-}
-function from_candid_opt_n38(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [string]): string | null {
-    return value.length === 0 ? null : value[0];
 }
 function from_candid_opt_n6(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [boolean]): boolean | null {
     return value.length === 0 ? null : value[0];
@@ -970,18 +977,6 @@ function from_candid_record_n32(_uploadFile: (file: ExternalBlob) => Promise<Uin
         category: from_candid_TransactionCategory_n33(_uploadFile, _downloadFile, value.category)
     };
 }
-function from_candid_record_n37(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    userPrincipal: [] | [string];
-    response: string;
-}): {
-    userPrincipal?: string;
-    response: string;
-} {
-    return {
-        userPrincipal: record_opt_to_undefined(from_candid_opt_n38(_uploadFile, _downloadFile, value.userPrincipal)),
-        response: value.response
-    };
-}
 function from_candid_record_n5(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     success: [] | [boolean];
     topped_up_amount: [] | [bigint];
@@ -1028,42 +1023,13 @@ function from_candid_variant_n34(_uploadFile: (file: ExternalBlob) => Promise<Ui
 }): TransactionCategory {
     return "payPerUse" in value ? TransactionCategory.payPerUse : "subscription" in value ? TransactionCategory.subscription : "productSale" in value ? TransactionCategory.productSale : value;
 }
-function from_candid_variant_n36(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    completed: {
-        userPrincipal: [] | [string];
-        response: string;
-    };
-} | {
-    failed: {
-        error: string;
-    };
-}): {
-    __kind__: "completed";
-    completed: {
-        userPrincipal?: string;
-        response: string;
-    };
-} | {
-    __kind__: "failed";
-    failed: {
-        error: string;
-    };
-} {
-    return "completed" in value ? {
-        __kind__: "completed",
-        completed: from_candid_record_n37(_uploadFile, _downloadFile, value.completed)
-    } : "failed" in value ? {
-        __kind__: "failed",
-        failed: value.failed
-    } : value;
-}
 function from_candid_vec_n24(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_UsageRecord>): Array<UsageRecord> {
     return value.map((x)=>from_candid_UsageRecord_n25(_uploadFile, _downloadFile, x));
 }
 function from_candid_vec_n30(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Transaction>): Array<Transaction> {
     return value.map((x)=>from_candid_Transaction_n31(_uploadFile, _downloadFile, x));
 }
-async function from_candid_vec_n39(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Product>): Promise<Array<Product>> {
+async function from_candid_vec_n35(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Product>): Promise<Array<Product>> {
     return await Promise.all(value.map(async (x)=>await from_candid_Product_n9(_uploadFile, _downloadFile, x)));
 }
 function to_candid_AiToolType_n14(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: AiToolType): _AiToolType {

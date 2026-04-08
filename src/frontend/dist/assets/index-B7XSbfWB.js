@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Home-DEpDWGTX.js","assets/proxy-DGw47Jh0.js","assets/arrow-right-DV3oJU_F.js","assets/trending-up-khxJCGqo.js","assets/shopping-bag-DAfq6hy3.js","assets/book-open-B5Eb8Gia.js","assets/code-xml-BV0MKDru.js","assets/Tools-DxMuCmq8.js","assets/index-Bw2O0rDs.js","assets/useBackend-DH80Puvq.js","assets/crown-ognysoRt.js","assets/sparkles-Dy371BMP.js","assets/Store-CqjB43eD.js","assets/card-DLUKxeSZ.js","assets/shopping-cart-DlSlt5ZT.js","assets/download-DVQrlXRu.js","assets/Blog-KQBAr6FY.js","assets/ApiTool-B7lMMD21.js","assets/credit-card-CrV5sjr_.js","assets/clock-BQRNjicz.js","assets/BlogPost-B7MOt2Bj.js","assets/Admin-CFBDunUX.js","assets/circle-x-D8kCLnd9.js","assets/Account-DYKvJu8-.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Home-D6AdtBw5.js","assets/proxy-whuL9X2s.js","assets/arrow-right-C8eDH_Mg.js","assets/trending-up-kLY4ERJ6.js","assets/shopping-bag-D16sr5bT.js","assets/book-open-BsEL04Ax.js","assets/code-xml-BD6rVkIJ.js","assets/Tools-DSIhbCpC.js","assets/index-YWWltUvz.js","assets/useBackend-Da8Nj6aB.js","assets/circle-check-big-BYMu0m20.js","assets/sparkles-CZFaZKsg.js","assets/Store-BBd7e9g6.js","assets/card-CuVIOplq.js","assets/shopping-cart-Btq9LluW.js","assets/download-DSlFDNAK.js","assets/clock-r4iMNlRO.js","assets/Blog-BZ3JdRxL.js","assets/ApiTool-DS05artu.js","assets/BlogPost-D5iBSKnS.js","assets/Admin-Da9y1Qmr.js","assets/circle-x-CzSmQxZ5.js","assets/Account-eG2EXWIj.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -34459,13 +34459,6 @@ const AiToolType = Variant({
   "extractKeywords": Null,
   "summarize": Null
 });
-const ShoppingItem = Record({
-  "productName": Text,
-  "currency": Text,
-  "quantity": Nat,
-  "priceInCents": Nat,
-  "productDescription": Text
-});
 const AffiliateLink = Record({
   "url": Text,
   "linkLabel": Text
@@ -34519,17 +34512,6 @@ const RevenueStats = Record({
   "totalProductSalesRevenue": Nat,
   "totalSubscriptionRevenue": Nat,
   "totalPayPerUseRevenue": Nat
-});
-const StripeSessionStatus = Variant({
-  "completed": Record({
-    "userPrincipal": Opt(Text),
-    "response": Text
-  }),
-  "failed": Record({ "error": Text })
-});
-const StripeConfiguration = Record({
-  "allowedCountries": Vec(Text),
-  "secretKey": Text
 });
 const http_header = Record({
   "value": Text,
@@ -34592,7 +34574,19 @@ Service({
     []
   ),
   "createCheckoutSession": Func(
-    [Vec(ShoppingItem), Text, Text],
+    [
+      Vec(
+        Record({
+          "productName": Text,
+          "currency": Text,
+          "quantity": Nat,
+          "priceInCents": Nat,
+          "productDescription": Text
+        })
+      ),
+      Text,
+      Text
+    ],
     [Text],
     []
   ),
@@ -34630,12 +34624,16 @@ Service({
     ["query"]
   ),
   "getRevenueStats": Func([], [RevenueStats], ["query"]),
-  "getStripeSessionStatus": Func([Text], [StripeSessionStatus], []),
+  "getStripeSessionStatus": Func([Text], [Text], []),
   "isCallerAdmin": Func([], [Bool], ["query"]),
   "isStripeConfigured": Func([], [Bool], ["query"]),
   "listBlogPosts": Func([], [Vec(BlogPost)], ["query"]),
   "listProducts": Func([], [Vec(Product)], ["query"]),
-  "setStripeConfiguration": Func([StripeConfiguration], [], []),
+  "setStripeConfiguration": Func(
+    [Record({ "webhookSecret": Text, "secretKey": Text })],
+    [],
+    []
+  ),
   "summarizeText": Func(
     [Text, Text, Text, Text],
     [Text],
@@ -34701,13 +34699,6 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "extractKeywords": IDL2.Null,
     "summarize": IDL2.Null
   });
-  const ShoppingItem2 = IDL2.Record({
-    "productName": IDL2.Text,
-    "currency": IDL2.Text,
-    "quantity": IDL2.Nat,
-    "priceInCents": IDL2.Nat,
-    "productDescription": IDL2.Text
-  });
   const AffiliateLink2 = IDL2.Record({
     "url": IDL2.Text,
     "linkLabel": IDL2.Text
@@ -34761,17 +34752,6 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "totalProductSalesRevenue": IDL2.Nat,
     "totalSubscriptionRevenue": IDL2.Nat,
     "totalPayPerUseRevenue": IDL2.Nat
-  });
-  const StripeSessionStatus2 = IDL2.Variant({
-    "completed": IDL2.Record({
-      "userPrincipal": IDL2.Opt(IDL2.Text),
-      "response": IDL2.Text
-    }),
-    "failed": IDL2.Record({ "error": IDL2.Text })
-  });
-  const StripeConfiguration2 = IDL2.Record({
-    "allowedCountries": IDL2.Vec(IDL2.Text),
-    "secretKey": IDL2.Text
   });
   const http_header2 = IDL2.Record({ "value": IDL2.Text, "name": IDL2.Text });
   const http_request_result2 = IDL2.Record({
@@ -34835,7 +34815,19 @@ const idlFactory = ({ IDL: IDL2 }) => {
       []
     ),
     "createCheckoutSession": IDL2.Func(
-      [IDL2.Vec(ShoppingItem2), IDL2.Text, IDL2.Text],
+      [
+        IDL2.Vec(
+          IDL2.Record({
+            "productName": IDL2.Text,
+            "currency": IDL2.Text,
+            "quantity": IDL2.Nat,
+            "priceInCents": IDL2.Nat,
+            "productDescription": IDL2.Text
+          })
+        ),
+        IDL2.Text,
+        IDL2.Text
+      ],
       [IDL2.Text],
       []
     ),
@@ -34877,12 +34869,16 @@ const idlFactory = ({ IDL: IDL2 }) => {
       ["query"]
     ),
     "getRevenueStats": IDL2.Func([], [RevenueStats2], ["query"]),
-    "getStripeSessionStatus": IDL2.Func([IDL2.Text], [StripeSessionStatus2], []),
+    "getStripeSessionStatus": IDL2.Func([IDL2.Text], [IDL2.Text], []),
     "isCallerAdmin": IDL2.Func([], [IDL2.Bool], ["query"]),
     "isStripeConfigured": IDL2.Func([], [IDL2.Bool], ["query"]),
     "listBlogPosts": IDL2.Func([], [IDL2.Vec(BlogPost2)], ["query"]),
     "listProducts": IDL2.Func([], [IDL2.Vec(Product2)], ["query"]),
-    "setStripeConfiguration": IDL2.Func([StripeConfiguration2], [], []),
+    "setStripeConfiguration": IDL2.Func(
+      [IDL2.Record({ "webhookSecret": IDL2.Text, "secretKey": IDL2.Text })],
+      [],
+      []
+    ),
     "summarizeText": IDL2.Func(
       [IDL2.Text, IDL2.Text, IDL2.Text, IDL2.Text],
       [IDL2.Text],
@@ -35384,7 +35380,7 @@ function Layout() {
                 /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground", children: service }),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-1.5", children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-1.5 w-1.5 rounded-full bg-accent pulse-soft" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-accent text-xs font-medium", children: "Online" })
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-accent text-xs font-medium", children: "Active — Collecting when payments launch" })
                 ] })
               ]
             },
@@ -35412,35 +35408,35 @@ function Layout() {
             }
           )
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs", children: "Powered by Internet Computer · Payments by Stripe" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs", children: "Powered by Internet Computer" })
       ] })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(ChatbotWidget, {})
   ] });
 }
 const HomePage = reactExports.lazy(
-  () => __vitePreload(() => import("./Home-DEpDWGTX.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6]) : void 0).then((m2) => ({ default: m2.HomePage }))
+  () => __vitePreload(() => import("./Home-D6AdtBw5.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6]) : void 0).then((m2) => ({ default: m2.HomePage }))
 );
 const ToolsPage = reactExports.lazy(
-  () => __vitePreload(() => import("./Tools-DxMuCmq8.js"), true ? __vite__mapDeps([7,1,8,9,10,2,11]) : void 0).then((m2) => ({ default: m2.ToolsPage }))
+  () => __vitePreload(() => import("./Tools-DSIhbCpC.js"), true ? __vite__mapDeps([7,1,8,9,10,11]) : void 0).then((m2) => ({ default: m2.ToolsPage }))
 );
 const StorePage = reactExports.lazy(
-  () => __vitePreload(() => import("./Store-CqjB43eD.js"), true ? __vite__mapDeps([12,1,8,13,11,14,15,9,4]) : void 0).then((m2) => ({ default: m2.StorePage }))
+  () => __vitePreload(() => import("./Store-BBd7e9g6.js"), true ? __vite__mapDeps([12,1,8,13,11,14,15,16,9,4]) : void 0).then((m2) => ({ default: m2.StorePage }))
 );
 const BlogPage = reactExports.lazy(
-  () => __vitePreload(() => import("./Blog-KQBAr6FY.js"), true ? __vite__mapDeps([16,1,9,5,2]) : void 0).then((m2) => ({ default: m2.BlogPage }))
+  () => __vitePreload(() => import("./Blog-BZ3JdRxL.js"), true ? __vite__mapDeps([17,1,9,5,2]) : void 0).then((m2) => ({ default: m2.BlogPage }))
 );
 const ApiToolPage = reactExports.lazy(
-  () => __vitePreload(() => import("./ApiTool-B7lMMD21.js"), true ? __vite__mapDeps([17,1,13,9,11,18,19]) : void 0).then((m2) => ({ default: m2.ApiToolPage }))
+  () => __vitePreload(() => import("./ApiTool-DS05artu.js"), true ? __vite__mapDeps([18,1,13,9,11,16]) : void 0).then((m2) => ({ default: m2.ApiToolPage }))
 );
 const BlogPostPage = reactExports.lazy(
-  () => __vitePreload(() => import("./BlogPost-B7MOt2Bj.js"), true ? __vite__mapDeps([20,1,9]) : void 0).then((m2) => ({ default: m2.BlogPostPage }))
+  () => __vitePreload(() => import("./BlogPost-D5iBSKnS.js"), true ? __vite__mapDeps([19,1,9]) : void 0).then((m2) => ({ default: m2.BlogPostPage }))
 );
 const AdminPage = reactExports.lazy(
-  () => __vitePreload(() => import("./Admin-CFBDunUX.js"), true ? __vite__mapDeps([21,1,8,9,3,22,14,18,5]) : void 0).then((m2) => ({ default: m2.AdminPage }))
+  () => __vitePreload(() => import("./Admin-Da9y1Qmr.js"), true ? __vite__mapDeps([20,1,8,9,3,21,14,10,5]) : void 0).then((m2) => ({ default: m2.AdminPage }))
 );
 const AccountPage = reactExports.lazy(
-  () => __vitePreload(() => import("./Account-DYKvJu8-.js"), true ? __vite__mapDeps([23,1,9,10,22,4,6,15,19]) : void 0).then((m2) => ({ default: m2.AccountPage }))
+  () => __vitePreload(() => import("./Account-eG2EXWIj.js"), true ? __vite__mapDeps([22,1,9,10,21,4,6,15,16]) : void 0).then((m2) => ({ default: m2.AccountPage }))
 );
 function PageLoader() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4 py-16 space-y-4", children: [
@@ -35528,56 +35524,55 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   /* @__PURE__ */ jsxRuntimeExports.jsx(QueryClientProvider, { client: queryClient, children: /* @__PURE__ */ jsxRuntimeExports.jsx(InternetIdentityProvider, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(App, {}) }) })
 );
 export {
-  resolveEnabled as $,
-  IDL as A,
+  shallowEqualObjects as $,
+  MissingCanisterIdErrorCode as A,
   Button as B,
   Certificate as C,
-  MissingCanisterIdErrorCode as D,
+  encode$2 as D,
   ExternalLink as E,
-  encode$2 as F,
-  UncertifiedRejectErrorCode as G,
+  UncertifiedRejectErrorCode as F,
+  isV3ResponseBody as G,
   HttpAgent as H,
   InputError as I,
-  isV3ResponseBody as J,
-  isV2ResponseBody as K,
+  isV2ResponseBody as J,
+  UncertifiedRejectUpdateErrorCode as K,
   Link as L,
   MissingRootKeyErrorCode as M,
-  UncertifiedRejectUpdateErrorCode as N,
-  UnexpectedErrorCode as O,
+  UnexpectedErrorCode as N,
+  decode$2 as O,
   ProtocolError as P,
   QueryResponseStatus as Q,
   React$4 as R,
   Skeleton as S,
   TimeoutWaitingForResponseErrorCode as T,
   User as U,
-  decode$2 as V,
-  Subscribable as W,
+  Subscribable as V,
+  pendingThenable as W,
   X,
-  pendingThenable as Y,
+  resolveEnabled as Y,
   Zap as Z,
   __vitePreload as _,
   Bot as a,
-  shallowEqualObjects as a0,
-  resolveStaleTime as a1,
-  noop$6 as a2,
-  environmentManager as a3,
-  isValidTimeout as a4,
-  timeUntilStale as a5,
-  timeoutManager as a6,
-  focusManager as a7,
-  fetchState as a8,
-  replaceData as a9,
-  notifyManager as aa,
-  hashKey as ab,
-  getDefaultState as ac,
-  shouldThrowError as ad,
-  useQueryClient as ae,
-  useInternetIdentity as af,
-  createActorWithConfig as ag,
-  idlFactory as ah,
-  Slot as ai,
-  cva as aj,
-  o as ak,
+  resolveStaleTime as a0,
+  noop$6 as a1,
+  environmentManager as a2,
+  isValidTimeout as a3,
+  timeUntilStale as a4,
+  timeoutManager as a5,
+  focusManager as a6,
+  fetchState as a7,
+  replaceData as a8,
+  notifyManager as a9,
+  hashKey as aa,
+  getDefaultState as ab,
+  shouldThrowError as ac,
+  useQueryClient as ad,
+  useInternetIdentity as ae,
+  createActorWithConfig as af,
+  idlFactory as ag,
+  Slot as ah,
+  cva as ai,
+  o as aj,
   LogIn as b,
   createLucideIcon as c,
   composeRefs as d,
@@ -35587,20 +35582,20 @@ export {
   cn as h,
   createSlot as i,
   jsxRuntimeExports as j,
-  useSearch as k,
-  useParams as l,
-  utf8ToBytes as m,
-  ExternalError as n,
-  lookupResultToBuffer as o,
-  RequestStatusResponseStatus as p,
-  UnknownError as q,
+  useParams as k,
+  utf8ToBytes as l,
+  ExternalError as m,
+  lookupResultToBuffer as n,
+  RequestStatusResponseStatus as o,
+  UnknownError as p,
+  RequestStatusDoneNoReplyErrorCode as q,
   reactExports as r,
-  RequestStatusDoneNoReplyErrorCode as s,
-  RejectError as t,
+  RejectError as s,
+  CertifiedRejectErrorCode as t,
   useAuth as u,
-  CertifiedRejectErrorCode as v,
-  UNREACHABLE_ERROR as w,
-  InvalidReadStateRequestErrorCode as x,
-  ReadRequestType as y,
-  Principal$1 as z
+  UNREACHABLE_ERROR as v,
+  InvalidReadStateRequestErrorCode as w,
+  ReadRequestType as x,
+  Principal$1 as y,
+  IDL as z
 };

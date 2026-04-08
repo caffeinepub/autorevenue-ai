@@ -1,12 +1,46 @@
-import { c as createLucideIcon, j as jsxRuntimeExports, u as useAuth, r as reactExports, B as Button, b as LogIn, S as Skeleton, Z as Zap } from "./index-elnkiuH8.js";
-import { m as motion, B as Badge } from "./proxy-DGw47Jh0.js";
-import { toast as ue } from "./index-Bw2O0rDs.js";
-import { n as useIsCallerAdmin, o as useRevenueStats, p as useRecentTransactions, q as useAdminGenerateBlogPost, T as TransactionCategory } from "./useBackend-DH80Puvq.js";
-import { S as Shield, T as TrendingUp } from "./trending-up-khxJCGqo.js";
-import { C as CircleX } from "./circle-x-D8kCLnd9.js";
-import { S as ShoppingCart } from "./shopping-cart-DlSlt5ZT.js";
-import { C as CreditCard } from "./credit-card-CrV5sjr_.js";
-import { B as BookOpen } from "./book-open-B5Eb8Gia.js";
+import { c as createLucideIcon, j as jsxRuntimeExports, u as useAuth, r as reactExports, B as Button, b as LogIn, S as Skeleton, Z as Zap, E as ExternalLink } from "./index-B7XSbfWB.js";
+import { m as motion, B as Badge } from "./proxy-whuL9X2s.js";
+import { toast as ue } from "./index-YWWltUvz.js";
+import { i as useIsCallerAdmin, j as useRevenueStats, k as useRecentTransactions, l as useAdminGenerateBlogPost, T as TransactionCategory } from "./useBackend-Da8Nj6aB.js";
+import { S as Shield, T as TrendingUp } from "./trending-up-kLY4ERJ6.js";
+import { C as CircleX } from "./circle-x-CzSmQxZ5.js";
+import { S as ShoppingCart } from "./shopping-cart-Btq9LluW.js";
+import { C as CircleCheckBig } from "./circle-check-big-BYMu0m20.js";
+import { B as BookOpen } from "./book-open-BsEL04Ax.js";
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$4 = [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", key: "1u773s" }],
+  ["path", { d: "M12 17h.01", key: "p32p05" }]
+];
+const CircleHelp = createLucideIcon("circle-help", __iconNode$4);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$3 = [
+  ["rect", { width: "20", height: "14", x: "2", y: "5", rx: "2", key: "ynyp8z" }],
+  ["line", { x1: "2", x2: "22", y1: "10", y2: "10", key: "1b3vmo" }]
+];
+const CreditCard = createLucideIcon("credit-card", __iconNode$3);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$2 = [
+  ["line", { x1: "12", x2: "12", y1: "2", y2: "22", key: "7eqyqh" }],
+  ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
+];
+const DollarSign = createLucideIcon("dollar-sign", __iconNode$2);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -14,10 +48,17 @@ import { B as BookOpen } from "./book-open-B5Eb8Gia.js";
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$1 = [
-  ["line", { x1: "12", x2: "12", y1: "2", y2: "22", key: "7eqyqh" }],
-  ["path", { d: "M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6", key: "1b0p4s" }]
+  [
+    "path",
+    {
+      d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+      key: "wmoenq"
+    }
+  ],
+  ["path", { d: "M12 9v4", key: "juzpu7" }],
+  ["path", { d: "M12 17h.01", key: "p32p05" }]
 ];
-const DollarSign = createLucideIcon("dollar-sign", __iconNode$1);
+const TriangleAlert = createLucideIcon("triangle-alert", __iconNode$1);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -80,6 +121,61 @@ function RevenueCard({
     }
   );
 }
+const STRIPE_STEPS = [
+  {
+    step: 1,
+    title: "Visit stripe.com and click 'Start now'",
+    detail: "Use the global Stripe site (not Stripe India which is invite-only)"
+  },
+  {
+    step: 2,
+    title: "Create account with your business email",
+    detail: "Use a professional email address — this becomes your Stripe login"
+  },
+  {
+    step: 3,
+    title: "Select India as your country",
+    detail: "Choose India during account setup for INR payouts"
+  },
+  {
+    step: 4,
+    title: "Complete identity verification with PAN card and Aadhaar",
+    detail: "Individual KYC — no business registration documents needed"
+  },
+  {
+    step: 5,
+    title: "Add your bank account (IFSC code required for INR payouts)",
+    detail: "Your bank IFSC and account number for automatic settlement"
+  },
+  {
+    step: 6,
+    title: "Request invite access — Stripe is invite-only in India currently",
+    detail: "Fill out the invite request form; approval typically takes 3–10 business days"
+  },
+  {
+    step: 7,
+    title: "Once approved, add your Stripe publishable and secret keys",
+    detail: "Keys go in the Admin settings panel to enable payment collection"
+  }
+];
+const STRIPE_FAQ = [
+  {
+    q: "Why Stripe?",
+    a: "Stripe is the only supported payment processor on this platform. It supports Indian bank accounts (PAN + Aadhaar verification) for automatic payouts in INR."
+  },
+  {
+    q: "Do I need business documents?",
+    a: "No. Individual verification with PAN and Aadhaar is sufficient for Indian Stripe accounts. No company registration needed."
+  },
+  {
+    q: "How long does approval take?",
+    a: "Stripe India invite requests typically take 3–10 business days. You'll receive an email once approved."
+  },
+  {
+    q: "What happens to revenue until then?",
+    a: "All revenue streams are fully built and ready. The moment Stripe keys are added, payment collection activates automatically across all four streams."
+  }
+];
 function categoryLabel(cat) {
   switch (cat) {
     case TransactionCategory.subscription:
@@ -143,6 +239,7 @@ function AdminPage() {
   const { data: transactions, isLoading: txLoading } = useRecentTransactions(20);
   const generatePost = useAdminGenerateBlogPost();
   const [blogTopic, setBlogTopic] = reactExports.useState("");
+  const [faqOpenIndex, setFaqOpenIndex] = reactExports.useState(null);
   async function handleGeneratePost() {
     if (!blogTopic.trim()) return;
     try {
@@ -213,14 +310,13 @@ function AdminPage() {
       accent: "accent"
     }
   ];
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4 py-12", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4 py-12 space-y-10", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs(
       motion.div,
       {
         initial: { opacity: 0, y: 20 },
         animate: { opacity: 1, y: 0 },
         transition: { duration: 0.4 },
-        className: "mb-10",
         children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs(Badge, { className: "mb-3 bg-primary/10 border-primary/30 text-primary", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(Shield, { className: "h-3 w-3 mr-1.5" }),
@@ -231,17 +327,157 @@ function AdminPage() {
         ]
       }
     ),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-2 md:grid-cols-4 gap-4 mb-10", children: statsLoading ? [1, 2, 3, 4].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-28 rounded-xl" }, i)) : revenueCards.map((card, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-      RevenueCard,
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      motion.div,
       {
-        label: card.label,
-        amountCents: card.value,
-        icon: card.icon,
-        accent: card.accent,
-        index: i
-      },
-      card.label
-    )) }),
+        initial: { opacity: 0, y: 8 },
+        animate: { opacity: 1, y: 0 },
+        transition: { delay: 0.05 },
+        className: "flex items-center gap-4 rounded-xl border border-amber-500/40 bg-amber-500/8 px-5 py-4",
+        "data-ocid": "admin-payment-banner",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-9 w-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx(TriangleAlert, { className: "h-5 w-5 text-amber-500" }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex-1 min-w-0", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-semibold text-foreground text-sm", children: "Payment collection is currently paused. Complete Stripe setup below to enable real payments." }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-0.5", children: "All revenue streams are built and ready. Once Stripe keys are added, payments activate automatically." })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-1.5 shrink-0", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-2 w-2 rounded-full bg-amber-500 pulse-soft" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs font-medium text-amber-500 whitespace-nowrap", children: "Pending Stripe" })
+          ] })
+        ]
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-2 md:grid-cols-4 gap-4 mb-2", children: statsLoading ? [1, 2, 3, 4].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-28 rounded-xl" }, i)) : revenueCards.map((card, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+        RevenueCard,
+        {
+          label: card.label,
+          amountCents: card.value,
+          icon: card.icon,
+          accent: card.accent,
+          index: i
+        },
+        card.label
+      )) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground text-right", children: "(Pending Payment Gateway — Ready to launch)" })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      motion.div,
+      {
+        initial: { opacity: 0, y: 16 },
+        animate: { opacity: 1, y: 0 },
+        transition: { delay: 0.15 },
+        className: "rounded-2xl border border-amber-500/25 bg-card overflow-hidden",
+        "data-ocid": "admin-payment-setup",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-6 py-5 border-b border-border flex items-center justify-between gap-4 flex-wrap", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-10 w-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(CreditCard, { className: "h-5 w-5 text-amber-500" }) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg font-semibold", children: "Payment Setup — Get Stripe Invite" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-1.5 mt-0.5", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-1.5 w-1.5 rounded-full bg-amber-500" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-amber-500 font-medium", children: "Payment Gateway: Pending Stripe verification" })
+                ] })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "a",
+              {
+                href: "https://stripe.com",
+                target: "_blank",
+                rel: "noopener noreferrer",
+                "data-ocid": "admin-stripe-invite-btn",
+                children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "gap-2 bg-amber-500 hover:bg-amber-500/90 text-white font-semibold shrink-0", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(ExternalLink, { className: "h-4 w-4" }),
+                  "Request Stripe Invite"
+                ] })
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 space-y-8", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start gap-3 rounded-xl border border-border bg-muted/30 px-4 py-3.5 text-sm", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { className: "h-4 w-4 text-accent shrink-0 mt-0.5" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground", children: "All revenue streams are ready and will automatically collect payments once your Stripe account is verified and keys are added. No additional development is needed." })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-display font-semibold text-base mb-4", children: "Step-by-Step: Getting Your Stripe Account (India)" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-3", children: STRIPE_STEPS.map(({ step, title, detail }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "div",
+                {
+                  className: "flex items-start gap-4 rounded-xl border border-border bg-background px-4 py-3.5",
+                  "data-ocid": `stripe-step-${step}`,
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-7 w-7 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5", children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs font-bold text-primary", children: step }) }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold text-foreground", children: title }),
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-0.5", children: detail })
+                    ] })
+                  ]
+                },
+                step
+              )) })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "a",
+              {
+                href: "https://stripe.com",
+                target: "_blank",
+                rel: "noopener noreferrer",
+                className: "block",
+                children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-amber-500/30 bg-amber-500/5 px-5 py-4 flex items-center justify-between gap-4 hover:bg-amber-500/10 transition-smooth cursor-pointer", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-semibold text-foreground text-sm", children: "Start your Stripe invite request" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-0.5", children: "Opens stripe.com in a new tab — click 'Start now' to begin" })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                    Button,
+                    {
+                      className: "gap-2 bg-amber-500 hover:bg-amber-500/90 text-white shrink-0",
+                      "data-ocid": "admin-stripe-cta-bottom",
+                      children: [
+                        /* @__PURE__ */ jsxRuntimeExports.jsx(ExternalLink, { className: "h-4 w-4" }),
+                        "Go to Stripe"
+                      ]
+                    }
+                  )
+                ] })
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-4", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(CircleHelp, { className: "h-4 w-4 text-muted-foreground" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-display font-semibold text-base", children: "FAQ" })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-2", children: STRIPE_FAQ.map(({ q, a }, idx) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "div",
+                {
+                  className: "rounded-xl border border-border overflow-hidden",
+                  "data-ocid": `faq-item-${idx}`,
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                      "button",
+                      {
+                        type: "button",
+                        className: "w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-muted/30 transition-smooth",
+                        onClick: () => setFaqOpenIndex(faqOpenIndex === idx ? null : idx),
+                        children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-semibold text-foreground", children: q }),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground text-lg leading-none shrink-0", children: faqOpenIndex === idx ? "−" : "+" })
+                        ]
+                      }
+                    ),
+                    faqOpenIndex === idx && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "px-4 pb-4 pt-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground leading-relaxed", children: a }) })
+                  ]
+                },
+                q
+              )) })
+            ] })
+          ] })
+        ]
+      }
+    ),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-3 gap-8", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "lg:col-span-2", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-border bg-card overflow-hidden", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-6 py-4 border-b border-border flex items-center justify-between", children: [
@@ -255,7 +491,8 @@ function AdminPage() {
             "data-ocid": "admin-tx-empty",
             children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx(CreditCard, { className: "h-8 w-8 mx-auto mb-3 opacity-30" }),
-              "No transactions yet. Revenue will appear here once payments come in."
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-medium mb-1", children: "Ready to Launch" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs max-w-xs mx-auto", children: "Revenue will appear here once your Stripe account is connected and the first payment comes in." })
             ]
           }
         ) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "overflow-x-auto", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full", "data-ocid": "admin-tx-table", children: [

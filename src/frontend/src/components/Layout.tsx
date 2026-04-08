@@ -83,7 +83,7 @@ export function Layout() {
                     <div className="flex items-center gap-1.5">
                       <span className="h-1.5 w-1.5 rounded-full bg-accent pulse-soft" />
                       <span className="text-accent text-xs font-medium">
-                        Online
+                        Active — Collecting when payments launch
                       </span>
                     </div>
                   </div>
@@ -105,9 +105,7 @@ export function Layout() {
                 <ExternalLink className="h-3 w-3" />
               </a>
             </p>
-            <p className="text-xs">
-              Powered by Internet Computer · Payments by Stripe
-            </p>
+            <p className="text-xs">Powered by Internet Computer</p>
           </div>
         </div>
       </footer>

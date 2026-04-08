@@ -7,7 +7,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
-import { Download, Loader2, ShoppingCart, Sparkles, X } from "lucide-react";
+import { Clock, Download, ShoppingCart, Sparkles, X } from "lucide-react";
 import type { Product } from "../types";
 
 interface ProductModalProps {
@@ -25,9 +25,7 @@ export function ProductModal({
   isPurchased,
   isOpen,
   onClose,
-  onPurchase,
   onDownload,
-  isPurchasing,
 }: ProductModalProps) {
   if (!product) return null;
 
@@ -128,24 +126,15 @@ export function ProductModal({
                 Download Now
               </Button>
             ) : (
-              <Button
-                className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground glow-primary transition-smooth"
-                onClick={() => onPurchase(product)}
-                disabled={isPurchasing}
-                data-ocid="modal-purchase-btn"
+              <div
+                className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-2.5"
+                data-ocid="modal-available-soon"
               >
-                {isPurchasing ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Redirecting…
-                  </>
-                ) : (
-                  <>
-                    <ShoppingCart className="h-4 w-4" />
-                    Purchase — {priceDisplay}
-                  </>
-                )}
-              </Button>
+                <Clock className="h-4 w-4 text-amber-500 shrink-0" />
+                <span className="text-sm font-medium text-amber-500">
+                  Available when payments launch
+                </span>
+              </div>
             )}
           </div>
         </div>

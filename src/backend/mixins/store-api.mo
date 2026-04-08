@@ -5,7 +5,6 @@ import Time "mo:core/Time";
 import Runtime "mo:core/Runtime";
 import Storage "mo:caffeineai-object-storage/Storage";
 import AccessControl "mo:caffeineai-authorization/access-control";
-import Stripe "mo:caffeineai-stripe/stripe";
 import OutCall "mo:caffeineai-http-outcalls/outcall";
 import StoreTypes "../types/store";
 import AdminTypes "../types/admin";
@@ -17,7 +16,6 @@ mixin (
   products : Map.Map<Nat, StoreTypes.Product>,
   purchases : List.List<StoreTypes.Purchase>,
   transactions : List.List<AdminTypes.Transaction>,
-  getStripeConfig : () -> Stripe.StripeConfiguration,
 ) {
 
   /// Returns all available products.
@@ -44,28 +42,16 @@ mixin (
     StoreLib.addProduct(products, nextId, title, description, priceInCents, fileKey);
   };
 
-  /// Creates a Stripe one-time checkout session for a product purchase.
-  public shared ({ caller }) func createProductCheckout(productId : Nat, successUrl : Text, cancelUrl : Text) : async Text {
+  /// Payment system pending — returns informational message.
+  public shared ({ caller }) func createProductCheckout(_productId : Nat, _successUrl : Text, _cancelUrl : Text) : async Text {
     if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
       Runtime.trap("Unauthorized: Must be logged in");
     };
-    switch (StoreLib.getProduct(products, productId)) {
-      case null { Runtime.trap("Product not found") };
-      case (?product) {
-        let items : [Stripe.ShoppingItem] = [{
-          currency = "usd";
-          productName = product.title;
-          productDescription = product.description;
-          priceInCents = product.priceInCents;
-          quantity = 1;
-        }];
-        await Stripe.createCheckoutSession(getStripeConfig(), caller, items, successUrl, cancelUrl, transformStore);
-      };
-    };
+    "payment_pending: Payment gateway integration is pending. Products are currently free to access.";
   };
 
-  /// Confirms purchase after Stripe payment and returns download URL (ExternalBlob).
-  public shared ({ caller }) func confirmProductPurchase(productId : Nat, stripeSessionId : Text) : async Storage.ExternalBlob {
+  /// Confirms purchase without Stripe verification and returns download URL.
+  public shared ({ caller }) func confirmProductPurchase(productId : Nat, _stripeSessionId : Text) : async Storage.ExternalBlob {
     if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
       Runtime.trap("Unauthorized: Must be logged in");
     };
@@ -73,7 +59,7 @@ mixin (
       Runtime.trap("Already purchased");
     };
     let now = Time.now();
-    StoreLib.recordPurchase(purchases, caller, productId, stripeSessionId, now);
+    StoreLib.recordPurchase(purchases, caller, productId, "free", now);
     switch (StoreLib.getProduct(products, productId)) {
       case null { Runtime.trap("Product not found") };
       case (?product) {

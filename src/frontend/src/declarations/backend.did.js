@@ -36,13 +36,6 @@ export const AiToolType = IDL.Variant({
   'extractKeywords' : IDL.Null,
   'summarize' : IDL.Null,
 });
-export const ShoppingItem = IDL.Record({
-  'productName' : IDL.Text,
-  'currency' : IDL.Text,
-  'quantity' : IDL.Nat,
-  'priceInCents' : IDL.Nat,
-  'productDescription' : IDL.Text,
-});
 export const AffiliateLink = IDL.Record({
   'url' : IDL.Text,
   'linkLabel' : IDL.Text,
@@ -96,17 +89,6 @@ export const RevenueStats = IDL.Record({
   'totalProductSalesRevenue' : IDL.Nat,
   'totalSubscriptionRevenue' : IDL.Nat,
   'totalPayPerUseRevenue' : IDL.Nat,
-});
-export const StripeSessionStatus = IDL.Variant({
-  'completed' : IDL.Record({
-    'userPrincipal' : IDL.Opt(IDL.Text),
-    'response' : IDL.Text,
-  }),
-  'failed' : IDL.Record({ 'error' : IDL.Text }),
-});
-export const StripeConfiguration = IDL.Record({
-  'allowedCountries' : IDL.Vec(IDL.Text),
-  'secretKey' : IDL.Text,
 });
 export const http_header = IDL.Record({
   'value' : IDL.Text,
@@ -170,7 +152,19 @@ export const idlService = IDL.Service({
       [],
     ),
   'createCheckoutSession' : IDL.Func(
-      [IDL.Vec(ShoppingItem), IDL.Text, IDL.Text],
+      [
+        IDL.Vec(
+          IDL.Record({
+            'productName' : IDL.Text,
+            'currency' : IDL.Text,
+            'quantity' : IDL.Nat,
+            'priceInCents' : IDL.Nat,
+            'productDescription' : IDL.Text,
+          })
+        ),
+        IDL.Text,
+        IDL.Text,
+      ],
       [IDL.Text],
       [],
     ),
@@ -208,12 +202,16 @@ export const idlService = IDL.Service({
       ['query'],
     ),
   'getRevenueStats' : IDL.Func([], [RevenueStats], ['query']),
-  'getStripeSessionStatus' : IDL.Func([IDL.Text], [StripeSessionStatus], []),
+  'getStripeSessionStatus' : IDL.Func([IDL.Text], [IDL.Text], []),
   'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
   'isStripeConfigured' : IDL.Func([], [IDL.Bool], ['query']),
   'listBlogPosts' : IDL.Func([], [IDL.Vec(BlogPost)], ['query']),
   'listProducts' : IDL.Func([], [IDL.Vec(Product)], ['query']),
-  'setStripeConfiguration' : IDL.Func([StripeConfiguration], [], []),
+  'setStripeConfiguration' : IDL.Func(
+      [IDL.Record({ 'webhookSecret' : IDL.Text, 'secretKey' : IDL.Text })],
+      [],
+      [],
+    ),
   'summarizeText' : IDL.Func(
       [IDL.Text, IDL.Text, IDL.Text, IDL.Text],
       [IDL.Text],
@@ -282,13 +280,6 @@ export const idlFactory = ({ IDL }) => {
     'extractKeywords' : IDL.Null,
     'summarize' : IDL.Null,
   });
-  const ShoppingItem = IDL.Record({
-    'productName' : IDL.Text,
-    'currency' : IDL.Text,
-    'quantity' : IDL.Nat,
-    'priceInCents' : IDL.Nat,
-    'productDescription' : IDL.Text,
-  });
   const AffiliateLink = IDL.Record({
     'url' : IDL.Text,
     'linkLabel' : IDL.Text,
@@ -342,17 +333,6 @@ export const idlFactory = ({ IDL }) => {
     'totalProductSalesRevenue' : IDL.Nat,
     'totalSubscriptionRevenue' : IDL.Nat,
     'totalPayPerUseRevenue' : IDL.Nat,
-  });
-  const StripeSessionStatus = IDL.Variant({
-    'completed' : IDL.Record({
-      'userPrincipal' : IDL.Opt(IDL.Text),
-      'response' : IDL.Text,
-    }),
-    'failed' : IDL.Record({ 'error' : IDL.Text }),
-  });
-  const StripeConfiguration = IDL.Record({
-    'allowedCountries' : IDL.Vec(IDL.Text),
-    'secretKey' : IDL.Text,
   });
   const http_header = IDL.Record({ 'value' : IDL.Text, 'name' : IDL.Text });
   const http_request_result = IDL.Record({
@@ -417,7 +397,19 @@ export const idlFactory = ({ IDL }) => {
         [],
       ),
     'createCheckoutSession' : IDL.Func(
-        [IDL.Vec(ShoppingItem), IDL.Text, IDL.Text],
+        [
+          IDL.Vec(
+            IDL.Record({
+              'productName' : IDL.Text,
+              'currency' : IDL.Text,
+              'quantity' : IDL.Nat,
+              'priceInCents' : IDL.Nat,
+              'productDescription' : IDL.Text,
+            })
+          ),
+          IDL.Text,
+          IDL.Text,
+        ],
         [IDL.Text],
         [],
       ),
@@ -459,12 +451,16 @@ export const idlFactory = ({ IDL }) => {
         ['query'],
       ),
     'getRevenueStats' : IDL.Func([], [RevenueStats], ['query']),
-    'getStripeSessionStatus' : IDL.Func([IDL.Text], [StripeSessionStatus], []),
+    'getStripeSessionStatus' : IDL.Func([IDL.Text], [IDL.Text], []),
     'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
     'isStripeConfigured' : IDL.Func([], [IDL.Bool], ['query']),
     'listBlogPosts' : IDL.Func([], [IDL.Vec(BlogPost)], ['query']),
     'listProducts' : IDL.Func([], [IDL.Vec(Product)], ['query']),
-    'setStripeConfiguration' : IDL.Func([StripeConfiguration], [], []),
+    'setStripeConfiguration' : IDL.Func(
+        [IDL.Record({ 'webhookSecret' : IDL.Text, 'secretKey' : IDL.Text })],
+        [],
+        [],
+      ),
     'summarizeText' : IDL.Func(
         [IDL.Text, IDL.Text, IDL.Text, IDL.Text],
         [IDL.Text],

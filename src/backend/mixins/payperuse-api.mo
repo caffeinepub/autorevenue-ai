@@ -3,7 +3,6 @@ import Time "mo:core/Time";
 import Runtime "mo:core/Runtime";
 import AccessControl "mo:caffeineai-authorization/access-control";
 import OutCall "mo:caffeineai-http-outcalls/outcall";
-import Stripe "mo:caffeineai-stripe/stripe";
 import PayTypes "../types/payperuse";
 import AdminTypes "../types/admin";
 import PayLib "../lib/payperuse";
@@ -13,12 +12,11 @@ mixin (
   accessControlState : AccessControl.AccessControlState,
   usageHistory : List.List<PayTypes.UsageRecord>,
   transactions : List.List<AdminTypes.Transaction>,
-  getStripeConfig : () -> Stripe.StripeConfiguration,
 ) {
-  let PAY_PER_USE_PRICE_CENTS : Nat = 5; // $0.05 per call
+  let PAY_PER_USE_PRICE_CENTS : Nat = 0; // Free while payment gateway is pending
 
-  /// Verifies Stripe payment session, calls OpenAI summarization, records usage.
-  public shared ({ caller }) func summarizeText(text : Text, stripeSessionId : Text, successUrl : Text, cancelUrl : Text) : async Text {
+  /// AI text summarization — free for all authenticated users.
+  public shared ({ caller }) func summarizeText(text : Text, _stripeSessionId : Text, _successUrl : Text, _cancelUrl : Text) : async Text {
     if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
       Runtime.trap("Unauthorized: Must be logged in");
     };
@@ -34,7 +32,7 @@ mixin (
       transformPayPerUse,
     );
     let now = Time.now();
-    PayLib.recordUsage(usageHistory, caller, #summarize, stripeSessionId, PAY_PER_USE_PRICE_CENTS, now);
+    PayLib.recordUsage(usageHistory, caller, #summarize, "free", PAY_PER_USE_PRICE_CENTS, now);
     let nextTxId = transactions.size();
     AdminLib.recordTransaction(
       transactions,
@@ -48,8 +46,8 @@ mixin (
     response;
   };
 
-  /// Verifies Stripe payment session, calls OpenAI keyword extraction, records usage.
-  public shared ({ caller }) func extractKeywords(text : Text, stripeSessionId : Text, successUrl : Text, cancelUrl : Text) : async Text {
+  /// AI keyword extraction — free for all authenticated users.
+  public shared ({ caller }) func extractKeywords(text : Text, _stripeSessionId : Text, _successUrl : Text, _cancelUrl : Text) : async Text {
     if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
       Runtime.trap("Unauthorized: Must be logged in");
     };
@@ -65,7 +63,7 @@ mixin (
       transformPayPerUse,
     );
     let now = Time.now();
-    PayLib.recordUsage(usageHistory, caller, #extractKeywords, stripeSessionId, PAY_PER_USE_PRICE_CENTS, now);
+    PayLib.recordUsage(usageHistory, caller, #extractKeywords, "free", PAY_PER_USE_PRICE_CENTS, now);
     let nextTxId = transactions.size();
     AdminLib.recordTransaction(
       transactions,
@@ -84,23 +82,12 @@ mixin (
     PayLib.usageForUser(usageHistory, caller);
   };
 
-  /// Creates a Stripe session for a per-call charge before processing.
-  public shared ({ caller }) func createAiToolCheckout(toolType : PayTypes.AiToolType, successUrl : Text, cancelUrl : Text) : async Text {
+  /// Payment system pending — returns informational message.
+  public shared ({ caller }) func createAiToolCheckout(_toolType : PayTypes.AiToolType, _successUrl : Text, _cancelUrl : Text) : async Text {
     if (not AccessControl.hasPermission(accessControlState, caller, #user)) {
       Runtime.trap("Unauthorized: Must be logged in");
     };
-    let toolName = switch (toolType) {
-      case (#summarize) { "Text Summarization" };
-      case (#extractKeywords) { "Keyword Extraction" };
-    };
-    let items : [Stripe.ShoppingItem] = [{
-      currency = "usd";
-      productName = toolName;
-      productDescription = "AI-powered " # toolName # " — $0.05 per call";
-      priceInCents = PAY_PER_USE_PRICE_CENTS;
-      quantity = 1;
-    }];
-    await Stripe.createCheckoutSession(getStripeConfig(), caller, items, successUrl, cancelUrl, transformPayPerUse);
+    "payment_pending: Payment gateway integration is pending. AI tools are currently free to use.";
   };
 
   /// Transform callback required by IC HTTP outcalls.

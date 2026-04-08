@@ -1,20 +1,13 @@
-import { c as createLucideIcon, j as jsxRuntimeExports, B as Button, r as reactExports, R as React, d as composeRefs, e as reactDomExports, f as useComposedRefs, g as ReactDOM, X, h as cn, i as createSlot$1, u as useAuth, S as Skeleton, b as LogIn } from "./index-elnkiuH8.js";
-import { B as Badge, m as motion } from "./proxy-DGw47Jh0.js";
-import { toast as ue } from "./index-Bw2O0rDs.js";
-import { C as Card, a as CardContent, b as CardFooter, L as Lock, c as CircleAlert } from "./card-DLUKxeSZ.js";
-import { S as Sparkles } from "./sparkles-Dy371BMP.js";
-import { S as ShoppingCart } from "./shopping-cart-DlSlt5ZT.js";
-import { D as Download } from "./download-DVQrlXRu.js";
-import { d as useProducts, e as useMyPurchases, f as useCreateProductCheckout, g as useStripeSessionStatus } from "./useBackend-DH80Puvq.js";
-import { S as ShoppingBag } from "./shopping-bag-DAfq6hy3.js";
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$1 = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]];
-const LoaderCircle = createLucideIcon("loader-circle", __iconNode$1);
+import { c as createLucideIcon, j as jsxRuntimeExports, B as Button, r as reactExports, R as React, d as composeRefs, e as reactDomExports, f as useComposedRefs, g as ReactDOM, X, h as cn, i as createSlot$1, u as useAuth, S as Skeleton, b as LogIn } from "./index-B7XSbfWB.js";
+import { B as Badge, m as motion } from "./proxy-whuL9X2s.js";
+import { toast as ue } from "./index-YWWltUvz.js";
+import { C as Card, a as CardContent, b as CardFooter, c as CircleAlert } from "./card-CuVIOplq.js";
+import { S as Sparkles } from "./sparkles-CZFaZKsg.js";
+import { S as ShoppingCart } from "./shopping-cart-Btq9LluW.js";
+import { D as Download } from "./download-DSlFDNAK.js";
+import { C as Clock } from "./clock-r4iMNlRO.js";
+import { b as useProducts, c as useMyPurchases } from "./useBackend-Da8Nj6aB.js";
+import { S as ShoppingBag } from "./shopping-bag-D16sr5bT.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -78,13 +71,14 @@ function ProductCard({
             Button,
             {
               size: "sm",
-              className: "gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground transition-smooth glow-primary hover:shadow-md",
+              variant: "outline",
+              className: "gap-1.5 border-amber-500/40 text-amber-500 hover:bg-amber-500/10 hover:border-amber-500/60 transition-smooth",
               onClick: () => onBuyNow(product),
               disabled: isLoading,
-              "data-ocid": "buy-now-btn",
+              "data-ocid": "view-product-btn",
               children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(Lock, { className: "h-3.5 w-3.5" }),
-                "Buy Now"
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: "h-3.5 w-3.5" }),
+                "Available Soon"
               ]
             }
           )
@@ -2199,9 +2193,7 @@ function ProductModal({
   isPurchased,
   isOpen,
   onClose,
-  onPurchase,
-  onDownload,
-  isPurchasing
+  onDownload
 }) {
   if (!product) return null;
   const priceDisplay = `$${(Number(product.priceInCents) / 100).toFixed(2)}`;
@@ -2275,21 +2267,15 @@ function ProductModal({
                   "Download Now"
                 ]
               }
-            ) : /* @__PURE__ */ jsxRuntimeExports.jsx(
-              Button,
+            ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "div",
               {
-                className: "gap-2 bg-primary hover:bg-primary/90 text-primary-foreground glow-primary transition-smooth",
-                onClick: () => onPurchase(product),
-                disabled: isPurchasing,
-                "data-ocid": "modal-purchase-btn",
-                children: isPurchasing ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin" }),
-                  "Redirecting…"
-                ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(ShoppingCart, { className: "h-4 w-4" }),
-                  "Purchase — ",
-                  priceDisplay
-                ] })
+                className: "flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-2.5",
+                "data-ocid": "modal-available-soon",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: "h-4 w-4 text-amber-500 shrink-0" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-medium text-amber-500", children: "Available when payments launch" })
+                ]
               }
             )
           ] })
@@ -2356,7 +2342,7 @@ function DownloadsSection({
         "data-ocid": "my-downloads-empty",
         children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(Package, { className: "h-10 w-10 text-muted-foreground mx-auto mb-3 opacity-50" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: "No purchases yet. Browse the store above to get started." })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: "No purchases yet. Products will be available for purchase once payments launch." })
         ]
       }
     );
@@ -2406,12 +2392,8 @@ function StorePage() {
   const { isAuthenticated, login } = useAuth();
   const { data: backendProducts = [], isLoading, isError } = useProducts();
   const { data: purchases = [] } = useMyPurchases();
-  const createCheckout = useCreateProductCheckout();
   const [selectedProduct, setSelectedProduct] = reactExports.useState(null);
   const [isModalOpen, setIsModalOpen] = reactExports.useState(false);
-  const params = new URLSearchParams(window.location.search);
-  const sessionId = params.get("session_id");
-  const { data: sessionStatus } = useStripeSessionStatus(sessionId);
   const products = reactExports.useMemo(
     () => backendProducts.length > 0 ? backendProducts : SAMPLE_PRODUCTS,
     [backendProducts]
@@ -2420,17 +2402,7 @@ function StorePage() {
     () => new Set(purchases.map((p) => p.productId.toString())),
     [purchases]
   );
-  reactExports.useEffect(() => {
-    if (!sessionStatus) return;
-    if (sessionStatus.__kind__ === "completed") {
-      ue.success("Purchase confirmed! Your download is ready.");
-      window.history.replaceState({}, "", window.location.pathname);
-    } else if (sessionStatus.__kind__ === "failed") {
-      ue.error("Payment could not be confirmed. Please try again.");
-      window.history.replaceState({}, "", window.location.pathname);
-    }
-  }, [sessionStatus]);
-  function handleBuyNow(product) {
+  function handleViewProduct(product) {
     setSelectedProduct(product);
     setIsModalOpen(true);
   }
@@ -2441,24 +2413,6 @@ function StorePage() {
       window.open(fileUrl, "_blank", "noopener,noreferrer");
     } else {
       ue.info("Download link is being prepared. Please try again shortly.");
-    }
-  }
-  async function handlePurchase(product) {
-    if (!isAuthenticated) {
-      login();
-      return;
-    }
-    try {
-      const successUrl = `${window.location.origin}/store?session_id={CHECKOUT_SESSION_ID}`;
-      const cancelUrl = `${window.location.origin}/store`;
-      const url = await createCheckout.mutateAsync({
-        productId: product.id,
-        successUrl,
-        cancelUrl
-      });
-      window.location.href = url;
-    } catch {
-      ue.error("Failed to start checkout. Please try again.");
     }
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-h-screen bg-background", "data-ocid": "store-page", children: [
@@ -2478,14 +2432,24 @@ function StorePage() {
           /* @__PURE__ */ jsxRuntimeExports.jsx(Badge, { className: "bg-primary/10 text-primary border-primary/20 font-medium text-xs", children: "Digital Store" })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display font-bold text-3xl md:text-4xl text-foreground leading-tight", children: "Premium AI Resources" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-sm md:text-base text-muted-foreground max-w-md", children: "Battle-tested templates, eBooks, and toolkits. One-time payment. Instant access." })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-sm md:text-base text-muted-foreground max-w-md", children: "Browse battle-tested templates, eBooks, and toolkits. Purchases will be available once payments launch." })
       ] }) })
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4 md:px-8 py-10 space-y-14", children: [
-      sessionId && !sessionStatus && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 px-5 py-3.5 text-sm text-foreground", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent shrink-0" }),
-        "Confirming your purchase…"
-      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "div",
+        {
+          className: "flex items-center gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 px-5 py-3.5 text-sm",
+          "data-ocid": "store-payment-notice",
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-7 w-7 rounded-full bg-amber-500/15 flex items-center justify-center shrink-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: "h-4 w-4 text-amber-500" }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-semibold text-foreground", children: "Browse freely — purchases available when payments launch" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-xs mt-0.5", children: "All products are ready. Payment collection will activate once the payment gateway is set up." })
+            ] })
+          ]
+        }
+      ),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { "data-ocid": "products-section", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(
           motion.div,
@@ -2553,7 +2517,7 @@ function StorePage() {
                   {
                     product,
                     isPurchased: purchasedIds.has(product.id.toString()),
-                    onBuyNow: handleBuyNow,
+                    onBuyNow: handleViewProduct,
                     onDownload: handleDownload
                   }
                 )
@@ -2613,9 +2577,10 @@ function StorePage() {
           setIsModalOpen(false);
           setSelectedProduct(null);
         },
-        onPurchase: handlePurchase,
+        onPurchase: () => {
+        },
         onDownload: handleDownload,
-        isPurchasing: createCheckout.isPending
+        isPurchasing: false
       }
     )
   ] });

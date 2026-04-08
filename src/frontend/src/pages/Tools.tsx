@@ -3,9 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   AlignLeft,
-  ArrowRight,
   CheckCircle,
-  Crown,
   LogIn,
   Minimize2,
   Sparkles,
@@ -14,17 +12,11 @@ import {
   Zap,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { toast } from "sonner";
 import { useAuth } from "../hooks/useAuth";
-import {
-  useActivateSubscription,
-  useCreateSubscriptionCheckout,
-  useEnhanceText,
-  useMySubscription,
-} from "../hooks/useBackend";
-import { SubscriptionStatus } from "../types";
+import { useEnhanceText, useMySubscription } from "../hooks/useBackend";
 
 type EnhanceMode = "enhance" | "expand" | "summarize" | "grammar";
 
@@ -39,7 +31,7 @@ const ENHANCE_MODES: {
   { value: "grammar", label: "Fix Grammar", icon: SpellCheck },
 ];
 
-const PLAN_FEATURES = [
+const TOOL_FEATURES = [
   "Unlimited AI text enhancement",
   "4 enhancement modes",
   "Priority processing speed",
@@ -53,33 +45,13 @@ export function ToolsPage() {
   const [inputText, setInputText] = useState("");
   const [outputText, setOutputText] = useState("");
   const [mode, setMode] = useState<EnhanceMode>("enhance");
-  const sessionId = new URLSearchParams(window.location.search).get(
-    "session_id",
-  );
 
   const { data: subscription, isLoading: subLoading } = useMySubscription();
   const enhance = useEnhanceText();
-  const createCheckout = useCreateSubscriptionCheckout();
-  const { mutate: activateSubscriptionMutate } = useActivateSubscription();
 
-  const isSubscribed = subscription?.status === SubscriptionStatus.active;
   const callCount = subscription?.monthlyAiCallCount
     ? Number(subscription.monthlyAiCallCount)
     : 0;
-
-  // Activate subscription after Stripe redirect
-  useEffect(() => {
-    if (!sessionId || !isAuthenticated) return;
-    activateSubscriptionMutate(sessionId, {
-      onSuccess: () => {
-        toast.success("Subscription activated! Welcome to Pro.");
-        window.history.replaceState({}, "", "/tools");
-      },
-      onError: () => {
-        toast.error("Could not activate subscription. Please contact support.");
-      },
-    });
-  }, [sessionId, isAuthenticated, activateSubscriptionMutate]);
 
   async function handleEnhance() {
     if (!inputText.trim()) return;
@@ -89,22 +61,6 @@ export function ToolsPage() {
       toast.success("Text enhanced successfully.");
     } catch {
       toast.error("Enhancement failed. Please try again.");
-    }
-  }
-
-  async function handleSubscribe() {
-    if (!isAuthenticated) {
-      login();
-      return;
-    }
-    try {
-      const url = await createCheckout.mutateAsync({
-        successUrl: `${window.location.origin}/tools?session_id={CHECKOUT_SESSION_ID}`,
-        cancelUrl: `${window.location.origin}/tools`,
-      });
-      window.location.href = url;
-    } catch {
-      toast.error("Could not start checkout. Please try again.");
     }
   }
 
@@ -123,9 +79,31 @@ export function ToolsPage() {
           AI Writing Assistant
         </h1>
         <p className="text-muted-foreground text-lg max-w-xl">
-          Enhance, expand, summarize, or fix any text with AI. Subscribe for
-          unlimited access at $9.99/month.
+          Enhance, expand, summarize, or fix any text with AI — completely free.
+          All modes are accessible with no subscription required.
         </p>
+      </motion.div>
+
+      {/* Free access banner */}
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+        className="mb-8 flex items-center gap-3 rounded-xl border border-accent/30 bg-accent/5 px-5 py-3.5"
+        data-ocid="tools-free-banner"
+      >
+        <div className="h-7 w-7 rounded-full bg-accent/15 flex items-center justify-center shrink-0">
+          <CheckCircle className="h-4 w-4 text-accent" />
+        </div>
+        <div>
+          <p className="text-sm font-semibold text-foreground">
+            Free to use — no subscription required
+          </p>
+          <p className="text-xs text-muted-foreground">
+            All AI writing enhancement modes are freely available. Sign in with
+            Internet Identity to get started.
+          </p>
+        </div>
       </motion.div>
 
       {/* Not logged in */}
@@ -144,7 +122,7 @@ export function ToolsPage() {
             </h2>
             <p className="text-muted-foreground text-sm">
               Create a free account or sign in with Internet Identity to use the
-              AI Writing Assistant.
+              AI Writing Assistant — no payment needed.
             </p>
             <Button
               onClick={login}
@@ -152,7 +130,7 @@ export function ToolsPage() {
               data-ocid="tools-login"
             >
               <LogIn className="h-4 w-4" />
-              Sign In to Access
+              Sign In — It's Free
             </Button>
           </div>
         </motion.div>
@@ -169,63 +147,8 @@ export function ToolsPage() {
                 <Skeleton className="h-32 w-full" />
                 <Skeleton className="h-10 w-full" />
               </div>
-            ) : !isSubscribed ? (
-              /* Subscription offer card */
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="rounded-xl border border-primary/30 bg-card p-8 space-y-6"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Crown className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h2 className="font-display text-xl font-semibold">
-                      Unlock AI Writing Tools
-                    </h2>
-                    <p className="text-muted-foreground text-sm">
-                      Activate your Pro subscription to get started
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-end gap-1">
-                  <span className="font-display text-5xl font-bold text-foreground">
-                    $9.99
-                  </span>
-                  <span className="text-muted-foreground mb-1.5">/month</span>
-                </div>
-
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {PLAN_FEATURES.map((f) => (
-                    <li
-                      key={f}
-                      className="flex items-center gap-2 text-sm text-muted-foreground"
-                    >
-                      <CheckCircle className="h-4 w-4 text-accent shrink-0" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-
-                <Button
-                  onClick={handleSubscribe}
-                  disabled={createCheckout.isPending}
-                  className="w-full gap-2 bg-primary hover:bg-primary/90 glow-primary text-base h-12"
-                  data-ocid="tools-subscribe-offer"
-                >
-                  <Crown className="h-4 w-4" />
-                  {createCheckout.isPending
-                    ? "Redirecting to checkout..."
-                    : "Subscribe Now — $9.99/mo"}
-                  {!createCheckout.isPending && (
-                    <ArrowRight className="h-4 w-4 ml-auto" />
-                  )}
-                </Button>
-              </motion.div>
             ) : (
-              /* Active subscriber — tool interface */
+              /* Tool interface — always shown for authenticated users */
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -242,11 +165,13 @@ export function ToolsPage() {
                       className="border-accent/40 text-accent bg-accent/10 text-xs"
                     >
                       <CheckCircle className="h-3 w-3 mr-1" />
-                      Active
+                      Free Access
                     </Badge>
-                    <span className="text-xs text-muted-foreground">
-                      {callCount} calls this month
-                    </span>
+                    {callCount > 0 && (
+                      <span className="text-xs text-muted-foreground">
+                        {callCount} calls this month
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -329,59 +254,30 @@ export function ToolsPage() {
             )}
           </div>
 
-          {/* Right — Subscription status card */}
+          {/* Right — Features info card */}
           <div>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.15 }}
-              className="rounded-xl border border-primary/20 bg-card p-6 sticky top-24"
+              className="rounded-xl border border-accent/20 bg-card p-6 sticky top-24"
             >
               <div className="flex items-center gap-2 mb-4">
-                <Crown className="h-5 w-5 text-primary" />
+                <Zap className="h-5 w-5 text-primary" />
                 <h2 className="font-display text-lg font-semibold">
-                  Pro Subscription
+                  What's Included
                 </h2>
               </div>
 
-              <div className="mb-5">
-                <span className="font-display text-4xl font-bold text-foreground">
-                  $9.99
+              <div className="mb-5 rounded-lg bg-accent/5 border border-accent/20 px-4 py-3 flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-accent shrink-0" />
+                <span className="text-sm font-semibold text-accent">
+                  Free — No payment required
                 </span>
-                <span className="text-muted-foreground">/month</span>
               </div>
 
-              {subLoading ? (
-                <Skeleton className="h-10 w-full mb-4" />
-              ) : isSubscribed ? (
-                <div className="space-y-3 mb-4">
-                  <div className="flex items-center gap-2 text-accent text-sm font-medium p-3 rounded-lg bg-accent/10 border border-accent/20">
-                    <CheckCircle className="h-4 w-4 shrink-0" />
-                    Active Subscription
-                  </div>
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50 border border-border text-sm">
-                    <span className="text-muted-foreground">
-                      Calls this month
-                    </span>
-                    <span className="font-semibold text-foreground font-mono">
-                      {callCount}
-                    </span>
-                  </div>
-                </div>
-              ) : (
-                <Button
-                  onClick={handleSubscribe}
-                  disabled={createCheckout.isPending}
-                  className="w-full gap-2 mb-5 bg-primary hover:bg-primary/90 glow-primary"
-                  data-ocid="tools-subscribe-btn"
-                >
-                  {createCheckout.isPending ? "Loading..." : "Subscribe Now"}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              )}
-
               <ul className="space-y-2.5">
-                {PLAN_FEATURES.map((f) => (
+                {TOOL_FEATURES.map((f) => (
                   <li
                     key={f}
                     className="flex items-start gap-2 text-sm text-muted-foreground"
@@ -391,6 +287,11 @@ export function ToolsPage() {
                   </li>
                 ))}
               </ul>
+
+              <p className="mt-5 text-xs text-muted-foreground border-t border-border pt-4">
+                All features are free while the payment gateway is being set up.
+                You'll be notified when paid plans launch.
+              </p>
             </motion.div>
           </div>
         </div>

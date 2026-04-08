@@ -1,18 +1,20 @@
 module {
-  type StripeConfiguration = {
-    secretKey : Text;
-    allowedCountries : [Text];
-  };
+  // Old Stripe configuration type (from previous version — defined inline)
+  type OldStripeConfiguration = { allowedCountries : [Text]; secretKey : Text };
 
+  // Old actor stable state — includes stripeConfig which is being dropped
   type OldActor = {
-    var stripeConfiguration : ?StripeConfiguration;
+    var stripeConfig : ?OldStripeConfiguration;
   };
 
-  type NewActor = {
-    var stripeConfig : ?StripeConfiguration;
-  };
+  // New actor stable state — stripeConfig intentionally dropped
+  type NewActor = {};
 
-  public func run(old : OldActor) : NewActor {
-    { var stripeConfig = old.stripeConfiguration };
+  /// Migration: explicitly drop the stripeConfig stable variable.
+  /// This migration runs once at upgrade time and discards the old Stripe
+  /// configuration, which is no longer needed since payment processing
+  /// is disabled.
+  public func run(_old : OldActor) : NewActor {
+    {};
   };
 };

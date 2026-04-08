@@ -7,7 +7,7 @@ var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
 var _client, _currentQuery, _currentQueryInitialState, _currentResult, _currentResultState, _currentResultOptions, _currentThenable, _selectError, _selectFn, _selectResult, _lastQueryWithDefinedData, _staleTimeoutId, _refetchIntervalId, _currentRefetchInterval, _trackedProps, _QueryObserver_instances, executeFetch_fn, updateStaleTimeout_fn, computeRefetchInterval_fn, updateRefetchInterval_fn, updateTimers_fn, clearStaleTimeout_fn, clearRefetchInterval_fn, updateQuery_fn, notify_fn, _a, _client2, _currentResult2, _currentMutation, _mutateOptions, _MutationObserver_instances, updateResult_fn, notify_fn2, _b;
-import { P as ProtocolError, T as TimeoutWaitingForResponseErrorCode, m as utf8ToBytes, n as ExternalError, M as MissingRootKeyErrorCode, C as Certificate, o as lookupResultToBuffer, p as RequestStatusResponseStatus, q as UnknownError, s as RequestStatusDoneNoReplyErrorCode, t as RejectError, v as CertifiedRejectErrorCode, w as UNREACHABLE_ERROR, I as InputError, x as InvalidReadStateRequestErrorCode, y as ReadRequestType, z as Principal, A as IDL, D as MissingCanisterIdErrorCode, H as HttpAgent, F as encode, Q as QueryResponseStatus, G as UncertifiedRejectErrorCode, J as isV3ResponseBody, K as isV2ResponseBody, N as UncertifiedRejectUpdateErrorCode, O as UnexpectedErrorCode, V as decode, W as Subscribable, Y as pendingThenable, $ as resolveEnabled, a0 as shallowEqualObjects, a1 as resolveStaleTime, a2 as noop, a3 as environmentManager, a4 as isValidTimeout, a5 as timeUntilStale, a6 as timeoutManager, a7 as focusManager, a8 as fetchState, a9 as replaceData, aa as notifyManager, ab as hashKey, ac as getDefaultState, r as reactExports, ad as shouldThrowError, ae as useQueryClient, af as useInternetIdentity, ag as createActorWithConfig, ah as idlFactory } from "./index-elnkiuH8.js";
+import { P as ProtocolError, T as TimeoutWaitingForResponseErrorCode, l as utf8ToBytes, m as ExternalError, M as MissingRootKeyErrorCode, C as Certificate, n as lookupResultToBuffer, o as RequestStatusResponseStatus, p as UnknownError, q as RequestStatusDoneNoReplyErrorCode, s as RejectError, t as CertifiedRejectErrorCode, v as UNREACHABLE_ERROR, I as InputError, w as InvalidReadStateRequestErrorCode, x as ReadRequestType, y as Principal, z as IDL, A as MissingCanisterIdErrorCode, H as HttpAgent, D as encode, Q as QueryResponseStatus, F as UncertifiedRejectErrorCode, G as isV3ResponseBody, J as isV2ResponseBody, K as UncertifiedRejectUpdateErrorCode, N as UnexpectedErrorCode, O as decode, V as Subscribable, W as pendingThenable, Y as resolveEnabled, $ as shallowEqualObjects, a0 as resolveStaleTime, a1 as noop, a2 as environmentManager, a3 as isValidTimeout, a4 as timeUntilStale, a5 as timeoutManager, a6 as focusManager, a7 as fetchState, a8 as replaceData, a9 as notifyManager, aa as hashKey, ab as getDefaultState, r as reactExports, ac as shouldThrowError, ad as useQueryClient, ae as useInternetIdentity, af as createActorWithConfig, ag as idlFactory } from "./index-B7XSbfWB.js";
 const FIVE_MINUTES_IN_MSEC = 5 * 60 * 1e3;
 function defaultStrategy() {
   return chain(conditionalDelay(once(), 1e3), backoff(1e3, 1.2), timeout(FIVE_MINUTES_IN_MSEC));
@@ -1671,14 +1671,14 @@ class Backend {
     if (this.processError) {
       try {
         const result = await this.actor.getStripeSessionStatus(arg0);
-        return from_candid_StripeSessionStatus_n35(this._uploadFile, this._downloadFile, result);
+        return result;
       } catch (e) {
         this.processError(e);
         throw new Error("unreachable");
       }
     } else {
       const result = await this.actor.getStripeSessionStatus(arg0);
-      return from_candid_StripeSessionStatus_n35(this._uploadFile, this._downloadFile, result);
+      return result;
     }
   }
   async isCallerAdmin() {
@@ -1727,14 +1727,14 @@ class Backend {
     if (this.processError) {
       try {
         const result = await this.actor.listProducts();
-        return from_candid_vec_n39(this._uploadFile, this._downloadFile, result);
+        return from_candid_vec_n35(this._uploadFile, this._downloadFile, result);
       } catch (e) {
         this.processError(e);
         throw new Error("unreachable");
       }
     } else {
       const result = await this.actor.listProducts();
-      return from_candid_vec_n39(this._uploadFile, this._downloadFile, result);
+      return from_candid_vec_n35(this._uploadFile, this._downloadFile, result);
     }
   }
   async setStripeConfiguration(arg0) {
@@ -1859,9 +1859,6 @@ async function from_candid_ExternalBlob_n11(_uploadFile, _downloadFile, value) {
 async function from_candid_Product_n9(_uploadFile, _downloadFile, value) {
   return await from_candid_record_n10(_uploadFile, _downloadFile, value);
 }
-function from_candid_StripeSessionStatus_n35(_uploadFile, _downloadFile, value) {
-  return from_candid_variant_n36(_uploadFile, _downloadFile, value);
-}
 function from_candid_SubscriptionStatus_n22(_uploadFile, _downloadFile, value) {
   return from_candid_variant_n23(_uploadFile, _downloadFile, value);
 }
@@ -1891,9 +1888,6 @@ function from_candid_opt_n19(_uploadFile, _downloadFile, value) {
 }
 async function from_candid_opt_n29(_uploadFile, _downloadFile, value) {
   return value.length === 0 ? null : await from_candid_Product_n9(_uploadFile, _downloadFile, value[0]);
-}
-function from_candid_opt_n38(_uploadFile, _downloadFile, value) {
-  return value.length === 0 ? null : value[0];
 }
 function from_candid_opt_n6(_uploadFile, _downloadFile, value) {
   return value.length === 0 ? null : value[0];
@@ -1938,12 +1932,6 @@ function from_candid_record_n32(_uploadFile, _downloadFile, value) {
     category: from_candid_TransactionCategory_n33(_uploadFile, _downloadFile, value.category)
   };
 }
-function from_candid_record_n37(_uploadFile, _downloadFile, value) {
-  return {
-    userPrincipal: record_opt_to_undefined(from_candid_opt_n38(_uploadFile, _downloadFile, value.userPrincipal)),
-    response: value.response
-  };
-}
 function from_candid_record_n5(_uploadFile, _downloadFile, value) {
   return {
     success: record_opt_to_undefined(from_candid_opt_n6(_uploadFile, _downloadFile, value.success)),
@@ -1962,22 +1950,13 @@ function from_candid_variant_n28(_uploadFile, _downloadFile, value) {
 function from_candid_variant_n34(_uploadFile, _downloadFile, value) {
   return "payPerUse" in value ? "payPerUse" : "subscription" in value ? "subscription" : "productSale" in value ? "productSale" : value;
 }
-function from_candid_variant_n36(_uploadFile, _downloadFile, value) {
-  return "completed" in value ? {
-    __kind__: "completed",
-    completed: from_candid_record_n37(_uploadFile, _downloadFile, value.completed)
-  } : "failed" in value ? {
-    __kind__: "failed",
-    failed: value.failed
-  } : value;
-}
 function from_candid_vec_n24(_uploadFile, _downloadFile, value) {
   return value.map((x) => from_candid_UsageRecord_n25(_uploadFile, _downloadFile, x));
 }
 function from_candid_vec_n30(_uploadFile, _downloadFile, value) {
   return value.map((x) => from_candid_Transaction_n31(_uploadFile, _downloadFile, x));
 }
-async function from_candid_vec_n39(_uploadFile, _downloadFile, value) {
+async function from_candid_vec_n35(_uploadFile, _downloadFile, value) {
   return await Promise.all(value.map(async (x) => await from_candid_Product_n9(_uploadFile, _downloadFile, x)));
 }
 function to_candid_AiToolType_n14(_uploadFile, _downloadFile, value) {
@@ -2041,28 +2020,6 @@ function useMySubscription() {
     enabled: !!actor && !isFetching
   });
 }
-function useCreateSubscriptionCheckout() {
-  const { actor } = useActor(createActor);
-  return useMutation({
-    mutationFn: async ({ successUrl, cancelUrl }) => {
-      if (!actor) throw new Error("Not connected");
-      return actor.createSubscriptionCheckout(successUrl, cancelUrl);
-    }
-  });
-}
-function useActivateSubscription() {
-  const { actor } = useActor(createActor);
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async (sessionId) => {
-      if (!actor) throw new Error("Not connected");
-      return actor.activateSubscription(sessionId);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["mySubscription"] });
-    }
-  });
-}
 function useProducts() {
   const { actor, isFetching } = useActor(createActor);
   return useQuery({
@@ -2072,15 +2029,6 @@ function useProducts() {
       return actor.listProducts();
     },
     enabled: !!actor && !isFetching
-  });
-}
-function useCreateProductCheckout() {
-  const { actor } = useActor(createActor);
-  return useMutation({
-    mutationFn: async ({ productId, successUrl, cancelUrl }) => {
-      if (!actor) throw new Error("Not connected");
-      return actor.createProductCheckout(productId, successUrl, cancelUrl);
-    }
   });
 }
 function useMyPurchases() {
@@ -2122,15 +2070,6 @@ function useEnhanceText() {
     mutationFn: async (text) => {
       if (!actor) throw new Error("Not connected");
       return actor.enhanceText(text);
-    }
-  });
-}
-function useCreateAiToolCheckout() {
-  const { actor } = useActor(createActor);
-  return useMutation({
-    mutationFn: async ({ toolType, successUrl, cancelUrl }) => {
-      if (!actor) throw new Error("Not connected");
-      return actor.createAiToolCheckout(toolType, successUrl, cancelUrl);
     }
   });
 }
@@ -2197,38 +2136,21 @@ function useIsCallerAdmin() {
     enabled: !!actor && !isFetching
   });
 }
-function useStripeSessionStatus(sessionId) {
-  const { actor, isFetching } = useActor(createActor);
-  return useQuery({
-    queryKey: ["stripeSession", sessionId],
-    queryFn: async () => {
-      if (!actor || !sessionId) return null;
-      return actor.getStripeSessionStatus(sessionId);
-    },
-    enabled: !!actor && !isFetching && !!sessionId,
-    refetchInterval: sessionId ? 3e3 : false
-  });
-}
 export {
   AiToolType as A,
   SubscriptionStatus as S,
   TransactionCategory as T,
   useEnhanceText as a,
-  useCreateSubscriptionCheckout as b,
-  useActivateSubscription as c,
-  useProducts as d,
-  useMyPurchases as e,
-  useCreateProductCheckout as f,
-  useStripeSessionStatus as g,
-  useBlogPosts as h,
-  useCreateAiToolCheckout as i,
-  useActor as j,
-  useMyUsageHistory as k,
-  createActor as l,
-  useBlogPost as m,
-  useIsCallerAdmin as n,
-  useRevenueStats as o,
-  useRecentTransactions as p,
-  useAdminGenerateBlogPost as q,
+  useProducts as b,
+  useMyPurchases as c,
+  useBlogPosts as d,
+  useActor as e,
+  useMyUsageHistory as f,
+  createActor as g,
+  useBlogPost as h,
+  useIsCallerAdmin as i,
+  useRevenueStats as j,
+  useRecentTransactions as k,
+  useAdminGenerateBlogPost as l,
   useMySubscription as u
 };

@@ -3,23 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   AlertCircle,
+  Clock,
   Download,
   LogIn,
   Package,
   ShoppingBag,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { ProductCard } from "../components/ProductCard";
 import { ProductModal } from "../components/ProductModal";
 import { useAuth } from "../hooks/useAuth";
-import {
-  useCreateProductCheckout,
-  useMyPurchases,
-  useProducts,
-  useStripeSessionStatus,
-} from "../hooks/useBackend";
+import { useMyPurchases, useProducts } from "../hooks/useBackend";
 import type { Product, Purchase } from "../types";
 
 // Static sample products shown when backend has none loaded yet
@@ -93,7 +89,8 @@ function DownloadsSection({
       >
         <Package className="h-10 w-10 text-muted-foreground mx-auto mb-3 opacity-50" />
         <p className="text-sm text-muted-foreground">
-          No purchases yet. Browse the store above to get started.
+          No purchases yet. Products will be available for purchase once
+          payments launch.
         </p>
       </div>
     );
@@ -145,15 +142,9 @@ export function StorePage() {
   const { isAuthenticated, login } = useAuth();
   const { data: backendProducts = [], isLoading, isError } = useProducts();
   const { data: purchases = [] } = useMyPurchases();
-  const createCheckout = useCreateProductCheckout();
 
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  // Stripe return handling
-  const params = new URLSearchParams(window.location.search);
-  const sessionId = params.get("session_id");
-  const { data: sessionStatus } = useStripeSessionStatus(sessionId);
 
   // Use backend products when available, else show static samples
   const products = useMemo<Product[]>(
@@ -166,18 +157,7 @@ export function StorePage() {
     [purchases],
   );
 
-  useEffect(() => {
-    if (!sessionStatus) return;
-    if (sessionStatus.__kind__ === "completed") {
-      toast.success("Purchase confirmed! Your download is ready.");
-      window.history.replaceState({}, "", window.location.pathname);
-    } else if (sessionStatus.__kind__ === "failed") {
-      toast.error("Payment could not be confirmed. Please try again.");
-      window.history.replaceState({}, "", window.location.pathname);
-    }
-  }, [sessionStatus]);
-
-  function handleBuyNow(product: Product) {
+  function handleViewProduct(product: Product) {
     setSelectedProduct(product);
     setIsModalOpen(true);
   }
@@ -188,25 +168,6 @@ export function StorePage() {
       window.open(fileUrl, "_blank", "noopener,noreferrer");
     } else {
       toast.info("Download link is being prepared. Please try again shortly.");
-    }
-  }
-
-  async function handlePurchase(product: Product) {
-    if (!isAuthenticated) {
-      login();
-      return;
-    }
-    try {
-      const successUrl = `${window.location.origin}/store?session_id={CHECKOUT_SESSION_ID}`;
-      const cancelUrl = `${window.location.origin}/store`;
-      const url = await createCheckout.mutateAsync({
-        productId: product.id,
-        successUrl,
-        cancelUrl,
-      });
-      window.location.href = url;
-    } catch {
-      toast.error("Failed to start checkout. Please try again.");
     }
   }
 
@@ -234,21 +195,32 @@ export function StorePage() {
               Premium AI Resources
             </h1>
             <p className="mt-1.5 text-sm md:text-base text-muted-foreground max-w-md">
-              Battle-tested templates, eBooks, and toolkits. One-time payment.
-              Instant access.
+              Browse battle-tested templates, eBooks, and toolkits. Purchases
+              will be available once payments launch.
             </p>
           </div>
         </div>
       </div>
 
       <div className="container mx-auto px-4 md:px-8 py-10 space-y-14">
-        {/* Stripe return confirmation banner */}
-        {sessionId && !sessionStatus && (
-          <div className="flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 px-5 py-3.5 text-sm text-foreground">
-            <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent shrink-0" />
-            Confirming your purchase…
+        {/* Payment launch notice */}
+        <div
+          className="flex items-center gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 px-5 py-3.5 text-sm"
+          data-ocid="store-payment-notice"
+        >
+          <div className="h-7 w-7 rounded-full bg-amber-500/15 flex items-center justify-center shrink-0">
+            <Clock className="h-4 w-4 text-amber-500" />
           </div>
-        )}
+          <div>
+            <p className="font-semibold text-foreground">
+              Browse freely — purchases available when payments launch
+            </p>
+            <p className="text-muted-foreground text-xs mt-0.5">
+              All products are ready. Payment collection will activate once the
+              payment gateway is set up.
+            </p>
+          </div>
+        </div>
 
         {/* Products grid */}
         <section data-ocid="products-section">
@@ -313,7 +285,7 @@ export function StorePage() {
                   <ProductCard
                     product={product}
                     isPurchased={purchasedIds.has(product.id.toString())}
-                    onBuyNow={handleBuyNow}
+                    onBuyNow={handleViewProduct}
                     onDownload={handleDownload}
                   />
                 </motion.div>
@@ -364,7 +336,7 @@ export function StorePage() {
         </section>
       </div>
 
-      {/* Product modal */}
+      {/* Product info modal (no purchase action) */}
       <ProductModal
         product={selectedProduct}
         isPurchased={
@@ -377,9 +349,9 @@ export function StorePage() {
           setIsModalOpen(false);
           setSelectedProduct(null);
         }}
-        onPurchase={handlePurchase}
+        onPurchase={() => {}}
         onDownload={handleDownload}
-        isPurchasing={createCheckout.isPending}
+        isPurchasing={false}
       />
     </div>
   );

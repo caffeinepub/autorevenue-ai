@@ -1,10 +1,9 @@
-import { c as createLucideIcon, u as useAuth, r as reactExports, j as jsxRuntimeExports, Z as Zap, b as LogIn, B as Button, S as Skeleton } from "./index-elnkiuH8.js";
-import { m as motion, B as Badge } from "./proxy-DGw47Jh0.js";
-import { toast as ue } from "./index-Bw2O0rDs.js";
-import { u as useMySubscription, a as useEnhanceText, b as useCreateSubscriptionCheckout, c as useActivateSubscription, S as SubscriptionStatus } from "./useBackend-DH80Puvq.js";
-import { C as Crown, a as CircleCheckBig } from "./crown-ognysoRt.js";
-import { A as ArrowRight } from "./arrow-right-DV3oJU_F.js";
-import { S as Sparkles } from "./sparkles-Dy371BMP.js";
+import { c as createLucideIcon, u as useAuth, r as reactExports, j as jsxRuntimeExports, Z as Zap, b as LogIn, B as Button, S as Skeleton } from "./index-B7XSbfWB.js";
+import { m as motion, B as Badge } from "./proxy-whuL9X2s.js";
+import { toast as ue } from "./index-YWWltUvz.js";
+import { u as useMySubscription, a as useEnhanceText } from "./useBackend-Da8Nj6aB.js";
+import { C as CircleCheckBig } from "./circle-check-big-BYMu0m20.js";
+import { S as Sparkles } from "./sparkles-CZFaZKsg.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -71,7 +70,7 @@ const ENHANCE_MODES = [
   { value: "summarize", label: "Summarize", icon: Minimize2 },
   { value: "grammar", label: "Fix Grammar", icon: SpellCheck }
 ];
-const PLAN_FEATURES = [
+const TOOL_FEATURES = [
   "Unlimited AI text enhancement",
   "4 enhancement modes",
   "Priority processing speed",
@@ -84,27 +83,9 @@ function ToolsPage() {
   const [inputText, setInputText] = reactExports.useState("");
   const [outputText, setOutputText] = reactExports.useState("");
   const [mode, setMode] = reactExports.useState("enhance");
-  const sessionId = new URLSearchParams(window.location.search).get(
-    "session_id"
-  );
   const { data: subscription, isLoading: subLoading } = useMySubscription();
   const enhance = useEnhanceText();
-  const createCheckout = useCreateSubscriptionCheckout();
-  const { mutate: activateSubscriptionMutate } = useActivateSubscription();
-  const isSubscribed = (subscription == null ? void 0 : subscription.status) === SubscriptionStatus.active;
   const callCount = (subscription == null ? void 0 : subscription.monthlyAiCallCount) ? Number(subscription.monthlyAiCallCount) : 0;
-  reactExports.useEffect(() => {
-    if (!sessionId || !isAuthenticated) return;
-    activateSubscriptionMutate(sessionId, {
-      onSuccess: () => {
-        ue.success("Subscription activated! Welcome to Pro.");
-        window.history.replaceState({}, "", "/tools");
-      },
-      onError: () => {
-        ue.error("Could not activate subscription. Please contact support.");
-      }
-    });
-  }, [sessionId, isAuthenticated, activateSubscriptionMutate]);
   async function handleEnhance() {
     if (!inputText.trim()) return;
     try {
@@ -113,21 +94,6 @@ function ToolsPage() {
       ue.success("Text enhanced successfully.");
     } catch {
       ue.error("Enhancement failed. Please try again.");
-    }
-  }
-  async function handleSubscribe() {
-    if (!isAuthenticated) {
-      login();
-      return;
-    }
-    try {
-      const url = await createCheckout.mutateAsync({
-        successUrl: `${window.location.origin}/tools?session_id={CHECKOUT_SESSION_ID}`,
-        cancelUrl: `${window.location.origin}/tools`
-      });
-      window.location.href = url;
-    } catch {
-      ue.error("Could not start checkout. Please try again.");
     }
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4 py-12", children: [
@@ -143,7 +109,24 @@ function ToolsPage() {
             " AI Writing Tools"
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-4xl font-bold mb-3", children: "AI Writing Assistant" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-lg max-w-xl", children: "Enhance, expand, summarize, or fix any text with AI. Subscribe for unlimited access at $9.99/month." })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-lg max-w-xl", children: "Enhance, expand, summarize, or fix any text with AI — completely free. All modes are accessible with no subscription required." })
+        ]
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      motion.div,
+      {
+        initial: { opacity: 0, y: 8 },
+        animate: { opacity: 1, y: 0 },
+        transition: { delay: 0.1 },
+        className: "mb-8 flex items-center gap-3 rounded-xl border border-accent/30 bg-accent/5 px-5 py-3.5",
+        "data-ocid": "tools-free-banner",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-7 w-7 rounded-full bg-accent/15 flex items-center justify-center shrink-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { className: "h-4 w-4 text-accent" }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-semibold text-foreground", children: "Free to use — no subscription required" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground", children: "All AI writing enhancement modes are freely available. Sign in with Internet Identity to get started." })
+          ] })
         ]
       }
     ),
@@ -156,7 +139,7 @@ function ToolsPage() {
         children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-2xl border border-border bg-card p-10 flex flex-col items-center gap-5", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(LogIn, { className: "h-7 w-7 text-primary" }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-2xl font-bold", children: "Sign In to Access" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm", children: "Create a free account or sign in with Internet Identity to use the AI Writing Assistant." }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm", children: "Create a free account or sign in with Internet Identity to use the AI Writing Assistant — no payment needed." }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs(
             Button,
             {
@@ -165,7 +148,7 @@ function ToolsPage() {
               "data-ocid": "tools-login",
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(LogIn, { className: "h-4 w-4" }),
-                "Sign In to Access"
+                "Sign In — It's Free"
               ]
             }
           )
@@ -177,56 +160,8 @@ function ToolsPage() {
         /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-6 w-48" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-32 w-full" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-10 w-full" })
-      ] }) : !isSubscribed ? (
-        /* Subscription offer card */
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          motion.div,
-          {
-            initial: { opacity: 0, y: 16 },
-            animate: { opacity: 1, y: 0 },
-            className: "rounded-xl border border-primary/30 bg-card p-8 space-y-6",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Crown, { className: "h-5 w-5 text-primary" }) }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-xl font-semibold", children: "Unlock AI Writing Tools" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm", children: "Activate your Pro subscription to get started" })
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-end gap-1", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display text-5xl font-bold text-foreground", children: "$9.99" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground mb-1.5", children: "/month" })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5", children: PLAN_FEATURES.map((f) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                "li",
-                {
-                  className: "flex items-center gap-2 text-sm text-muted-foreground",
-                  children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { className: "h-4 w-4 text-accent shrink-0" }),
-                    f
-                  ]
-                },
-                f
-              )) }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                Button,
-                {
-                  onClick: handleSubscribe,
-                  disabled: createCheckout.isPending,
-                  className: "w-full gap-2 bg-primary hover:bg-primary/90 glow-primary text-base h-12",
-                  "data-ocid": "tools-subscribe-offer",
-                  children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx(Crown, { className: "h-4 w-4" }),
-                    createCheckout.isPending ? "Redirecting to checkout..." : "Subscribe Now — $9.99/mo",
-                    !createCheckout.isPending && /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4 ml-auto" })
-                  ]
-                }
-              )
-            ]
-          }
-        )
-      ) : (
-        /* Active subscriber — tool interface */
+      ] }) : (
+        /* Tool interface — always shown for authenticated users */
         /* @__PURE__ */ jsxRuntimeExports.jsxs(
           motion.div,
           {
@@ -247,11 +182,11 @@ function ToolsPage() {
                       className: "border-accent/40 text-accent bg-accent/10 text-xs",
                       children: [
                         /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { className: "h-3 w-3 mr-1" }),
-                        "Active"
+                        "Free Access"
                       ]
                     }
                   ),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xs text-muted-foreground", children: [
+                  callCount > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xs text-muted-foreground", children: [
                     callCount,
                     " calls this month"
                   ] })
@@ -345,39 +280,17 @@ function ToolsPage() {
           initial: { opacity: 0, x: 20 },
           animate: { opacity: 1, x: 0 },
           transition: { delay: 0.15 },
-          className: "rounded-xl border border-primary/20 bg-card p-6 sticky top-24",
+          className: "rounded-xl border border-accent/20 bg-card p-6 sticky top-24",
           children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 mb-4", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(Crown, { className: "h-5 w-5 text-primary" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg font-semibold", children: "Pro Subscription" })
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Zap, { className: "h-5 w-5 text-primary" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-display text-lg font-semibold", children: "What's Included" })
             ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-5", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display text-4xl font-bold text-foreground", children: "$9.99" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground", children: "/month" })
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-5 rounded-lg bg-accent/5 border border-accent/20 px-4 py-3 flex items-center gap-2", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { className: "h-4 w-4 text-accent shrink-0" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-semibold text-accent", children: "Free — No payment required" })
             ] }),
-            subLoading ? /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-10 w-full mb-4" }) : isSubscribed ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3 mb-4", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 text-accent text-sm font-medium p-3 rounded-lg bg-accent/10 border border-accent/20", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { className: "h-4 w-4 shrink-0" }),
-                "Active Subscription"
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between p-3 rounded-lg bg-muted/50 border border-border text-sm", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground", children: "Calls this month" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-semibold text-foreground font-mono", children: callCount })
-              ] })
-            ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              Button,
-              {
-                onClick: handleSubscribe,
-                disabled: createCheckout.isPending,
-                className: "w-full gap-2 mb-5 bg-primary hover:bg-primary/90 glow-primary",
-                "data-ocid": "tools-subscribe-btn",
-                children: [
-                  createCheckout.isPending ? "Loading..." : "Subscribe Now",
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
-                ]
-              }
-            ),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-2.5", children: PLAN_FEATURES.map((f) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-2.5", children: TOOL_FEATURES.map((f) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
               "li",
               {
                 className: "flex items-start gap-2 text-sm text-muted-foreground",
@@ -387,7 +300,8 @@ function ToolsPage() {
                 ]
               },
               f
-            )) })
+            )) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 text-xs text-muted-foreground border-t border-border pt-4", children: "All features are free while the payment gateway is being set up. You'll be notified when paid plans launch." })
           ]
         }
       ) })
